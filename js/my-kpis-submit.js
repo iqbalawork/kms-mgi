@@ -24,7 +24,6 @@ function rowMyKpi(item, i) {
           (item.Metrics ? '<span class="text-body-sm text-text-muted mt-1">' + esc(item.Metrics) + '</span>' : '') +
         '</div>' +
       '</td>' +
-      '<td class="kpi-weight text-center" data-label="Points">' + pointsCell(item) + '</td>' +
       '<td class="kpi-unit text-center" data-label="Unit">' +
         '<span class="inline-block max-w-full truncate align-middle text-label-xs px-2.5 py-1 rounded bg-surface-page text-text-secondary border border-border-light" title="' + esc(item.Unit || '-') + '">' +
           esc(item.Unit || '-') + '</span>' +
@@ -49,7 +48,8 @@ function rowMyKpi(item, i) {
         '<p class="absolute left-3 right-3 bottom-0.5 text-right text-[11px] font-semibold text-text-muted truncate pointer-events-none" data-hint-for="' + esc(item.Mapping_ID) + '">' +
           esc(scaleHint(item.Realization)) + '</p>' +
       '</td>' +
-      '<td class="kpi-status text-right" data-label="Achievement / Tier"><span class="flex justify-end min-w-0" data-status-for="' + esc(item.Mapping_ID) + '">' + statusPill(item) + '</span></td>' +
+      '<td class="kpi-status text-center" data-label="Achievement / Tier"><span class="flex justify-center min-w-0" data-status-for="' + esc(item.Mapping_ID) + '">' + statusPill(item) + '</span></td>' +
+      '<td class="kpi-weight text-center" data-label="Points">' + pointsCell(item) + '</td>' +
     '</tr>';
 }
 
@@ -202,6 +202,7 @@ function renderTableFooter(roleKey) {
   var c = roleChanges(role);
   var scored = role.items.some(function (it) { return isNum(it.Score); });
   if (!c.submitted && !scored) {
+    if (foot.classList) foot.classList.remove('kpi-foot-help-only');
     foot.innerHTML =
       '<p class="text-body-sm text-text-muted flex items-center gap-1.5">' +
         '<span class="material-symbols-outlined text-[16px]">info</span> Your score and index appear after you submit.' +
@@ -210,21 +211,20 @@ function renderTableFooter(roleKey) {
   }
 
   var dirty = role.items.some(function (it) { return it.Editable && itemChanged(it); });
+  if (foot.classList) foot.classList.toggle('kpi-foot-help-only', !dirty);
   foot.innerHTML =
-    '<p class="text-body-sm text-text-muted flex items-center gap-1.5">' +
-      (dirty
-        ? '<span class="material-symbols-outlined text-[16px] text-status-info">edit_note</span> Your changes count after you submit. The index shows your last submission.'
-        : '<span class="material-symbols-outlined text-[16px]">info</span> Role index = the total points of every KPI (Weight × Tier score), calculated when you submit.') +
-    '</p>' +
-    '<p class="kpi-status-help text-body-sm text-text-muted flex items-center gap-1.5">What achievement and tier mean' + tipBtn('status', 'achievement and tier') + '</p>';
+    (dirty
+      ? '<p class="text-body-sm text-text-muted flex items-center gap-1.5">' +
+          '<span class="material-symbols-outlined text-[16px] text-status-info">edit_note</span> Your changes count after you submit. The index shows your last submission.' +
+        '</p>'
+      : '') +
+    '<p class="kpi-status-help text-body-sm text-text-muted items-center gap-1.5">What achievement and tier mean' + tipBtn('status', 'achievement and tier') + '</p>';
 }
 
 function receiptHtml(r) {
   var d = S.dashboard;
   var ps = d.periodState || {};
   var c = roleChanges(r);
-  var b = band(r.index);
-  var tone = b.key === 'success' ? 'text-status-success-text' : b.key === 'info' ? 'text-status-info-text' : 'text-status-danger-text';
   var sent = c.lastAt || (r.evidence && r.evidence.Uploaded_At) || '';
   var stamp = sent ? dashStamp(sent) : '';
   var note = !ps.isOpen
@@ -239,10 +239,6 @@ function receiptHtml(r) {
       '<p class="submit-receipt-title">Submitted for ' + esc(MONTHS[d.month - 1] + ' ' + d.year) + '</p>' +
       '<p class="submit-receipt-meta">' + (stamp ? 'Last sent ' + esc(stamp) + ' • ' : '') + 'Declaration confirmed</p>' +
       '<p class="submit-receipt-note">' + esc(note) + '</p>' +
-    '</div>' +
-    '<div class="submit-receipt-score">' +
-      '<span class="submit-receipt-label">Role index</span>' +
-      '<span class="submit-receipt-value ' + tone + '" title="' + b.label + '">' + num(r.index) + '</span>' +
     '</div>' +
   '</div>';
 }

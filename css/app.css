@@ -300,6 +300,8 @@
   .kpi-input-table tfoot td { padding: .625rem .75rem; border-top: 1px solid #E2E8F0; background: #F8FAFC; }
   .kpi-status-help { display: none; }
   @media (max-width: 767px) { .kpi-status-help { display: flex; } }
+  .kpi-foot-help-only { display: none !important; }
+  @media (max-width: 767px) { .kpi-foot-help-only { display: flex !important; } }
   .pdf-sheet .tip-btn { display: none !important; }
   .pg-list { display: flex; flex-direction: column; gap: .375rem; }
   .pg-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(4rem, 12rem) 4.5rem; align-items: center; gap: .75rem; padding: .5rem .75rem; border-radius: .5rem; background: #F8FAFC; }
@@ -667,14 +669,7 @@
   .submit-receipt-title { font-size: 16px; font-weight: 700; color: #065F46; }
   .submit-receipt-meta { margin-top: .125rem; font-size: 12px; font-weight: 600; color: #047857; }
   .submit-receipt-note { margin-top: .375rem; font-size: 13px; line-height: 1.5; color: #475569; }
-  .submit-receipt-score { display: flex; flex-direction: column; align-items: center; gap: .25rem; min-width: 7.5rem; padding: .625rem 1rem; border-radius: .75rem; background: #fff; border: 1px solid #D1FAE5; }
-  .submit-receipt-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #64748B; }
-  .submit-receipt-value { font-size: 30px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
   [data-role-receipt].is-fresh .submit-receipt { animation: fade-in .3s ease-out 1 both; }
-  @media (max-width: 639px) {
-    .submit-receipt-score { flex-direction: row; width: 100%; justify-content: space-between; }
-    .submit-receipt-value { font-size: 26px; }
-  }
 
   .period-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem; }
   @media (min-width: 640px) { .period-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
@@ -983,10 +978,11 @@
     .kpi-input-table .kpi-name, .kpi-input-table .kpi-input, .kpi-input-table .kpi-status { grid-column: 1 / -1; }
     .kpi-input-table .kpi-input p[data-hint-for] { position: static; margin-top: .25rem; text-align: left; }
     .kpi-input-table .kpi-status > span { justify-content: flex-start; }
+    .kpi-input-table .kpi-weight > span { align-items: flex-start; }
     .kpi-input-table tfoot { display: block; width: 100%; }
     .kpi-input-table tfoot tr { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1rem; }
     .kpi-input-table tfoot td { display: block; padding: 0 !important; text-align: left !important; }
-    .kpi-input-table tfoot td:last-child, .kpi-input-table tfoot .kpi-unit { display: none !important; }
+    .kpi-input-table tfoot .kpi-total-gap, .kpi-input-table tfoot .kpi-unit { display: none !important; }
   }
 
   .settings-picker { display: none; }
