@@ -82,6 +82,106 @@ function pickGuideKpi(id) {
   renderGuideCalc();
 }
 
+function tierBands(label, t, s, strict) {
+  var I = Infinity;
+  var band = function (score, lo, loIn, hi, hiIn) { return { score: score, lo: lo, loIn: loIn, hi: hi, hiIn: hiIn }; };
+  if (label === 'Binary') return [band(1, t, true, t, true), band(0.2, null, false, null, false)];
+  if (label === 'Decrease') {
+    return strict
+      ? [band(1, -I, false, t, false), band(0.8, t, true, t, true), band(0.6, t, false, t + s, true),
+         band(0.4, t + s, false, t + 2 * s, true), band(0.2, t + 2 * s, false, I, false)]
+      : [band(1, -I, false, t, true), band(0.8, t, false, t + s, true), band(0.6, t + s, false, t + 2 * s, true),
+         band(0.4, t + 2 * s, false, t + 3 * s, true), band(0.2, t + 3 * s, false, I, false)];
+  }
+  return strict
+    ? [band(0.2, -I, false, t - 2 * s, false), band(0.4, t - 2 * s, true, t - s, false), band(0.6, t - s, true, t, false),
+       band(0.8, t, true, t, true), band(1, t, false, I, false)]
+    : [band(0.2, -I, false, t - 3 * s, false), band(0.4, t - 3 * s, true, t - 2 * s, false), band(0.6, t - 2 * s, true, t - s, false),
+       band(0.8, t - s, true, t, false), band(1, t, true, I, false)];
+}
+
+function bandHas(b, x) {
+  if (b.lo === null) return true;
+  var aboveLo = b.lo === -Infinity || (b.loIn ? x >= b.lo : x > b.lo);
+  var belowHi = b.hi === Infinity || (b.hiIn ? x <= b.hi : x < b.hi);
+  return aboveLo && belowHi;
+}
+
+function bandShort(b) {
+  var f = function (v) { return num(v, 2); };
+  if (b.lo === null) return 'any other value';
+  if (b.lo === b.hi) return '= ' + f(b.lo);
+  if (b.lo === -Infinity) return (b.hiIn ? '≤ ' : '< ') + f(b.hi);
+  if (b.hi === Infinity) return (b.loIn ? '≥ ' : '> ') + f(b.lo);
+  return f(b.lo) + ' to ' + f(b.hi);
+}
+
+function bandWords(b) {
+  var f = function (v) { return num(v, 2); };
+  if (b.lo === null) return 'any value other than the target';
+  if (b.lo === b.hi) return 'exactly ' + f(b.lo);
+  if (b.lo === -Infinity) return (b.hiIn ? 'up to ' : 'below ') + f(b.hi);
+  if (b.hi === Infinity) return (b.loIn ? f(b.lo) + ' or more' : 'above ' + f(b.lo));
+  return (b.loIn ? 'from ' : 'above ') + f(b.lo) + (b.hiIn ? ', up to ' : ', below ') + f(b.hi);
+}
+
+function bandReach(cur, next, bands) {
+  var f = function (v) { return num(v, 2); };
+  if (next.lo === next.hi || next.lo === null) return '= ' + f(next.lo === null ? bands[0].lo : next.lo);
+  return bands.indexOf(next) < bands.indexOf(cur)
+    ? (next.hiIn ? '≤ ' : '< ') + f(next.hi)
+    : (next.loIn ? '≥ ' : '> ') + f(next.lo);
+}
+
+function tierTrackHtml(bands, score, real, w) {
+  var n = bands.length;
+  var cur = bands.filter(function (b) { return bandHas(b, real) && Math.abs(b.score - score) < 1e-9; })[0] ||
+            bands.filter(function (b) { return Math.abs(b.score - score) < 1e-9; })[0];
+  var i = bands.indexOf(cur);
+  var frac = isFinite(cur.lo) && isFinite(cur.hi) && cur.lo !== null && cur.hi > cur.lo
+    ? Math.max(0.12, Math.min(0.88, (real - cur.lo) / (cur.hi - cur.lo))) : 0.5;
+  var pos = Math.max(3, Math.min(97, (i + frac) / n * 100));
+  var better = bands.filter(function (b) { return b.score > score + 1e-9; })
+    .sort(function (a, b) { return a.score - b.score; })[0];
+
+  var segs = bands.map(function (b) {
+    var hit = b === cur;
+    return '<div class="flex-1 min-w-0 px-1 py-1.5 text-center ' + tierClass(b.score) + (hit ? ' relative z-[1] ring-2 ring-inset ring-slate-700' : ' opacity-60') + '"' +
+      (hit ? ' aria-current="true"' : '') + ' title="' + esc('Tier ' + b.score.toFixed(1) + ' when realization is ' + bandWords(b)) + '">' +
+      '<p class="text-[12px] font-bold tabular-nums truncate">' + b.score.toFixed(1) + (w === null ? '' : ' • ' + num(w * b.score, 2) + ' pts') + '</p>' +
+      '<p class="text-[11px] font-semibold tabular-nums truncate">' + esc(bandShort(b)) + '</p>' +
+    '</div>';
+  }).join('');
+
+  var ticks = '';
+  if (bands[n - 1].lo !== null) {
+    var last = null;
+    for (var k = 0; k < n - 1; k++) {
+      var v = bands[k].hi;
+      if (v === last) continue;
+      last = v;
+      ticks += '<span class="absolute top-0 text-[11px] font-bold tabular-nums text-text-secondary" style="left:' + ((k + 1) / n * 100) + '%;transform:translateX(-50%)">' + esc(num(v, 2)) + '</span>';
+    }
+  }
+
+  return '<div>' +
+      '<p class="text-label-xs uppercase tracking-wider text-text-muted mb-1">Tier intervals</p>' +
+      '<div class="relative pt-5">' +
+        '<span class="absolute top-0 flex flex-col items-center pointer-events-none" style="left:' + pos + '%;transform:translateX(-50%)">' +
+          '<span class="text-[11px] font-bold tabular-nums leading-none text-text-primary">' + esc(num(real, 2)) + '</span>' +
+          '<span class="material-symbols-outlined text-[18px] leading-none -mt-0.5 text-text-primary" aria-hidden="true">arrow_drop_down</span>' +
+        '</span>' +
+        '<div class="flex rounded-lg overflow-hidden ring-1 ring-black/5 divide-x divide-white">' + segs + '</div>' +
+        (ticks ? '<div class="relative h-4 mt-1" aria-hidden="true">' + ticks + '</div>' : '') +
+      '</div>' +
+      '<p class="mt-1 text-body-sm text-text-secondary"><strong class="text-text-primary">Tier ' + score.toFixed(1) + ':</strong> realization ' + esc(cur.lo === null ? 'other than ' + num(bands[0].lo, 2) : bandWords(cur)) + '.' +
+        (better
+          ? ' Reach <strong class="text-text-primary">' + esc(bandReach(cur, better, bands)) + '</strong> for tier ' + better.score.toFixed(1) +
+            (w === null ? '' : ' (+' + esc(num(w * (better.score - score), 2)) + ' pts)') + '.'
+          : ' Top tier reached.') + '</p>' +
+    '</div>';
+}
+
 function renderGuideCalc() {
   var host = $('gc-result');
   if (!host) return;
@@ -107,7 +207,6 @@ function renderGuideCalc() {
   var score = calcScore(real, target, label, step, strict);
   var w = isNum(weight) && weight > 0 ? weight : null;
   var pts = w === null ? null : Math.round(w * score * 100) / 100;
-  var ladder = tierLadder({ Label: label, Target: target, Multiplier: step, Target_Is_B: strict });
 
   host.innerHTML =
     '<div class="rounded-xl border border-border-light bg-surface-page p-space-md h-full flex flex-col gap-space-sm">' +
@@ -124,19 +223,7 @@ function renderGuideCalc() {
       (pts === null ? '' :
         '<div class="h-2 w-full rounded-full bg-white ring-1 ring-border-light overflow-hidden" aria-hidden="true">' +
           '<div class="h-full rounded-full ' + tierClass(score) + '" style="width:' + Math.round(score * 100) + '%"></div></div>') +
-      '<div>' +
-        '<p class="text-label-xs uppercase tracking-wider text-text-muted mb-1">Where each tier starts</p>' +
-        '<div class="grid gap-1 ' + (ladder.length > 2 ? 'grid-cols-5' : 'grid-cols-2') + '">' +
-          ladder.map(function (st) {
-            var hit = Math.abs(st.score - score) < 1e-9;
-            return '<div class="rounded-md px-1.5 py-1 min-w-0 ' + tierClass(st.score) + (hit ? ' ring-2 ring-slate-700' : ' opacity-60') + '"' +
-              (hit ? ' aria-current="true"' : '') + ' title="' + esc('Tier ' + st.score.toFixed(1) + ' when realization is ' + st.rule) + '">' +
-              '<p class="text-[11px] font-bold tabular-nums">' + st.score.toFixed(1) + (w === null ? '' : ' • ' + num(w * st.score, 2) + ' pts') + '</p>' +
-              '<p class="text-[11px] font-semibold tabular-nums truncate">' + esc(st.rule) + '</p>' +
-            '</div>';
-          }).join('') +
-        '</div>' +
-      '</div>' +
+      tierTrackHtml(tierBands(label, target, step, strict), score, real, w) +
     '</div>';
 }
 
