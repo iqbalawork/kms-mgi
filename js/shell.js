@@ -138,9 +138,18 @@ function tierTrackHtml(bands, score, real, w) {
   var cur = bands.filter(function (b) { return bandHas(b, real) && Math.abs(b.score - score) < 1e-9; })[0] ||
             bands.filter(function (b) { return Math.abs(b.score - score) < 1e-9; })[0];
   var i = bands.indexOf(cur);
-  var frac = isFinite(cur.lo) && isFinite(cur.hi) && cur.lo !== null && cur.hi > cur.lo
-    ? Math.max(0.12, Math.min(0.88, (real - cur.lo) / (cur.hi - cur.lo))) : 0.5;
-  var pos = Math.max(3, Math.min(97, (i + frac) / n * 100));
+  var finite = function (v) { return v !== null && isFinite(v); };
+  var at = function (slot) {
+    return 'calc(' + (slot / n * 100) + '% + ' + (4 * Math.floor(slot) - slot * (n - 1) * 4 / n) + 'px)';
+  };
+  var gapAt = function (k) {
+    return 'calc(' + ((k + 1) / n * 100) + '% + ' + (4 * k + 2 - (k + 1) * (n - 1) * 4 / n) + 'px)';
+  };
+  var pos;
+  if (cur.lo !== cur.hi && finite(cur.hi) && real === cur.hi && i < n - 1) pos = gapAt(i);
+  else if (cur.lo !== cur.hi && finite(cur.lo) && real === cur.lo && i > 0) pos = gapAt(i - 1);
+  else if (finite(cur.lo) && finite(cur.hi) && cur.hi > cur.lo) pos = at(i + Math.max(0.08, Math.min(0.92, (real - cur.lo) / (cur.hi - cur.lo))));
+  else pos = at(i + 0.5);
   var better = bands.filter(function (b) { return b.score > score + 1e-9; })
     .sort(function (a, b) { return a.score - b.score; })[0];
 
@@ -160,17 +169,19 @@ function tierTrackHtml(bands, score, real, w) {
       var v = bands[k].hi;
       if (v === last) continue;
       last = v;
-      ticks += '<span class="absolute top-0 text-[11px] font-bold tabular-nums text-text-secondary" style="left:calc(' + ((k + 1) / n * 100) + '% + ' + (4 * k + 2 - (k + 1) * (n - 1) * 4 / n) + 'px);transform:translateX(-50%)">' + esc(num(v, 2)) + '</span>';
+      ticks += '<span class="absolute top-0 text-[11px] font-bold tabular-nums text-text-secondary" style="left:' + gapAt(k) + ';transform:translateX(-50%)">' + esc(num(v, 2)) + '</span>';
     }
   }
 
   return '<div>' +
       '<p class="text-label-xs uppercase tracking-wider text-text-muted mb-1">Tier intervals</p>' +
-      '<div class="relative pt-5">' +
-        '<span class="absolute top-0 flex flex-col items-center pointer-events-none" style="left:' + pos + '%;transform:translateX(-50%)">' +
-          '<span class="text-[11px] font-bold tabular-nums leading-none text-text-primary">' + esc(num(real, 2)) + '</span>' +
-          '<span class="material-symbols-outlined text-[18px] leading-none -mt-0.5 text-text-primary" aria-hidden="true">arrow_drop_down</span>' +
-        '</span>' +
+      '<div>' +
+        '<div class="relative h-5 mx-0.5">' +
+          '<span class="absolute top-0 flex flex-col items-center pointer-events-none" style="left:' + pos + ';transform:translateX(-50%)">' +
+            '<span class="text-[11px] font-bold tabular-nums leading-none text-text-primary">' + esc(num(real, 2)) + '</span>' +
+            '<span class="material-symbols-outlined text-[18px] leading-none -mt-0.5 text-text-primary" aria-hidden="true">arrow_drop_down</span>' +
+          '</span>' +
+        '</div>' +
         '<div class="flex gap-1 p-0.5">' + segs + '</div>' +
         (ticks ? '<div class="relative h-4 mt-0.5 mx-0.5" aria-hidden="true">' + ticks + '</div>' : '') +
       '</div>' +
