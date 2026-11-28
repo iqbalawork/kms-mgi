@@ -146,7 +146,7 @@ function tierTrackHtml(bands, score, real, w) {
 
   var segs = bands.map(function (b) {
     var hit = b === cur;
-    return '<div class="flex-1 min-w-0 px-1 py-1.5 text-center ' + tierClass(b.score) + (hit ? ' relative z-[1] ring-2 ring-inset ring-slate-700' : ' opacity-60') + '"' +
+    return '<div class="flex-1 min-w-0 px-1 py-1.5 text-center rounded-md ' + tierClass(b.score) + (hit ? ' ring-2 ring-slate-700' : ' opacity-60') + '"' +
       (hit ? ' aria-current="true"' : '') + ' title="' + esc('Tier ' + b.score.toFixed(1) + ' when realization is ' + bandWords(b)) + '">' +
       '<p class="text-[12px] font-bold tabular-nums truncate">' + b.score.toFixed(1) + (w === null ? '' : ' • ' + num(w * b.score, 2) + ' pts') + '</p>' +
       '<p class="text-[11px] font-semibold tabular-nums truncate">' + esc(bandShort(b)) + '</p>' +
@@ -160,7 +160,7 @@ function tierTrackHtml(bands, score, real, w) {
       var v = bands[k].hi;
       if (v === last) continue;
       last = v;
-      ticks += '<span class="absolute top-0 text-[11px] font-bold tabular-nums text-text-secondary" style="left:' + ((k + 1) / n * 100) + '%;transform:translateX(-50%)">' + esc(num(v, 2)) + '</span>';
+      ticks += '<span class="absolute top-0 text-[11px] font-bold tabular-nums text-text-secondary" style="left:calc(' + ((k + 1) / n * 100) + '% + ' + (4 * k + 2 - (k + 1) * (n - 1) * 4 / n) + 'px);transform:translateX(-50%)">' + esc(num(v, 2)) + '</span>';
     }
   }
 
@@ -171,8 +171,8 @@ function tierTrackHtml(bands, score, real, w) {
           '<span class="text-[11px] font-bold tabular-nums leading-none text-text-primary">' + esc(num(real, 2)) + '</span>' +
           '<span class="material-symbols-outlined text-[18px] leading-none -mt-0.5 text-text-primary" aria-hidden="true">arrow_drop_down</span>' +
         '</span>' +
-        '<div class="flex rounded-lg overflow-hidden ring-1 ring-black/5 divide-x divide-white">' + segs + '</div>' +
-        (ticks ? '<div class="relative h-4 mt-1" aria-hidden="true">' + ticks + '</div>' : '') +
+        '<div class="flex gap-1 p-0.5">' + segs + '</div>' +
+        (ticks ? '<div class="relative h-4 mt-0.5 mx-0.5" aria-hidden="true">' + ticks + '</div>' : '') +
       '</div>' +
       '<p class="mt-1 text-body-sm text-text-secondary"><strong class="text-text-primary">Tier ' + score.toFixed(1) + ':</strong> realization ' + esc(cur.lo === null ? 'other than ' + num(bands[0].lo, 2) : bandWords(cur)) + '.' +
         (better
