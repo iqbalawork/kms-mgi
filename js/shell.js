@@ -216,7 +216,7 @@ function renderGuideCalc() {
           '<p class="text-body-md text-text-primary">' + (pts === null
             ? 'Tier score <strong>' + score.toFixed(1) + '</strong>. Add a weight to see the points.'
             : 'This KPI adds <strong>' + esc(num(pts, 2)) + '</strong> of ' + esc(num(w, 2)) + ' points to your role index.') + '</p>' +
-          '<p class="text-body-sm text-text-muted">Realization ' + esc(num(real, 2)) + ' against target ' + esc(targetLabel({ Label: label, Target: target, Target_Is_B: strict })) +
+          '<p class="text-body-sm text-text-muted">Realization ' + esc(num(real, 2)) + ' against target ' + esc(strict && !binary ? (label === 'Decrease' ? '< ' : '> ') + num(target, 2) : targetLabel({ Label: label, Target: target })) +
             (binary ? '' : ', tier step ' + esc(num(step, 2))) + '.</p>' +
         '</div>' +
       '</div>' +
