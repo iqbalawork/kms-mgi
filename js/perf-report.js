@@ -369,7 +369,7 @@ function matrixRowHtml(k, i) {
       return '<td class="!px-0.5 !py-2 text-center tabular-nums whitespace-nowrap font-semibold ' + tierClass(c.score) + '"' +
         ' title="' + esc(MONTHS[mi] + ': tier score ' + num(c.score, 2) +
           (c.auto ? ', off-cycle, scored automatically' : c.realization !== null && c.realization !== undefined ? ', realization ' + c.realization : '')) + '">' +
-        num(c.weighted, 2) + '%</td>';
+        num(c.weighted, 2) + '</td>';
     }).join('') +
   '</tr>';
 }
@@ -551,6 +551,12 @@ function meetsTarget(k, r) {
 
 function deepDiveInsights(data, k) {
   var better = k.Label === 'Decrease' ? -1 : 1;
+  var binary = k.Label === 'Binary';
+  var miss = function (pt) { return Math.abs(pt.r - Number(k.Target)); };
+  var gain = function (a, b) {
+    var d = binary ? miss(b) - miss(a) : (a.r - b.r) * better;
+    return Math.abs(d) < 1e-9 ? 0 : d;
+  };
   var points = deepDiveKpiMonths(data, k).map(function (i) {
     var c = k.months[i];
     return c && isNum(c.realization) ? { i: i, r: Number(c.realization), score: isNum(c.score) ? Number(c.score) : 0 } : null;
@@ -559,8 +565,7 @@ function deepDiveInsights(data, k) {
 
   var quality = function (a, b) {
     if (a.score !== b.score) return a.score - b.score;
-    if (k.Label !== 'Binary' && a.r !== b.r) return (a.r - b.r) * better;
-    return 0;
+    return gain(a, b);
   };
   var best = points[0];
   var weakest = points[0];
@@ -574,9 +579,7 @@ function deepDiveInsights(data, k) {
   var prev = points.length > 1 ? points[points.length - 2] : null;
   var trend = null;
   if (prev) {
-    var delta = k.Label === 'Binary'
-      ? (meetsTarget(k, last.r) ? 1 : 0) - (meetsTarget(k, prev.r) ? 1 : 0)
-      : (last.r - prev.r) * better;
+    var delta = gain(last, prev);
     trend = delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat';
   }
 
@@ -620,7 +623,7 @@ function deepDiveInsightsHtml(data, k) {
   return '<div class="grid grid-cols-2 lg:grid-cols-4 gap-space-sm">' +
     card('border-l-emerald-400', 'emoji_events', 'text-status-success', 'Best month',
       esc(month(ins.best)) + ' <span class="font-semibold text-text-secondary">' + esc(fmtKpiValue(ins.best.r, unit)) + '</span>',
-      'Tier ' + ins.best.score.toFixed(1) + ' • ' + (k.Label === 'Decrease' ? 'lowest value' : k.Label === 'Binary' ? 'target matched' : 'highest value'), full(ins.best)) +
+      'Tier ' + ins.best.score.toFixed(1) + ' • ' + (k.Label === 'Decrease' ? 'lowest value' : k.Label === 'Binary' ? (meetsTarget(k, ins.best.r) ? 'target matched' : 'closest to target') : 'highest value'), full(ins.best)) +
     (ins.weakest
       ? card('border-l-red-400', 'south', 'text-status-danger', 'Weakest month',
           esc(month(ins.weakest)) + ' <span class="font-semibold text-text-secondary">' + esc(fmtKpiValue(ins.weakest.r, unit)) + '</span>',
@@ -706,7 +709,7 @@ function deepDiveLadderHtml(k) {
     '<div class="grid gap-1.5 ' + (steps.length > 2 ? 'grid-cols-2 sm:grid-cols-5' : 'grid-cols-2') + '">' +
       steps.map(function (st) {
         return '<div class="rounded-md px-2.5 py-1.5 min-w-0 ' + tierClass(st.score) + '" title="Tier ' + st.score.toFixed(1) + ' when realization is ' + esc(st.rule + unit) + '">' +
-          '<p class="text-[11px] font-bold">Tier ' + st.score.toFixed(1) + ' • ' + num(st.score * (Number(k.WeightPercent) || 0), 2) + '%</p>' +
+          '<p class="text-[11px] font-bold">Tier ' + st.score.toFixed(1) + ' • ' + num(st.score * (Number(k.WeightPercent) || 0), 2) + ' pts</p>' +
           '<p class="text-label-sm font-semibold tabular-nums truncate">' + esc(st.rule) + '</p>' +
         '</div>';
       }).join('') +
@@ -737,7 +740,7 @@ function deepDiveChartConfig(data, k) {
         : f === 'weakest' ? { index: n, text: 'Weakest • ' + value, color: FLAG_COLORS.weakest, strong: true }
         : { index: n, text: value, color: '#475569', strong: false });
     }
-    if (c && isNum(c.weighted)) marks.index.push({ index: n, text: num(c.weighted, 2) + '%' });
+    if (c && isNum(c.weighted)) marks.index.push({ index: n, text: num(c.weighted, 2) });
   });
 
   return {
@@ -804,7 +807,7 @@ function deepDiveChartConfig(data, k) {
           max: Math.round(weight * 1.45 * 100) / 100,
           position: 'left',
           grid: { color: DASH_COLORS.grid },
-          title: { display: true, text: 'Index %', color: DD_INDEX_COLOR },
+          title: { display: true, text: 'Points', color: DD_INDEX_COLOR },
           afterBuildTicks: function (axis) { axis.ticks = [{ value: 0 }, { value: weight }]; },
           ticks: { color: DD_INDEX_COLOR, callback: function (v) { return num(v, 2); } }
         },
@@ -886,7 +889,7 @@ function deepDiveTableHtml(data, k) {
           Number(c.score).toFixed(1) + '</span>'
         : c && isNum(c.score) ? tierChip(c.score) : dash) + '</td>' +
       '<td class="!px-2 !py-2 text-right tabular-nums ' + (auto ? 'text-text-muted' : 'font-semibold') + '"' + (auto ? ' title="' + esc(autoTip) + '"' : '') + '>' +
-        (c && isNum(c.weighted) ? esc(num(c.weighted, 2)) + '%' : dash) + '</td>' +
+        (c && isNum(c.weighted) ? esc(num(c.weighted, 2)) : dash) + '</td>' +
     '</tr>';
   }).join('');
 
