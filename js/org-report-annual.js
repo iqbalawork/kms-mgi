@@ -132,6 +132,11 @@ function rptSpCell(r, withRemarks) {
 var RPT_SCORE_HEAD = '<th class="text-right">Avg KPI</th><th class="text-right">KBI</th><th class="text-right">360</th>' +
   '<th class="text-right">Discipline</th><th class="text-right">Performance Score</th><th class="text-center">Grade</th>';
 
+function rptShortNote(md) {
+  var n = md.recognition.short.length;
+  return n ? rptNote(plural(n, 'person', 'people') + ' with fewer than ' + plural(md.recognition.minMonths, 'KPI Month') + ' ' + (n === 1 ? 'is' : 'are') + ' not ranked.') : '';
+}
+
 function rptTopBlock(md) {
   var rows = md.top.shown.map(function (x) {
     return rptScoreRow(x, '<td>' + esc(x.row.Division) + '</td><td class="text-right tabular-nums">' + (x.row.kpiMonths || 0) + '</td>' + rptSpCell(x.row));
@@ -139,16 +144,15 @@ function rptTopBlock(md) {
   return {
     title: 'Top 10 Performers',
     sub: esc('FY' + md.year + ' • ' + md.scopeLabel),
-    intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">Ranked by Performance Score, then Avg KPI Score, then SP (no SP first, then SP1, SP2, SP3), then KPI Months. ' +
-      'People with the same values share a rank. Each person is ranked once, on their Home Role scorecard.</p>',
+    intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">' + esc(recTopRule(md.recognition.minMonths)) + '</p>',
     cols: rptCols([60, null, 140, 140, 120, 80, 60, 80, 66, 66, 90, 120, 64]),
     head: '<tr><th class="text-center">Rank</th><th>Employee</th><th>Position</th><th>Department</th><th>Division</th>' +
       '<th class="text-right">KPI Months</th><th>SP</th>' + RPT_SCORE_HEAD + '</tr>',
     rows: rows,
     groups: rows.map(function () { return false; }),
     legend: rptGradeLine(md),
-    empty: 'No one has a final Performance Score yet.',
-    after: md.top.more ? rptNote('And ' + plural(md.top.more, 'more person', 'more people') + ' with the same scores as the last row.') : ''
+    empty: md.recognition.shortScored ? 'No one reaches the minimum KPI Months.' : 'No one has a Performance Score yet.',
+    after: (md.top.more ? rptNote('And ' + plural(md.top.more, 'more person', 'more people') + ' with the same scores as the last row.') : '') + rptShortNote(md)
   };
 }
 
@@ -166,8 +170,7 @@ function rptTopDeptBlock(md) {
   return {
     title: 'Top 5 Department',
     sub: esc('FY' + md.year + ' • ' + md.scopeLabel),
-    intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">Departments ranked by the average Avg KPI Score of their scorecards, then by average Performance Score. ' +
-      'Each scorecard counts in the department of its role in Master KPIs, so an Additional Role counts where that role sits.</p>',
+    intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">' + esc(recDeptRule()) + '</p>',
     cols: rptCols([60, null, 190, 110, 100, 80, 80, 100, 120, 170, 90]),
     head: '<tr><th class="text-center">Rank</th><th>Department</th><th>Division</th><th class="text-right">Scorecards</th><th class="text-right">Avg KPI</th>' +
       '<th class="text-right">KBI</th><th class="text-right">360</th><th class="text-right">Discipline</th><th class="text-right">Avg Performance Score</th><th>Grade Mix</th>' +
@@ -192,15 +195,14 @@ function rptDisciplineBlock(md) {
   return {
     title: 'Top 5 Discipline',
     sub: esc('FY' + md.year + ' • ' + md.scopeLabel),
-    intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">Ranked by Discipline Score, then SP (no SP first, then SP1, SP2, SP3). ' +
-      'People with the same values share a rank. Each person counts once, on their Home Role.</p>',
+    intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">' + esc(recDisciplineRule(md.recognition.minMonths)) + '</p>',
     cols: rptCols([60, null, 190, 180, 150, 100, 80, 90, 120, 70]),
     head: '<tr><th class="text-center">Rank</th><th>Employee</th><th>Position</th><th>Department</th><th>Division</th>' +
       '<th class="text-right">Discipline</th><th>SP</th><th class="text-right">Avg KPI</th><th class="text-right">Performance Score</th><th class="text-center">Grade</th></tr>',
     rows: rows,
     groups: rows.map(function () { return false; }),
-    empty: 'No Discipline Score is filled yet.',
-    after: md.discipline.more ? rptNote('And ' + plural(md.discipline.more, 'more person', 'more people') + ' with the same values as the last row.') : ''
+    empty: md.recognition.shortDiscipline ? 'No one reaches the minimum KPI Months.' : 'No Discipline Score is filled yet.',
+    after: (md.discipline.more ? rptNote('And ' + plural(md.discipline.more, 'more person', 'more people') + ' with the same values as the last row.') : '') + rptShortNote(md)
   };
 }
 
@@ -267,7 +269,7 @@ function rptResultsBlock(md) {
     rows: built.rows,
     groups: built.groups,
     legend: rptGradeLine(md),
-    after: rptNote('Rank is the company rank from the Top 10 rules. Additional Roles, inactive roles, and scorecards without a Performance Score show a dash.')
+    after: rptNote('Rank follows the Top 10 rules within this report. Additional Roles, inactive roles, people below the minimum KPI Months, and scorecards without a Performance Score show a dash.')
   };
 }
 

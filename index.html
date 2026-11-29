@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..500,0..1,0&icon_names=account_circle,account_tree,add,admin_panel_settings,alarm,analytics,apartment,arrow_back,arrow_downward,arrow_drop_down,arrow_forward,arrow_upward,assignment_ind,assignment_late,assignment_turned_in,badge,balance,bar_chart,block,box,calculate,calendar_month,calendar_view_month,cancel,category,check,check_circle,chevron_right,clear,close,cloud_done,cloud_off,cloud_upload,compare,compare_arrows,computer,content_copy,csv,dashboard,date_range,delete,description,done,download,draft,edit,edit_calendar,edit_note,edit_square,email,emoji_events,error,event,event_available,event_busy,event_repeat,event_upcoming,expand,expand_less,expand_more,fact_check,falling,favorite,filter_alt,filter_alt_off,flag,folder_open,gavel,grade,group,group_add,groups,help,history,hourglass_bottom,hourglass_empty,hourglass_top,inbox,info,input,insights,inventory_2,join_inner,key,keyboard_capslock,label,landscape,leaderboard,library_books,lightbulb,link,lock,lock_clock,lock_open,lock_reset,login,logout,mail,mark_email_unread,menu,menu_book,menu_open,military_tech,monitor_heart,monitoring,move,notes,notification_important,notifications_active,notifications_paused,overview,password,pending,pending_actions,people,person,person_add,person_alert,person_off,person_remove,person_search,picture_as_pdf,playlist_add,query_stats,radio,radio_button_unchecked,refresh,remove,report,resize,restart_alt,rule,save,schedule,schedule_send,science,score,script,search,search_off,send,settings,south,start,step,sticky_note_2,stop,style,support,support_agent,swap_horiz,swap_vert,switch,tab,table,table_chart,table_view,target,task_alt,thumb_up,toggle_off,toggle_on,tooltip,trending_down,trending_flat,trending_up,tune,undo,unfold_more,unsubscribe,upcoming,upload_file,verified,verified_user,visibility,visibility_off,warning,watch,weight,work,workspace_premium&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="./css/app.css?v=2de7c0d3">
-  <link rel="stylesheet" href="./css/tailwind.css?v=da67a664">
+  <link rel="stylesheet" href="./css/app.css?v=cf676e04">
+  <link rel="stylesheet" href="./css/tailwind.css?v=c8d22e7e">
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
 </head>
 
@@ -1063,6 +1063,11 @@
             <div id="eval-actions" class="flex flex-wrap items-center gap-2 shrink-0"></div>
           </header>
 
+          <div id="eval-tabs" class="seg mb-4" role="tablist" aria-label="Performance Evaluation views">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-eval-tab="scorecards" onclick="MGI.setEvalTab('scorecards')"><span class="material-symbols-outlined text-[18px]">badge</span> Scorecards</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-eval-tab="recognition" onclick="MGI.setEvalTab('recognition')"><span class="material-symbols-outlined text-[18px]">emoji_events</span> Recognition</button>
+          </div>
+
           <div id="eval-filter-bar" class="lg:sticky lg:top-16 z-20 bg-white border border-slate-200 shadow-xs rounded-xl px-4 py-3 mb-space-lg flex flex-col md:flex-row md:items-end gap-3">
             <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 flex-1">
               <div>
@@ -1077,11 +1082,20 @@
                 <label for="eval-division" class="form-label">Division</label>
                 <select id="eval-division" class="field" onchange="MGI.onEvalDivisionChange()"><option value="">All Divisions</option></select>
               </div>
-              <div>
+              <div data-eval-only="recognition" class="hidden">
+                <label for="eval-min" class="form-label">Minimum KPI Months</label>
+                <select id="eval-min" class="field" onchange="MGI.onRecMinChange()">
+                  <option value="0">No minimum</option>
+                  <option value="3">3 months</option>
+                  <option value="6" selected>6 months</option>
+                  <option value="9">9 months</option>
+                </select>
+              </div>
+              <div data-eval-only="scorecards">
                 <label for="eval-department" class="form-label">Department</label>
                 <select id="eval-department" class="field" onchange="MGI.onEvalFilter()"><option value="">All Departments</option></select>
               </div>
-              <div>
+              <div data-eval-only="scorecards">
                 <label for="eval-status" class="form-label">Status</label>
                 <select id="eval-status" class="field" onchange="MGI.onEvalFilter()">
                   <option value="">All scorecards</option>
@@ -1091,7 +1105,7 @@
                   <option value="sp">With SP</option>
                 </select>
               </div>
-              <div>
+              <div data-eval-only="scorecards">
                 <label for="eval-search" class="form-label">Search</label>
                 <input id="eval-search" type="search" class="field" placeholder="NIK or name" oninput="MGI.onEvalSearch()">
               </div>
@@ -1103,9 +1117,9 @@
 
           <div id="eval-banner" class="empty:hidden mb-space-lg"></div>
 
-          <div id="eval-rules" class="bg-surface-card rounded-xl shadow-level-1 border border-border-light px-4 py-3 mb-space-lg"></div>
+          <div id="eval-rules" data-eval-only="scorecards" class="bg-surface-card rounded-xl shadow-level-1 border border-border-light px-4 py-3 mb-space-lg"></div>
 
-          <section id="eval-upload" class="scroll-mt-32 bg-surface-card rounded-xl shadow-level-1 border border-border-light mb-space-lg overflow-hidden">
+          <section id="eval-upload" data-eval-only="scorecards" class="scroll-mt-32 bg-surface-card rounded-xl shadow-level-1 border border-border-light mb-space-lg overflow-hidden">
             <button id="eval-upload-toggle" type="button" class="w-full px-5 py-4 flex items-center gap-3 text-left transition-all duration-150 hover:bg-slate-50" onclick="MGI.toggleEvalUpload()" aria-expanded="true" aria-controls="eval-upload-body">
               <span class="w-9 h-9 rounded-lg bg-slate-50 ring-1 ring-slate-200/70 text-slate-600 flex items-center justify-center shrink-0">
                 <span class="material-symbols-outlined text-[20px]">upload_file</span>
@@ -1178,9 +1192,11 @@
           </section>
 
 
-          <div id="eval-stats" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-lg"></div>
+          <div id="eval-recognition" data-eval-only="recognition" class="hidden"></div>
 
-          <div class="pin-card bg-surface-card rounded-xl shadow-level-1 border border-border-light">
+          <div id="eval-stats" data-eval-only="scorecards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-lg"></div>
+
+          <div class="pin-card bg-surface-card rounded-xl shadow-level-1 border border-border-light" data-eval-only="scorecards">
             <div class="px-4 py-3 border-b border-border-light">
               <h2 class="text-title-md text-text-primary">Scorecards</h2>
               <p id="eval-table-note" class="text-body-sm text-text-muted"></p>
@@ -1323,7 +1339,7 @@
 <script src="./js/config.js?v=b6462838"></script>
 <script src="./js/core.js?v=1acd3b19"></script>
 <script src="./js/logo.js?v=6cd91d62"></script>
-<script src="./js/state.js?v=d031f751"></script>
+<script src="./js/state.js?v=06e353c1"></script>
 <script src="./js/util.js?v=058b044d"></script>
 <script src="./js/auth.js?v=946f9a75"></script>
 <script src="./js/access-year.js?v=5cb5b1e2"></script>
@@ -1345,10 +1361,11 @@
 <script src="./js/perf-report.js?v=00ead26b"></script>
 <script src="./js/points-go.js?v=13944ad7"></script>
 <script src="./js/report-pdf.js?v=299b0594"></script>
-<script src="./js/org-report.js?v=b49f00d9"></script>
-<script src="./js/org-report-ui.js?v=41c914a9"></script>
-<script src="./js/org-report-annual.js?v=e1d647a3"></script>
-<script src="./js/evaluation.js?v=26b7773a"></script>
+<script src="./js/org-report.js?v=acd3c76a"></script>
+<script src="./js/org-report-ui.js?v=78653aa1"></script>
+<script src="./js/org-report-annual.js?v=4f833acb"></script>
+<script src="./js/evaluation.js?v=a9b11757"></script>
+<script src="./js/recognition.js?v=31e498c6"></script>
 <script src="./js/evaluation-edit.js?v=518f50d5"></script>
 <script src="./js/settings-performance.js?v=6fe5b3ea"></script>
 <script src="./js/settings-kpi-health.js?v=3d42f176"></script>
@@ -1360,6 +1377,6 @@
 <script src="./js/departments.js?v=b1d567ac"></script>
 <script src="./js/guide-admin.js?v=ea3039c1"></script>
 <script src="./js/guide-reviewer.js?v=152f12ee"></script>
-<script src="./js/main.js?v=b01a91f7"></script>
+<script src="./js/main.js?v=7db35a12"></script>
 </body>
 </html>

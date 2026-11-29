@@ -98,6 +98,7 @@ function rptPerson(r) {
     '<span class="whitespace-nowrap text-[11px] text-text-muted tabular-nums">NIK ' + esc(r.NIK) + '</span>' +
     (r.isHome === false ? '<span class="pill pill-maroon whitespace-nowrap !py-0 !px-1.5 !text-[11px]">Additional Role</span>' : '') +
     (r.roleInactive ? '<span class="pill pill-neutral whitespace-nowrap !py-0 !px-1.5 !text-[11px]">Inactive Role</span>' : '') +
+    (r.userActive === false ? '<span class="pill pill-neutral whitespace-nowrap !py-0 !px-1.5 !text-[11px]">Inactive employee</span>' : '') +
   '</span>';
 }
 

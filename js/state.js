@@ -99,6 +99,8 @@ var S = {
   evaluation:  null,
   evalYear:    null,
   evalPage:    1,
+  evalTab:     'scorecards',
+  recAll:      {},
   EVAL_PAGE_SIZE: 25,
   evalTimer:   null,
   evalEdit:    null,
@@ -365,6 +367,8 @@ var SP_OPTIONS = ['', 'SP1', 'SP2', 'SP3'];
 var REMARKS_MAX = 500;
 
 var EVAL_COLS = 9;
+
+var REC_MIN_MONTHS = 6;
 
 var EVAL_TEMPLATE_HEADERS = ['Year', 'NIK', 'Full Name', 'Position', 'Department', 'Avg KPI', 'KBI Score', '360 Score', 'Discipline Score', 'SP Level', 'Remarks SP'];
 var EVAL_UPLOAD_HEADERS = ['Year', 'NIK', 'Position', 'Department', 'KBI Score', '360 Score', 'Discipline Score', 'SP Level', 'Remarks SP'];

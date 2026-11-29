@@ -50,6 +50,7 @@ function openReportDownload(kind) {
     division: scope ? '' : annual ? (evalDivision ? evalDivision.value : '') : sumDivision(),
     origin: origin,
     scope: scope,
+    minMonths: annual ? recMin() : 0,
     released: !!(annual && src.rules && src.rules.released),
     sections: sections
   };
@@ -116,6 +117,13 @@ function renderReportDialog() {
       }).join('') +
     '</select></div>';
 
+  var minimum = !annual ? '' : '<div><label for="rpt-min" class="form-label">Minimum KPI Months</label>' +
+    '<select id="rpt-min" class="field" onchange="MGI.onReportDialog()" title="Applies to the Top 10 Performers and Top 5 Discipline">' +
+      [0, 3, 6, 9].map(function (n) {
+        return '<option value="' + n + '"' + (n === d.minMonths ? ' selected' : '') + '>' + (n ? n + ' months' : 'No minimum') + '</option>';
+      }).join('') +
+    '</select></div>';
+
   var list = RPT_SECTIONS[d.kind].map(function (s) {
     var on = s.fixed || d.sections[s.key];
     return '<label class="flex items-start gap-3 rounded-lg border border-border-light px-3 py-2.5' +
@@ -150,7 +158,7 @@ function renderReportDialog() {
           '</div>' +
         '</div>' +
         '<div class="px-6 pb-5 flex flex-col gap-4">' +
-          '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">' + period + origin + division + '</div>' +
+          '<div class="grid grid-cols-1 ' + (annual ? 'sm:grid-cols-2' : 'sm:grid-cols-3') + ' gap-3">' + period + origin + division + minimum + '</div>' +
           draft +
           '<div><p class="form-label">Sections</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' + list + '</div></div>' +
           '<p class="flex items-start gap-2 text-label-sm text-text-muted">' +
@@ -175,6 +183,8 @@ function onReportDialog() {
   var month = $('rpt-month');
   var division = $('rpt-division');
   var origin = $('rpt-origin');
+  var min = annualDialog(d) ? $('rpt-min') : null;
+  if (min && isNum(parseInt(min.value, 10))) d.minMonths = parseInt(min.value, 10);
   if (origin && (origin.value || '') !== (d.origin || '')) {
     d.origin = origin.value || '';
     if (!d.scope && division) division.value = '';
@@ -233,6 +243,7 @@ function downloadOrgReport() {
     division: d.division,
     origin: d.origin || '',
     scope: d.scope,
+    minMonths: d.minMonths,
     sections: Object.assign({}, d.sections),
     admin: !!(S.user && S.user.isAdmin),
     when: new Date(),
@@ -696,6 +707,60 @@ function rptKpiFirstKeys() {
   return [rptKpiKey, function (r) { return isNum(r.score) ? r.score : -1; }];
 }
 
+function recMinText(min) {
+  return min > 0 ? 'Only people with at least ' + plural(min, 'KPI Month') + ' are ranked. ' : '';
+}
+
+function recTopRule(min) {
+  return 'Ranked by Performance Score, then Avg KPI Score, then SP (no SP first, then SP1, SP2, SP3), then KPI Months. ' + recMinText(min) +
+    'People with the same values share a rank. Each person is ranked once, on their Home Role scorecard.';
+}
+
+function recDeptRule() {
+  return 'Departments ranked by the average Avg KPI Score of their scorecards, then by average Performance Score. ' +
+    'Each scorecard counts in the department of its role in Master KPIs, so an Additional Role counts where that role sits.';
+}
+
+function recDisciplineRule(min) {
+  return 'Ranked by Discipline Score, then SP (no SP first, then SP1, SP2, SP3). ' + recMinText(min) +
+    'People with the same values share a rank. Each person counts once, on their Home Role.';
+}
+
+function recognitionModel(ev, opts) {
+  var min = isNum(opts.minMonths) ? opts.minMonths : REC_MIN_MONTHS;
+  var inScope = rptInScope(opts);
+  var all = ev.rows || [];
+  var people = rptPickPeople(all, function (r) { return r.kpiMonths || 0; }).filter(inScope);
+  var enough = function (r) { return (r.kpiMonths || 0) >= min; };
+  var scored = function (r) { return r.complete && isNum(r.score); };
+  var eligible = people.filter(enough);
+  var short = people.filter(function (r) { return !enough(r); });
+  var ranked = rptRank(eligible.filter(scored), rptEvalKeys());
+  var disc = rptRank(eligible.filter(function (r) { return isNum(r.discipline); }), [function (r) { return r.discipline; }, rptSpKey]);
+  var cards = all.filter(inScope).filter(function (r) { return !r.roleInactive; });
+  var depts = rptRank(rptDeptGroups(cards).filter(function (d) { return isNum(d.avgKpi); }), rptKpiFirstKeys());
+  var rankOf = {};
+  ranked.forEach(function (x) { rankOf[x.row.Eval_ID] = x.rank; });
+  var within = function (list, n) { return list.filter(function (x) { return x.rank <= n; }); };
+  return {
+    minMonths: min,
+    people: people,
+    eligible: eligible,
+    short: short,
+    shortScored: short.filter(scored).length,
+    shortDiscipline: short.filter(function (r) { return isNum(r.discipline); }).length,
+    pending: eligible.length - ranked.length,
+    ranked: ranked,
+    rankOf: rankOf,
+    top: rptTop(ranked, 10, 15),
+    topAll: within(ranked, 10),
+    depts: rptTop(depts, 5, 8),
+    deptsAll: within(depts, 5),
+    discipline: rptTop(disc, 5, 8),
+    disciplineAll: within(disc, 5)
+  };
+}
+
 function rptAnnualModel(ev, recap, opts) {
   var trial = ev.trialMonths || [];
   var rows = (ev.rows || []).filter(rptInScope(opts));
@@ -711,8 +776,7 @@ function rptAnnualModel(ev, recap, opts) {
   var people = rptPickPeople(rows, function (r) { return r.kpiMonths || 0; });
   var scored = people.filter(function (r) { return r.complete && isNum(r.score); });
   var ranked = rptRank(scored, rptEvalKeys());
-  var rankOf = {};
-  ranked.forEach(function (x) { rankOf[x.row.Eval_ID] = x.rank; });
+  var rec = recognitionModel(ev, opts);
 
   var cards = rows.filter(function (r) { return !r.roleInactive; });
   var groups = rptGroupBy(cards, 'Division').map(function (g) {
@@ -732,7 +796,8 @@ function rptAnnualModel(ev, recap, opts) {
     rows: rows,
     people: people,
     ranked: ranked,
-    rankOf: rankOf,
+    rankOf: rec.rankOf,
+    recognition: rec,
     dist: rptGrades(scored),
     complete: rows.filter(function (r) { return r.complete; }).length,
     total: rptEvalGroup('Overall', people),
@@ -740,10 +805,9 @@ function rptAnnualModel(ev, recap, opts) {
     groups: groups,
     lead: groups.length === 1 ? groups[0].depts : groups,
     leadField: groups.length === 1 ? 'Department' : 'Division',
-    top: rptTop(ranked, 10, 15),
-    depts: rptTop(rptRank(rptDeptGroups(cards).filter(function (d) { return isNum(d.avgKpi); }), rptKpiFirstKeys()), 5, 8),
-    discipline: rptTop(rptRank(people.filter(function (r) { return isNum(r.discipline); }),
-      [function (r) { return r.discipline; }, rptSpKey]), 5, 8),
+    top: rec.top,
+    depts: rec.depts,
+    discipline: rec.discipline,
     watch: scored.filter(function (r) { return r.grade === 'D' || r.grade === 'E'; })
       .sort(function (a, b) { return a.score - b.score || String(a.Full_Name).localeCompare(String(b.Full_Name)); }),
     missing: rptSorted(rows.filter(function (r) { return !r.complete && !r.roleInactive; })),

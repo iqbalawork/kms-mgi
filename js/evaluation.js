@@ -162,6 +162,7 @@ function evalKey(nik, position, department) {
 function initEvaluation() {
   if (!S.evalYear) S.evalYear = S.user.year;
   wireFileDrop($('ei-drop'), $('ei-file'), onEvalUploadFile);
+  syncEvalTabs();
   if (S.evaluation && S.evaluation.year === S.evalYear) renderEvaluation();
   loadEvaluation();
 }
@@ -181,6 +182,7 @@ function loadEvaluation() {
     renderEvalHead();
     $('eval-tbody').innerHTML = skeletonRows(EVAL_COLS, 6);
     $('eval-pagination').innerHTML = '';
+    if ($('eval-recognition')) $('eval-recognition').innerHTML = '<div class="skeleton h-64 w-full"></div>';
   }
 
   api('getPerformanceEvaluation', year)
@@ -194,6 +196,7 @@ function loadEvaluation() {
       if (!cached) {
         $('eval-rules').innerHTML = '';
         $('eval-stats').innerHTML = '';
+        if ($('eval-recognition')) $('eval-recognition').innerHTML = loadErrorHtml(err.message, 'loadEvaluation');
         $('eval-tbody').innerHTML =
           '<tr><td colspan="' + EVAL_COLS + '" class="text-center text-status-danger py-space-xl">' + esc(err.message) + '</td></tr>';
       }
@@ -277,6 +280,7 @@ function onEvalDivisionChange() {
 
 function onEvalFilter() {
   S.evalPage = 1;
+  S.recAll = {};
   if (S.evaluation) renderEvalBody();
 }
 
@@ -287,6 +291,7 @@ function onEvalSearch() {
 
 function resetEvalFilters() {
   ['eval-origin', 'eval-division', 'eval-department', 'eval-status', 'eval-search'].forEach(function (id) { $(id).value = ''; });
+  if ($('eval-min')) $('eval-min').value = String(REC_MIN_MONTHS);
   S.evalSort = null;
   renderEvalHead();
   fillEvalDivisions();
@@ -355,6 +360,10 @@ function renderEvaluation() {
 }
 
 function renderEvalBody() {
+  if (evalTab() === 'recognition') {
+    renderRecognition();
+    return;
+  }
   var rows = evalRows();
   renderEvalStats(rows);
   renderEvalTable(rows);
@@ -367,6 +376,10 @@ function renderEvalActions() {
   $('eval-state').innerHTML = released
     ? '<span class="pill pill-success"><span class="material-symbols-outlined text-[16px]">verified</span>FY' + rules.year + ' released</span>'
     : '<span class="pill pill-neutral" title="Employees cannot see Performance Scores for this year yet"><span class="material-symbols-outlined text-[16px]">edit_note</span>FY' + rules.year + ' draft</span>';
+  if (evalTab() === 'recognition') {
+    $('eval-actions').innerHTML = recActionsHtml();
+    return;
+  }
   $('eval-actions').innerHTML =
     '<button type="button" class="btn btn-secondary" onclick="MGI.loadEvaluation()" title="Reload data" aria-label="Reload data">' +
       '<span class="material-symbols-outlined text-[18px]">refresh</span></button>' +
