@@ -390,13 +390,13 @@ function cmpNarrative(A, B, ov, kpis, ev, peers) {
   var n = ov.shared.length;
   var over = ' over the ' + (n === 1 ? 'month' : n + ' months') + ' both submitted';
   if (ov.diff === null) {
-    out.push({ label: 'Score', text: 'No month in this period was submitted by both, so the average KPI score cannot be compared.' });
+    out.push({ label: 'Score', text: 'No month in this period was submitted by both, so the average role index cannot be compared.' });
   } else if (Math.abs(ov.diff) < 0.005) {
     out.push({ label: 'Score', text: 'Even at ' + num(ov.a.h2h, 2) + over + '.' });
   } else {
     var lead = ov.diff > 0 ? na : nb;
     var ahead = ov.diff > 0 ? ov.wins.a : ov.wins.b;
-    out.push({ label: 'Score', text: lead + ' leads by ' + num(Math.abs(ov.diff), 2) + ' points on average KPI score' + over + ' (' + num(ov.a.h2h, 2) + ' vs ' + num(ov.b.h2h, 2) + ')' +
+    out.push({ label: 'Score', text: lead + ' leads by ' + num(Math.abs(ov.diff), 2) + ' points on average role index' + over + ' (' + num(ov.a.h2h, 2) + ' vs ' + num(ov.b.h2h, 2) + ')' +
       ' and is ahead in ' + ahead + ' of ' + ov.wins.both + (ov.wins.both === 1 ? ' month.' : ' months.') });
   }
   var labelled = function (p) { return p && p.rank !== null && p.edge !== 'few'; };

@@ -46,7 +46,7 @@ function renderEvalEdit(focusKey) {
         (isNum(r.avgKpi) ? num(r.avgKpi, 2) : '-') + '</p>' +
       '<p class="text-label-xs text-text-muted">' + (isNum(r.avgKpi)
         ? 'Calculated automatically from ' + r.kpiMonths + ' counted ' + (r.kpiMonths === 1 ? 'month' : 'months') + ' of KPI submissions.'
-        : 'No counted month has a KPI score yet, so the result stays Pending.') + '</p>' +
+        : 'No counted month has a role index yet, so the result stays Pending.') + '</p>' +
     '</div>';
 
   var sp =
@@ -751,7 +751,7 @@ function openEvalRelease() {
               '<div class="grid grid-cols-3 gap-2">' +
                 tile('Complete', st.complete, 'text-status-success-text') +
                 tile('Pending', pending, pending ? 'text-status-warning-text' : 'text-text-primary') +
-                tile('No KPI score', st.noKpi, 'text-text-primary') +
+                tile('No Avg KPI Score', st.noKpi, 'text-text-primary') +
               '</div>' +
               (st.pending
                 ? '<p class="text-body-sm text-status-warning-text bg-status-warning-subtle rounded-lg px-3 py-2">' + st.pending +

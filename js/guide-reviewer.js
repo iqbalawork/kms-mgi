@@ -118,9 +118,9 @@ function reviewerGuideHtml() {
     ])) +
 
     rgSection('rg-reading', 'Reading the numbers', rgTable(['Item', 'What it means', 'How it is calculated'], RG_THREE_TEXT, [
-      ['Trend', 'Whether results are rising or falling.', 'Slope of a straight line through the monthly scores of the months both submitted, in points a month. Needs at least ' + CMP_MIN_MONTHS + ' months. Within ±' + CMP_FLAT_SLOPE + ' a month it reads as flat.'],
+      ['Trend', 'Whether results are rising or falling.', 'Slope of a straight line through the role index of the months both submitted, in points a month. Needs at least ' + CMP_MIN_MONTHS + ' months. Within ±' + CMP_FLAT_SLOPE + ' a month it reads as flat.'],
       ['Tier mix', 'How often KPIs land on each tier.', 'One block per KPI per month. Counts are not weighted. Off-cycle quarterly KPIs are left out.'],
-      ['Where points are lost', 'Which KPIs cost the most points.', 'Weight × (1 − tier), averaged per month. Together they add up to 100 minus the average KPI score.'],
+      ['Where points are lost', 'Which KPIs cost the most points.', 'Weight × (1 − tier), averaged per month. Together they add up to 100 minus the average role index.'],
       ['Same tier, different realization', 'Two people on the same tier, one closer to the next tier.', 'Distance to the next tier in steps of the KPI multiplier and in KPI units. "Lowest tier" means tier 0.2; its bar shows how far the result is toward the 0.4 line.'],
       ['What the numbers say', 'One KPI in a few words for each person.', 'Average gap to the target, how much the result usually moves (the standard deviation of the monthly results, in KPI units), and the trend.'],
       ['Rating Bands', 'How an average reads.', 'Excellent from ' + bandNum(b.excellent) + ', Good from ' + bandNum(b.good) + ', Needs Attention below ' + bandNum(b.good) + '.']
@@ -128,7 +128,7 @@ function reviewerGuideHtml() {
 
     rgSection('rg-peers', 'Standing among peers', rgTable(['Term', 'Definition'], [
       ['Peer group', 'Everyone with a scorecard in the same role (Position and Department) in the same fiscal year.'],
-      ['Score used', 'Each person\'s average monthly KPI score over the months they submitted in the chosen period, trial months left out. It cannot be head-to-head, because each peer submitted different months.'],
+      ['Score used', 'Each person\'s average role index over the months they submitted in the chosen period, trial months left out. It cannot be head-to-head, because each peer submitted different months.'],
       ['Who is ranked', 'People with at least ' + CMP_MIN_MONTHS + ' scored months in the period. When the period has fewer counted months, every one of them must be scored.'],
       ['Rank', 'Position from the highest score. Equal scores share a rank (1, 2, 2, 4).'],
       ['Top 20%', 'Rank within the best ' + CMP_EDGE_PCT + '% of ranked people, rounded up.'],
@@ -141,7 +141,7 @@ function reviewerGuideHtml() {
     rgSection('rg-history', 'Track record', rgTable(['Column', 'Definition'], [
       ['FY', 'The selected fiscal year and up to two years before it.'],
       ['Role', 'The home role of that year. An arrow icon marks a role that differs from the year before.'],
-      ['Avg KPI (months)', 'Average monthly KPI score over the months submitted that year. The same figure feeds the Performance Evaluation.'],
+      ['Avg KPI (months)', 'Average role index over the months submitted that year. The same figure feeds the Performance Evaluation.'],
       ['Standing', 'Rank in the same role over that whole year, with the rules above.'],
       ['Grade', 'Final Performance Evaluation grade. A dash means the year is not released or there is no scorecard. Pending means it is not complete.'],
       ['SP', 'Warning letter recorded in that year\'s Performance Evaluation.'],

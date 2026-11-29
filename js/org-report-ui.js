@@ -380,7 +380,7 @@ function rptTrendBlock(md, cid, title, sub) {
     sub: sub,
     cls: 'rpt-heat',
     intro: rptTrendTiles(md) + '<div class="grid grid-cols-2 gap-4 mb-4">' +
-        rptCard('Average score by month', 'Average Role Index of the scored scorecards in each month',
+        rptCard('Average role index by month', 'Average of the scored scorecards in each month',
           rptChartBox(line, 195) + rptChartLegend([
             ['dot', DASH_COLORS.success, 'At or above year to date'],
             ['dot', DASH_COLORS.danger, 'Below year to date'],
@@ -396,7 +396,7 @@ function rptTrendBlock(md, cid, title, sub) {
             ['box', DASH_COLORS.muted, 'Trial month']
           ])) +
       '</div>' +
-      rptSub('Monthly heatmap by ' + md.heatField.toLowerCase(), 'Average score per month, colored by rating band. Year to date leaves out the trial month.'),
+      rptSub('Monthly heatmap by ' + md.heatField.toLowerCase(), 'Average role index per month, colored by rating band. Year to date leaves out the trial month.'),
     cols: rptCols([230, 150, 96].concat(shown.map(function () { return null; }))),
     head: '<tr><th>' + esc(md.heatField) + '</th><th>Submitted</th><th class="!px-1 text-center">Year to date</th>' +
       shown.map(function (m) {
@@ -436,7 +436,7 @@ function rptMonthlySummary(md) {
   var rateTone = !isNum(t.rate) ? 'bg-status-info' : t.rate >= 80 ? 'bg-status-success' : t.rate >= 50 ? 'bg-status-warning' : 'bg-status-danger';
 
   var tiles =
-    statCard('Average Score', 'trending_up', b ? 'text-status-' + b.key + '-text' : 'text-text-muted',
+    statCard('Average Role Index', 'trending_up', b ? 'text-status-' + b.key + '-text' : 'text-text-muted',
       b ? num(t.avg) : '-', b ? '/ 100' : '',
       b ? 'Rating: ' + esc(b.label) + esc(vs(t.change)) : 'No scorecards scored yet',
       b ? 'bg-status-' + b.key : '', t.avg || 0) +
@@ -632,12 +632,12 @@ function rptKpiBlock(md) {
   return {
     title: 'KPIs Most Often Below Target',
     sub: esc(md.monthName + ' • ' + md.scopeLabel),
-    intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">These KPIs landed at tier 0.4 (Below) or 0.2 (Critical) for the largest share of scorecards. ' +
+    intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">These KPIs landed at tier 0.4 or 0.2 for the largest share of scorecards. ' +
       'Only KPIs scored on at least 3 scorecards are listed. A high share can point to a target that needs review, or to a problem the whole team shares. ' +
       'Multiplier is the size of one tier step in the KPI unit.</p>',
     cols: rptCols([50, null, 230, 140, 100, 90, 80, 80, 200]),
     head: '<tr><th class="text-center">#</th><th>KPI and Metrics</th><th>Role</th><th>Label</th><th class="text-right">Multiplier</th><th class="text-right">Scored</th>' +
-      '<th class="text-right">At 0.4</th><th class="text-right">At 0.2</th><th>Below or Critical</th></tr>',
+      '<th class="text-right">At 0.4</th><th class="text-right">At 0.2</th><th>At 0.4 or 0.2</th></tr>',
     rows: rows,
     groups: rows.map(function () { return false; }),
     empty: 'No KPI scored on 3 or more scorecards landed at tier 0.4 or 0.2.',

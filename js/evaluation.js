@@ -477,7 +477,7 @@ function renderEvalStats(rows) {
     statCard('Inputs Complete', 'task_alt', st.pending ? 'text-status-warning' : 'text-status-success',
       st.complete, 'of ' + st.total,
       !st.total ? 'No scorecards in this view'
-        : st.pending ? st.pending + ' pending' + (st.noKpi ? ', ' + st.noKpi + ' still without a KPI score' : '')
+        : st.pending ? st.pending + ' pending' + (st.noKpi ? ', ' + st.noKpi + ' still without an Avg KPI Score' : '')
         : 'Every scorecard has a Performance Score',
       'bg-status-success', st.total ? st.complete / st.total * 100 : 0) +
 
@@ -518,7 +518,7 @@ function evalScoreCell(r) {
     '</div>';
   }
   if (!isNum(r.avgKpi)) {
-    return '<div class="flex flex-col items-end gap-0.5"><span class="pill pill-neutral !text-[11px] !px-2">No KPI score</span>' +
+    return '<div class="flex flex-col items-end gap-0.5"><span class="pill pill-neutral !text-[11px] !px-2">No Avg KPI Score</span>' +
       '<span class="text-[11px] text-text-muted">No counted month yet</span></div>';
   }
   return '<div class="flex flex-col items-end gap-0.5"><span class="pill pill-warning !text-[11px] !px-2">' +

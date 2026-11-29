@@ -346,7 +346,7 @@ function exportCsv() {
 
   var header = ['NIK', 'Full Name', 'Origin', 'Position (Role)', 'Department (Role)', 'Period'];
   for (var k = 1; k <= maxKpi; k++) header.push('K' + k + ' Score', 'K' + k + ' Realization');
-  header.push('Total Score', 'Rating', 'Submission Status', 'Evidence Link', 'Evidence Type');
+  header.push('Role Index', 'Rating', 'Submission Status', 'Evidence Link', 'Evidence Type');
 
   var lines = [csvLine(header)];
 

@@ -22,7 +22,7 @@ function agHealthHtml() {
       ['Submissions', 'Scored months across all holders.'],
       ['At 1.0 / At 0.2', 'Share of submissions on the top tier and on the lowest tier.'],
       ['Avg Tier', 'Average tier of all submissions. It shows how hard the KPI is, without its weight.'],
-      ['Points lost', 'Weight × (1 − avg tier): the KPI score points a holder loses on this KPI in an average month. It ranks which reviews matter most.'],
+      ['Points lost', 'Weight × (1 − avg tier): the points a holder loses on this KPI in an average month. It ranks which reviews matter most.'],
       ['Flag', 'The verdict on the target, with the rules below.']
     ]) +
     '<div class="mt-space-md">' + rgTable(['Flag', 'Rule'], [
@@ -46,7 +46,7 @@ function agDepartmentsHtml() {
       'Each person counts once, in their home department, and trial months are left out. These are signals to discuss with the department head, not a verdict and not a headcount number.</p>' +
     rgTable(['Measure', 'Definition'], [
       ['People', 'Employees whose home role is in the department.'],
-      ['Avg KPI', 'Average of their annual KPI scores, with the Rating Band.'],
+      ['Avg KPI', 'Average of their Avg KPI Scores, with the Rating Band.'],
       ['Below Good', 'Share of people whose average is below the Good line.'],
       ['Trend', 'Slope of the department monthly average, in points a month.'],
       ['Submitted', 'Months submitted out of the months that were due, from each person\'s first submission.']
@@ -97,7 +97,7 @@ function adminGuideHtml() {
     rgSection('ag-departments', 'Departments', agDepartmentsHtml()) +
 
     rgSection('ag-release', 'Performance Evaluation and Release', rgList([
-      '<strong>Final score.</strong> Avg KPI comes from the monthly submissions; KBI, 360, and Discipline come from HR. The weights and grade lines are set per year in System Settings > Performance Scoring.',
+      '<strong>Performance Score.</strong> Avg KPI Score comes from the monthly submissions; KBI, 360, and Discipline come from HR. The weights and grade lines are set per year in System Settings > Performance Scoring.',
       '<strong>Pending</strong> means the scorecard still misses KBI, 360, or Discipline. Compare shows it as Evaluation not complete.',
       '<strong>Release</strong> shows each employee their Performance Score, Grade, SP level, and Remarks SP in My KPIs. Inputs and rules are locked while released.',
       '<strong>To correct a released year,</strong> withdraw the release, edit, then release again.',

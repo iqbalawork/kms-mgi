@@ -205,7 +205,7 @@ function renderTableFooter(roleKey) {
     if (foot.classList) foot.classList.remove('kpi-foot-help-only');
     foot.innerHTML =
       '<p class="text-body-sm text-text-muted flex items-center gap-1.5">' +
-        '<span class="material-symbols-outlined text-[16px]">info</span> Your score and index appear after you submit.' +
+        '<span class="material-symbols-outlined text-[16px]">info</span> Your points and role index appear after you submit.' +
       '</p>';
     return;
   }
@@ -215,7 +215,7 @@ function renderTableFooter(roleKey) {
   foot.innerHTML =
     (dirty
       ? '<p class="text-body-sm text-text-muted flex items-center gap-1.5">' +
-          '<span class="material-symbols-outlined text-[16px] text-status-info">edit_note</span> Your changes count after you submit. The index shows your last submission.' +
+          '<span class="material-symbols-outlined text-[16px] text-status-info">edit_note</span> Your changes count after you submit. The role index shows your last submission.' +
         '</p>'
       : '') +
     '<p class="kpi-status-help text-body-sm text-text-muted items-center gap-1.5">What achievement and tier mean' + tipBtn('status', 'achievement and tier') + '</p>';

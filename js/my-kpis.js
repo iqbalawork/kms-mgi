@@ -418,7 +418,7 @@ function renderMyKpis() {
         '<span class="material-symbols-outlined text-status-danger text-[22px] shrink-0">error</span>' +
         '<div class="min-w-0">' +
           '<p class="text-title-md text-status-danger-text">Some role weights don\'t add up to 100%</p>' +
-          '<p class="text-body-sm text-text-secondary">Please let HR / Admin know, so your index is calculated correctly.</p>' +
+          '<p class="text-body-sm text-text-secondary">Please let HR / Admin know, so your role index is calculated correctly.</p>' +
           '<div class="flex flex-wrap gap-2 mt-space-sm">' +
             bad.map(function (g) {
               return '<span class="pill pill-danger !text-[11px]">' + esc(g.label) + ' ' + g.percent + '%</span>';

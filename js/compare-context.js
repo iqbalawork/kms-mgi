@@ -201,14 +201,14 @@ function cmpFlags(A, B, ov, kpis, ev, peers, ctx, ctxState, mode) {
   } else if (ev.state === 'missing') {
     sides.filter(function (p) { return !ev[p[0]]; }).forEach(function (p) {
       add('high', [p[0]], p[1].name + ' has no Performance Evaluation for this role in FY' + year + '.',
-        'Without the evaluation there is no final score or grade to compare.', 'evaluation');
+        'Without the evaluation there is no Performance Score or Grade to compare.', 'evaluation');
     });
   } else if (ev.state === 'ready') {
     var open = sides.filter(function (p) { return !ev[p[0]].complete; });
     if (open.length) {
       add('high', open.map(function (p) { return p[0]; }), 'Performance Evaluation is not complete for ' + open.map(function (p) {
         return p[1].name + ' (needs ' + (ev[p[0]].missing || []).join(', ') + ')';
-      }).join(' and ') + '.', 'Grades and the final score can still change.', 'evaluation');
+      }).join(' and ') + '.', 'The Performance Score and Grade can still change.', 'evaluation');
     }
     sides.forEach(function (p) {
       var sp = ev[p[0]].spLevel;

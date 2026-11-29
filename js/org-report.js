@@ -4,8 +4,8 @@ var RPT_SECTIONS = {
   monthly: [
     { key: 'summary',    label: 'Executive Summary',                  hint: 'Headline numbers, rating distribution, and key findings', fixed: true },
     { key: 'compliance', label: 'Submission Compliance',              hint: 'Who has submitted, by division and department' },
-    { key: 'divisions',  label: 'Performance by Division',            hint: 'Average score against last month and the year to date' },
-    { key: 'trend',      label: 'Year to Date Trend',                 hint: 'Average score and submission rate since January, with a heatmap' },
+    { key: 'divisions',  label: 'Performance by Division',            hint: 'Average role index against last month and the year to date' },
+    { key: 'trend',      label: 'Year to Date Trend',                 hint: 'Average role index and submission rate since January, with a heatmap' },
     { key: 'people',     label: 'Top Performers and Needs Attention', hint: 'Top 10 this month and every scorecard rated Needs Attention' },
     { key: 'kpis',       label: 'KPIs Most Often Below Target',       hint: 'KPIs that most often land at tier 0.4 or 0.2' },
     { key: 'missing',    label: 'Not Submitted',                      hint: 'Everyone still missing KPIs this month, by division' },
@@ -15,13 +15,13 @@ var RPT_SECTIONS = {
     { key: 'summary',   label: 'Executive Summary',              hint: 'Headline numbers, grade distribution, scoring rules, and key findings', fixed: true },
     { key: 'divisions', label: 'Grade Distribution by Division', hint: 'Grades and average components by division and department' },
     { key: 'top',       label: 'Top 10 Performers',              hint: 'The highest Performance Scores in this report' },
-    { key: 'topdiv',    label: 'Top 5 Department',               hint: 'The departments with the highest average Avg KPI' },
+    { key: 'topdiv',    label: 'Top 5 Department',               hint: 'The departments with the highest average Avg KPI Score' },
     { key: 'discipline', label: 'Top 5 Discipline',              hint: 'The highest Discipline Scores, with no SP ranked first on a tie' },
     { key: 'watch',     label: 'Development Watchlist',          hint: 'Everyone with Grade D or E' },
     { key: 'trend',     label: 'KPI Trend Through the Year',     hint: 'Average role index and submission rate by month, with a heatmap' },
     { key: 'missing',   label: 'Missing Inputs',                 hint: 'Scorecards still waiting for inputs, shown only when there are any' },
     { key: 'results',   label: 'Appendix A: Individual Results', hint: 'Every scorecard with its components, score, and grade' },
-    { key: 'months',    label: 'Appendix B: Monthly KPI Scores', hint: 'Every scorecard month by month' }
+    { key: 'months',    label: 'Appendix B: Monthly Role Index', hint: 'Every scorecard month by month' }
   ]
 };
 
@@ -605,7 +605,7 @@ function rptMonthlyFindings(md) {
   if (isNum(t.avg)) {
     var b = band(t.avg);
     out.push({ icon: 'insights', tone: 'text-status-' + b.key,
-      html: 'Average score is <strong>' + num(t.avg) + '</strong>, rated ' + esc(b.label) +
+      html: 'Average role index is <strong>' + num(t.avg) + '</strong>, rated ' + esc(b.label) +
         (md.comparable && isNum(t.change) ? ', ' + rptChangeText(t.change) + ' from ' + esc(md.prevName) : '') + '.' });
   }
   out.push(t.pending
@@ -785,7 +785,7 @@ function rptAnnualFindings(md) {
   if (isNum(md.total.avgKpi)) {
     var b = band(md.total.avgKpi);
     out.push({ icon: 'insights', tone: 'text-status-' + b.key,
-      html: 'Average KPI Score is <strong>' + md.total.avgKpi.toFixed(2) + '%</strong>, rated ' + esc(b.label) + '.' });
+      html: 'Avg KPI Score is <strong>' + md.total.avgKpi.toFixed(2) + '%</strong>, rated ' + esc(b.label) + '.' });
   }
   return out.slice(0, 5);
 }

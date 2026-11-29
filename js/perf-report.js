@@ -397,14 +397,14 @@ function matrixFootHtml(role) {
   return '<tfoot><tr>' +
     '<td class="!px-1 !py-2"></td>' +
     '<td class="!px-2 !py-2"></td>' +
-    '<td class="!px-2 !py-2">Sum KPI Score per Month</td>' +
+    '<td class="!px-2 !py-2">Role Index per Month</td>' +
     '<td class="!px-1 !py-2"></td>' +
     '<td class="!px-1 !py-2"></td>' +
     '<td class="!px-1 !py-2 text-right tabular-nums whitespace-nowrap">' + pct(role.totalWeight) + '</td>' +
     role.totals.map(function (v) {
       if (v === null || v === undefined) return '<td class="!px-0.5 !py-2 text-center text-text-muted">-</td>';
       return '<td class="!px-0.5 !py-2 text-center tabular-nums whitespace-nowrap"><span class="mx-sum ' + (avg !== null && Number(v) >= avg ? 'mx-up' : 'mx-down') + '"' +
-        ' title="' + Number(v).toFixed(2) + '%' + (avg !== null ? (Number(v) >= avg ? ', at or above' : ', below') + ' the Avg KPI Score of ' + avg.toFixed(2) + '%' : '') + '">' + num(v, 2) + '%</span></td>';
+        ' title="Role index ' + Number(v).toFixed(2) + (avg !== null ? (Number(v) >= avg ? ', at or above' : ', below') + ' the Avg KPI Score of ' + avg.toFixed(2) + '%' : '') + '">' + num(v, 2) + '</span></td>';
     }).join('') +
   '</tr></tfoot>';
 }
@@ -415,7 +415,7 @@ function matrixLegendHtml() {
     [['mx-t10', '1.0'], ['mx-t08', '0.8'], ['mx-t06', '0.6'], ['mx-t04', '0.4'], ['mx-t02', '0.2']].map(function (x) {
       return '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded ' + x[0] + '"></span>Tier ' + x[1] + '</span>';
     }).join('') +
-    '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-status-success"></span>*Green: Monthly KPI Score ≥ Avg KPI Score</span>' +
+    '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-status-success"></span>*Green: Role Index ≥ Avg KPI Score</span>' +
   '</div>';
 }
 
@@ -514,7 +514,7 @@ function deepDiveRibbonHtml(k) {
   return '<div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-space-sm">' +
     ddChip('Direction', direction, true) +
     ddChip('Target', target, true) +
-    ddChip('Tier Step', k.Label === 'Binary' ? 'Not used' : num(k.Multiplier, 2) + (k.Unit ? ' ' + k.Unit : '') + ' per tier', false, 'tier-step') +
+    ddChip('Tier step', k.Label === 'Binary' ? 'Not used' : num(k.Multiplier, 2) + (k.Unit ? ' ' + k.Unit : '') + ' per tier', false, 'tier-step') +
     ddChip('Duration', durationPill(k.Duration, true), true) +
     ddChip('Weight', pct(k.WeightPercent)) +
     ddChip('Unit', k.Unit || '-') +

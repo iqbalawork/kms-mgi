@@ -427,7 +427,7 @@ function renderSummaryHead() {
   host.innerHTML = '<tr>' +
     sortHead('Employee', 'name', S.sumSort, 'sortSummary', 'min-w-[260px]') +
     '<th class="min-w-[240px]"><span class="inline-flex items-center gap-1">Score per KPI' + tipBtn('score-per-kpi') + '</span></th>' +
-    sortHead('Total Score', 'score', S.sumSort, 'sortSummary', 'text-right') +
+    sortHead('Role Index', 'score', S.sumSort, 'sortSummary', 'text-right') +
     sortHead('Status', 'status', S.sumSort, 'sortSummary', 'text-center') +
     '<th class="text-center">Evidence</th>' +
   '</tr>';
@@ -635,7 +635,7 @@ function renderSummaryStats() {
       esc(sumPeriodNote(st.pending)),
       '', 0) +
 
-    statCard('Average Score', 'trending_up', avgBand ? 'text-status-' + avgBand.key + '-text' : 'text-text-muted',
+    statCard('Average Role Index', 'trending_up', avgBand ? 'text-status-' + avgBand.key + '-text' : 'text-text-muted',
       avgBand ? num(st.avg) : '-', avgBand ? '/ 100' : '',
       avgBand ? 'Rating: ' + esc(avgBand.label) + ', average of ' + plural(st.dist.total, 'submitted role') : 'No roles scored yet',
       avgBand ? 'bg-status-' + avgBand.key : '', st.avg) +

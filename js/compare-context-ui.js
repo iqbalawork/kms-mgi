@@ -93,7 +93,7 @@ function cmpPeerHtml(A, B, peers, mode, months) {
     '<div class="flex flex-wrap items-start justify-between gap-space-sm">' +
       '<div class="min-w-0 flex-1"><h3 class="text-title-md text-text-primary">Standing among peers</h3>' +
       '<p class="text-body-sm text-text-muted">' + esc(mode === 'same' ? peers[0].roleLabel + ', ' : '') + esc(cmpPeriodLabel(months)) +
-        '. Ranked by each person\'s own average KPI score over the months they submitted.</p></div>' +
+        '. Ranked by each person\'s own average role index over the months they submitted.</p></div>' +
       cmpGuideLink('rg-peers', 'How this is ranked') +
     '</div>' +
     '<div class="mt-space-sm divide-y divide-border-light">' + row('a', A, peers[0]) + row('b', B, peers[1]) + '</div>' +
@@ -216,14 +216,14 @@ function cmpHistoryPanelHtml(A, B, ctx, state) {
     ? cmpLegendHtml(A.name, B.name, false).replace('</div>', cmpBandZones().slice(1).map(function (z) {
         return '<span class="cmp-legend-item"><span class="cmp-swatch cmp-swatch-band-' + z.key + '"></span><span>' + esc(z.label) + ' from ' + bandNum(z.from) + '</span></span>';
       }).join('') + '</div>') +
-      '<div id="cmp-history-box" class="h-64"><canvas id="cmp-history-chart" role="img" aria-label="Annual average KPI score of A and B per fiscal year"></canvas></div>'
+      '<div id="cmp-history-box" class="h-64"><canvas id="cmp-history-chart" role="img" aria-label="Avg KPI Score of A and B per fiscal year"></canvas></div>'
     : '<div class="rounded-lg bg-surface-page border border-border-light px-4 py-3 text-body-sm text-text-secondary flex items-start gap-2">' +
         '<span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">history</span>' +
         '<span>Track record starts with FY' + years[years.length - 1] + ', the first year in this system for these two people. Earlier years appear here once they exist.</span></div>';
   return card(
     '<div class="flex flex-wrap items-start justify-between gap-space-sm mb-space-md">' +
       '<div class="min-w-0 flex-1"><h3 class="text-title-md text-text-primary">Track record</h3>' +
-      '<p class="text-body-sm text-text-muted">Annual average KPI score per fiscal year, with standing among peers and the final grade. Each year uses the home role of that year.</p></div>' +
+      '<p class="text-body-sm text-text-muted">Avg KPI Score per fiscal year, with standing among peers and the Grade. Each year uses the home role of that year.</p></div>' +
       cmpGuideLink('rg-history', 'How to read the track record') +
     '</div>' +
     chart +
@@ -231,7 +231,7 @@ function cmpHistoryPanelHtml(A, B, ctx, state) {
       '<thead><tr><th scope="col">FY</th><th scope="col">Person</th><th scope="col">Home role</th><th scope="col">Avg KPI (months)</th>' +
       '<th scope="col">Standing</th><th scope="col">Grade</th><th scope="col">SP</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
     '<dl class="cmp-defs mt-space-md">' +
-      '<div><dt>Avg KPI</dt><dd>Average monthly KPI score over the months submitted that year, trial months left out. The same figure feeds the Performance Evaluation.</dd></div>' +
+      '<div><dt>Avg KPI</dt><dd>Average role index over the months submitted that year, trial months left out. The same figure feeds the Performance Evaluation.</dd></div>' +
       '<div><dt>Standing</dt><dd>Rank in the same role that year over the whole year. People with fewer than ' + CMP_MIN_MONTHS + ' scored months are not ranked; labels need at least ' + CMP_MIN_PEERS + ' ranked people.</dd></div>' +
       '<div><dt>Grade</dt><dd>Final Performance Evaluation grade. A dash means the year is not released or the scorecard is missing; Pending means it is not complete.</dd></div>' +
       '<div><dt>SP</dt><dd>Warning letter recorded in that year\'s Performance Evaluation.</dd></div>' +

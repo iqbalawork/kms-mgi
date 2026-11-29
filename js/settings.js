@@ -353,7 +353,7 @@ function renderBandPanel() {
       '<div class="flex flex-col md:flex-row md:items-start justify-between gap-space-md">' +
         '<div class="min-w-0">' +
           '<h2 class="text-title-lg text-text-primary">Rating Bands</h2>' +
-          '<p class="text-body-sm text-text-muted max-w-2xl">Set where each rating starts for the monthly KPI index. The three ranges always connect, so a score can never fall between two bands. ' +
+          '<p class="text-body-sm text-text-muted max-w-2xl">Set where each rating starts for the role index. The three ranges always connect, so a score can never fall between two bands. ' +
             'Bands apply to every year. Performance Score grades are set in Performance Scoring.</p>' +
         '</div>' +
         '<div class="flex flex-wrap items-center gap-2 shrink-0">' +

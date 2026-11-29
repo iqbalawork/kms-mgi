@@ -317,7 +317,7 @@ function cmpOverviewPanelHtml(A, B, ov, mode, peers) {
   var months = ov.months;
   var monthNames = function (list) { return list.map(function (i) { return MONTHS[i].substring(0, 3); }).join(', '); };
   var cards = '<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-lg">' +
-    cmpDuoCard('Average KPI Score', 'leaderboard', cmpScore(ov.a.h2h), cmpScore(ov.b.h2h), 'Difference ' + cmpDiffHtml(ov.diff) +
+    cmpDuoCard('Average Role Index', 'leaderboard', cmpScore(ov.a.h2h), cmpScore(ov.b.h2h), 'Difference ' + cmpDiffHtml(ov.diff) +
       (ov.a.scored !== ov.shared.length || ov.b.scored !== ov.shared.length
         ? '<span class="block mt-1">Own months: A ' + cmpScore(ov.a.avg) + ' (' + ov.a.scored + '), B ' + cmpScore(ov.b.avg) + ' (' + ov.b.scored + ')</span>'
         : '')) +
@@ -348,9 +348,9 @@ function cmpOverviewPanelHtml(A, B, ov, mode, peers) {
   var trend =
     '<div class="grid grid-cols-1 xl:grid-cols-5 gap-space-md mb-space-lg">' +
       '<div class="xl:col-span-3 bg-surface-card rounded-xl shadow-level-1 border border-border-light p-space-lg flex flex-col">' +
-        '<h3 class="text-title-md text-text-primary">Monthly KPI score</h3>' +
+        '<h3 class="text-title-md text-text-primary">Monthly role index</h3>' +
         cmpLegendHtml(A.name, B.name, false) +
-        '<div id="cmp-trend-box" class="cmp-chart-fill"><canvas id="cmp-trend-chart" role="img" aria-label="Monthly KPI score of A and B"></canvas></div>' +
+        '<div id="cmp-trend-box" class="cmp-chart-fill"><canvas id="cmp-trend-chart" role="img" aria-label="Monthly role index of A and B"></canvas></div>' +
       '</div>' +
       '<div id="cmp-month-table" class="scroll-mt-40 xl:col-span-2 bg-surface-card rounded-xl shadow-level-1 border border-border-light overflow-hidden">' +
         '<div class="table-scroll"><table class="data-table text-body-sm">' +
@@ -406,7 +406,7 @@ function cmpOverviewPanelHtml(A, B, ov, mode, peers) {
       '</div>' +
       '<div class="bg-surface-card rounded-xl shadow-level-1 border border-border-light p-space-lg">' +
         '<h3 class="text-title-md text-text-primary">Where points are lost</h3>' +
-        '<p class="text-body-sm text-text-muted mb-space-md">Average points a month each KPI costs, weight × (1 − tier). Together they add up to 100 minus the average KPI score.</p>' +
+        '<p class="text-body-sm text-text-muted mb-space-md">Average points a month each KPI costs, weight × (1 − tier). Together they add up to 100 minus the average role index.</p>' +
         '<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">' + lostList('a', A) + lostList('b', B) + '</div>' +
       '</div>' +
     '</div>';
@@ -660,7 +660,7 @@ function cmpEvalPanelHtml(A, B, ev) {
       '</table></div>' +
       '<div class="mt-space-md rounded-lg bg-surface-page border border-border-light px-4 py-3 flex items-start gap-2 text-body-sm text-text-secondary" id="cmp-official-kpi">' +
         '<span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">info</span>' +
-        '<div><p>Avg KPI here is the official figure behind the grade: the average over each person\'s own submitted months in FY' + esc(activeSumYear()) +
+        '<div><p>Avg KPI Score here is the official figure behind the grade: the average over each person\'s own submitted months in FY' + esc(activeSumYear()) +
           ' (A: ' + cmpMonthCount(ev.a) + ', B: ' + cmpMonthCount(ev.b) + '). The Overview compares only the months both submitted, so its numbers differ on purpose.</p>' +
           (cmpState().range !== 'all' ? '<p class="mt-1">Performance Evaluation always covers the whole fiscal year. The period you picked applies to the Overview and KPI Deep Dive only.</p>' : '') +
         '</div>' +
@@ -670,7 +670,7 @@ function cmpEvalPanelHtml(A, B, ev) {
 }
 
 function cmpOfficialKpiText() {
-  return 'Official Avg KPI: the average monthly KPI score over the person\'s own submitted months in the fiscal year, trial months left out. It is the figure the grade uses.';
+  return 'Official Avg KPI Score: the average role index over the person\'s own submitted months in the fiscal year, trial months left out. It is the figure the grade uses.';
 }
 
 function cmpMonthCount(e) {

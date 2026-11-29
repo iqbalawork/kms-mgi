@@ -37,14 +37,14 @@ function rptAnnualSummary(md) {
       'bg-status-success', md.rows.length ? md.complete / md.rows.length * 100 : 0) +
     statCard('Average Performance Score', 'workspace_premium', 'text-text-primary',
       isNum(t.score) ? scoreText(t.score) : '-', grade ? 'Grade ' + grade : '',
-      n ? 'Across ' + plural(n, 'person', 'people') + ' with a final score' : 'No final scores yet', '', 0) +
-    statCard('Average KPI Score', 'insights', kb ? 'text-status-' + kb.key + '-text' : 'text-text-muted',
+      n ? 'Across ' + plural(n, 'person', 'people') + ' with a Performance Score' : 'No Performance Scores yet', '', 0) +
+    statCard('Avg KPI Score', 'insights', kb ? 'text-status-' + kb.key + '-text' : 'text-text-muted',
       kb ? t.avgKpi.toFixed(2) : '-', kb ? '%' : '',
       kb ? 'Rating: ' + esc(kb.label) + ' • ' + esc(rptCountedSpan(md.trialMonths)) : 'No counted months scored yet',
       kb ? 'bg-status-' + kb.key : '', t.avgKpi || 0);
 
   var ranges = gradeRanges(rules.grades);
-  var dist = rptCard('Grade Distribution', esc(plural(n, 'person', 'people')) + ' with a final score',
+  var dist = rptCard('Grade Distribution', esc(plural(n, 'person', 'people')) + ' with a Performance Score',
     GRADES.map(function (g, i) {
       return rptBarRow(gradeBadge(g) + '<span class="ml-1">' + esc(ranges[i].label) + '</span>', md.dist[g], n, GRADE_COLORS[g]);
     }).join('') +
@@ -99,16 +99,16 @@ function rptGradeBlock(md) {
   groups.push(false);
   return {
     title: 'Grade Distribution by Division',
-    sub: esc('FY' + md.year + ' • ' + md.scopeLabel + ' • highest average score first'),
-    cols: rptCols([null, 100, 90, 80, 80, 100, 100, 160, 44, 44, 44, 44, 44, 86]),
+    sub: esc('FY' + md.year + ' • ' + md.scopeLabel + ' • highest Performance Score first'),
+    cols: rptCols([null, 100, 90, 80, 80, 100, 120, 150, 44, 44, 44, 44, 44, 86]),
     head: '<tr><th>Division / Department</th><th class="text-right">Scorecards</th><th class="text-right">Avg KPI</th><th class="text-right">KBI</th>' +
-      '<th class="text-right">360</th><th class="text-right">Discipline</th><th class="text-right">Avg Score</th><th>Grade Mix</th>' +
+      '<th class="text-right">360</th><th class="text-right">Discipline</th><th class="text-right">Avg Performance Score</th><th>Grade Mix</th>' +
       GRADES.map(function (g) { return '<th class="text-center">' + g + '</th>'; }).join('') + '<th class="text-right">Pending</th></tr>',
     rows: rows,
     groups: groups,
     after: rptLegend(GRADES.map(function (g) { return [GRADE_COLORS[g], 'Grade ' + g]; })) +
       rptNote('Each scorecard counts in the division and department of its role in Master KPIs, so an Additional Role counts where that role sits. ' +
-        'Page 1 counts each person once. Component averages include every scorecard with a value. Avg Score and grades include only scorecards with a final score.')
+        'Page 1 counts each person once. Component averages include every scorecard with a value. Avg Performance Score and grades include only scorecards with a Performance Score.')
   };
 }
 
@@ -130,7 +130,7 @@ function rptSpCell(r, withRemarks) {
 }
 
 var RPT_SCORE_HEAD = '<th class="text-right">Avg KPI</th><th class="text-right">KBI</th><th class="text-right">360</th>' +
-  '<th class="text-right">Discipline</th><th class="text-right">Score</th><th class="text-center">Grade</th>';
+  '<th class="text-right">Discipline</th><th class="text-right">Performance Score</th><th class="text-center">Grade</th>';
 
 function rptTopBlock(md) {
   var rows = md.top.shown.map(function (x) {
@@ -139,9 +139,9 @@ function rptTopBlock(md) {
   return {
     title: 'Top 10 Performers',
     sub: esc('FY' + md.year + ' • ' + md.scopeLabel),
-    intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">Ranked by Performance Score, then Avg KPI, then SP (no SP first, then SP1, SP2, SP3), then KPI Months. ' +
+    intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">Ranked by Performance Score, then Avg KPI Score, then SP (no SP first, then SP1, SP2, SP3), then KPI Months. ' +
       'People with the same values share a rank. Each person is ranked once, on their Home Role scorecard.</p>',
-    cols: rptCols([60, null, 150, 140, 120, 100, 60, 80, 70, 70, 90, 80, 60]),
+    cols: rptCols([60, null, 140, 140, 120, 80, 60, 80, 66, 66, 90, 120, 64]),
     head: '<tr><th class="text-center">Rank</th><th>Employee</th><th>Position</th><th>Department</th><th>Division</th>' +
       '<th class="text-right">KPI Months</th><th>SP</th>' + RPT_SCORE_HEAD + '</tr>',
     rows: rows,
@@ -166,15 +166,15 @@ function rptTopDeptBlock(md) {
   return {
     title: 'Top 5 Department',
     sub: esc('FY' + md.year + ' • ' + md.scopeLabel),
-    intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">Departments ranked by the average Avg KPI of their scorecards, then by average Performance Score. ' +
+    intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">Departments ranked by the average Avg KPI Score of their scorecards, then by average Performance Score. ' +
       'Each scorecard counts in the department of its role in Master KPIs, so an Additional Role counts where that role sits.</p>',
-    cols: rptCols([60, null, 190, 110, 100, 80, 80, 100, 100, 180, 90]),
+    cols: rptCols([60, null, 190, 110, 100, 80, 80, 100, 120, 170, 90]),
     head: '<tr><th class="text-center">Rank</th><th>Department</th><th>Division</th><th class="text-right">Scorecards</th><th class="text-right">Avg KPI</th>' +
-      '<th class="text-right">KBI</th><th class="text-right">360</th><th class="text-right">Discipline</th><th class="text-right">Avg Score</th><th>Grade Mix</th>' +
+      '<th class="text-right">KBI</th><th class="text-right">360</th><th class="text-right">Discipline</th><th class="text-right">Avg Performance Score</th><th>Grade Mix</th>' +
       '<th class="text-right">Pending</th></tr>',
     rows: rows,
     groups: rows.map(function () { return false; }),
-    empty: 'No department has a KPI score yet.',
+    empty: 'No department has an Avg KPI Score yet.',
     after: (md.depts.more ? rptNote('And ' + plural(md.depts.more, 'more department') + ' with the same values as the last row.') : '') +
       rptLegend(GRADES.map(function (g) { return [GRADE_COLORS[g], 'Grade ' + g]; }))
   };
@@ -194,9 +194,9 @@ function rptDisciplineBlock(md) {
     sub: esc('FY' + md.year + ' • ' + md.scopeLabel),
     intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">Ranked by Discipline Score, then SP (no SP first, then SP1, SP2, SP3). ' +
       'People with the same values share a rank. Each person counts once, on their Home Role.</p>',
-    cols: rptCols([60, null, 190, 180, 160, 110, 80, 90, 90, 70]),
+    cols: rptCols([60, null, 190, 180, 150, 100, 80, 90, 120, 70]),
     head: '<tr><th class="text-center">Rank</th><th>Employee</th><th>Position</th><th>Department</th><th>Division</th>' +
-      '<th class="text-right">Discipline</th><th>SP</th><th class="text-right">Avg KPI</th><th class="text-right">Score</th><th class="text-center">Grade</th></tr>',
+      '<th class="text-right">Discipline</th><th>SP</th><th class="text-right">Avg KPI</th><th class="text-right">Performance Score</th><th class="text-center">Grade</th></tr>',
     rows: rows,
     groups: rows.map(function () { return false; }),
     empty: 'No Discipline Score is filled yet.',
@@ -224,7 +224,7 @@ function rptWatchBlock(md) {
     sub: esc('FY' + md.year + ' • ' + md.scopeLabel + ' • Grade D and E, lowest score first'),
     intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">People who may need coaching or a performance improvement plan. ' +
       'Lowest Component shows the input with the lowest value, as a starting point for the conversation.</p>',
-    cols: rptCols([null, 200, 190, 90, 80, 80, 90, 90, 70, 160]),
+    cols: rptCols([null, 190, 180, 90, 80, 80, 100, 120, 70, 160]),
     head: '<tr><th>Employee</th><th>Position</th><th>Department</th>' + RPT_SCORE_HEAD + '<th>Lowest Component</th></tr>',
     rows: rows,
     groups: rows.map(function () { return false; }),
@@ -244,7 +244,7 @@ function rptEvalMissingBlock(md) {
   return {
     title: 'Missing Inputs',
     sub: esc('FY' + md.year + ' • ' + md.scopeLabel + ' • ' + plural(md.missing.length, 'scorecard')),
-    intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">These scorecards have no final score yet. Fill the missing inputs in Performance Evaluation, ' +
+    intro: '<p class="text-body-sm text-text-secondary mb-4 max-w-4xl">These scorecards have no Performance Score yet. Fill the missing inputs in Performance Evaluation, ' +
       'then download the report again.</p>',
     cols: rptCols([null, 250, 250, 110, 110, 220]),
     head: '<tr><th>Employee</th><th>Position</th><th>Department</th><th class="text-right">KPI Months</th><th class="text-right">Avg KPI</th><th>Missing</th></tr>',
@@ -262,12 +262,12 @@ function rptResultsBlock(md) {
   return {
     title: 'Appendix A: Individual Results',
     sub: esc('FY' + md.year + ' • ' + md.scopeLabel + ' • ' + plural(md.rows.length, 'scorecard')),
-    cols: rptCols([60, null, 160, 150, 100, 170, 80, 70, 70, 90, 80, 60]),
+    cols: rptCols([60, null, 150, 140, 80, 165, 80, 66, 66, 90, 120, 64]),
     head: '<tr><th class="text-center">Rank</th><th>Employee</th><th>Position</th><th>Department</th><th class="text-right">KPI Months</th><th>SP and Remarks</th>' + RPT_SCORE_HEAD + '</tr>',
     rows: built.rows,
     groups: built.groups,
     legend: rptGradeLine(md),
-    after: rptNote('Rank is the company rank from the Top 10 rules. Additional Roles, inactive roles, and scorecards without a final score show a dash.')
+    after: rptNote('Rank is the company rank from the Top 10 rules. Additional Roles, inactive roles, and scorecards without a Performance Score show a dash.')
   };
 }
 
@@ -285,9 +285,9 @@ function rptMonthsBlock(md) {
       '<td class="!px-1 text-center">' + dashCell(isNum(r.avgKpi) ? r.avgKpi : null) + '</td></tr>';
   }, function (rows) { return plural(rows.length, 'scorecard'); });
   return {
-    title: 'Appendix B: Monthly KPI Scores',
+    title: 'Appendix B: Monthly Role Index',
     cls: 'rpt-heat',
-    sub: esc('FY' + md.year + ' • ' + md.scopeLabel + ' • Role Index by month'),
+    sub: esc('FY' + md.year + ' • ' + md.scopeLabel + ' • January to December'),
     cols: rptCols([null].concat(MONTHS.map(function () { return 66; })).concat([70, 86])),
     head: '<tr><th>Employee</th>' + MONTHS.map(function (m, i) {
       return '<th class="!px-0.5 text-center' + (trial.indexOf(i + 1) > -1 ? ' recap-trial' : '') + '">' + m.substring(0, 3) + rptTrialMark(trial.indexOf(i + 1) > -1) + '</th>';

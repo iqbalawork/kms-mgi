@@ -522,7 +522,7 @@ function renderDashTrend(s) {
       labels: s.months.map(function (m) { return dashMonth(m.month) + (m.trial ? ' (Trial)' : ''); }),
       datasets: [
         {
-          label: 'Average KPI',
+          label: 'Average role index',
           data: s.months.map(function (m) { return m.state === 'upcoming' || !isNum(m.avg) ? null : m.avg; }),
           borderColor: DASH_COLORS.ink,
           backgroundColor: dashGradient,
@@ -583,7 +583,7 @@ function renderDashTrend(s) {
 function renderDashBreakdown(s) {
   var field = s.breakdown.field;
   var items = s.breakdown.items;
-  $('dash-breakdown-title').textContent = 'Average KPI by ' + field;
+  $('dash-breakdown-title').textContent = 'Average Role Index by ' + field;
   $('dash-breakdown-note').textContent = items.length + ' ' + field.toLowerCase() + (items.length === 1 ? '' : 's') + ' • YTD average, Feb to Dec';
   var box = $('dash-breakdown-box');
   if (box && box.style) box.style.height = Math.max(320, items.length * 42 + 48) + 'px';

@@ -102,7 +102,7 @@ function renderAnnualHead() {
     MONTHS.map(function (m, i) {
       var isTrial = trial.indexOf(i + 1) !== -1;
       return '<th class="!px-0.5 !py-2 text-center !whitespace-normal !tracking-normal leading-tight' + (isTrial ? ' recap-trial' : '') + '"' +
-        (isTrial ? ' title="Trial month, excluded from the annual score"' : '') + '>' + esc(m.substring(0, 3)) +
+        (isTrial ? ' title="Trial month, excluded from the Avg KPI Score"' : '') + '>' + esc(m.substring(0, 3)) +
         (isTrial ? '<span class="block text-[9px] font-normal normal-case">Trial</span>' : '') + '</th>';
     }).join('') +
   '</tr>';
