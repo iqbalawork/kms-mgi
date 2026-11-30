@@ -1,15 +1,15 @@
   :root {
-    --head-year: #DCE3EB;
-    --head-division: #E3E9F0;
-    --head-title: #E9EEF4;
-    --head-title-line: #CBD5E1;
+    --head-year: #DFE6EE;
+    --head-division: #E6ECF2;
+    --head-title: #EDF1F6;
+    --head-title-line: #D5DDE7;
     --head-title-text: #475569;
-    --head-cols: #F8FAFC;
+    --head-cols: #FAFBFD;
     --head-cols-text: #475569;
     --head-cols-icon: #64748B;
     --head-cols-line: #E2E8F0;
-    --head-cols-trial: #E9EEF4;
-    --head-total: #E9EEF4;
+    --head-cols-trial: #EDF1F6;
+    --head-total: #EDF1F6;
     --head-total-line: #CBD5E1;
     --row-open: #F1F5F9;
     --surface-quiet: #F8FAFC;
@@ -221,7 +221,7 @@
   .card-head { background: var(--head-title); border-bottom: 1px solid var(--head-title-line); }
   .card-head .text-text-muted, .role-group-head .text-text-muted { color: var(--head-title-text); }
   .card-head .seg, .role-group-head .seg { background: var(--surface-quiet); border-color: var(--head-title-line); }
-  .role-group-head .bg-surface-container-high { background: #fff; }
+  .role-group-head .bg-surface-container-high { background: #fff; box-shadow: inset 0 0 0 1px var(--head-total-line); }
   .cols-head { background: var(--head-cols); border-bottom: 1px solid var(--head-cols-line); }
   .cols-head .text-text-muted, .data-table thead th .text-text-muted, .data-table tfoot .text-text-muted, .data-table .row-total .text-text-muted { color: var(--head-cols-text); }
   .data-table thead th {
@@ -827,7 +827,7 @@
   .matrix-table .mx-sum.mx-down { background: #B91C1C; }
   .mk-tree .role-group + .role-group { margin-top: 0; }
   .mk-year > .role-group-head { background: var(--head-year); }
-  .mk-year > .role-group-head:hover { background: #D3DCE6; }
+  .mk-year > .role-group-head:hover { background: #D8E0E9; }
   .mk-year > .role-group-body { padding: .875rem; gap: .75rem; }
   .mk-division { border-radius: .625rem; }
   .mk-division > .role-group-head { padding: .625rem .875rem; background: var(--head-division); }
