@@ -481,7 +481,7 @@ function cmpKpiPanelHtml(A, B, kpis) {
   }).join('') : '<tr><td colspan="8" class="py-space-xl">' + emptyState('done', 'No KPI matches this filter.') + '</td></tr>';
 
   return '<div class="bg-surface-card rounded-xl shadow-level-1 border border-border-light overflow-hidden min-[1320px]:overflow-visible">' +
-    '<div class="px-4 py-3 card-head rounded-t-[11px] flex flex-wrap items-center gap-space-md">' +
+    '<div class="px-4 py-3 border-b border-border-light flex flex-wrap items-center gap-space-md">' +
       '<div class="seg" role="group" aria-label="KPI filter">' + seg + '</div>' +
       '<span class="text-label-xs text-text-muted ml-auto">Sorted by the biggest gap in points a month (weight times average tier).</span>' +
     '</div>' +
@@ -624,7 +624,7 @@ function cmpEvalPanelHtml(A, B, ev) {
   }).join('');
 
   var total = ev.complete
-    ? '<tr class="row-total"><td class="font-bold text-text-primary">Performance Score</td><td></td>' +
+    ? '<tr class="bg-surface-page"><td class="font-bold text-text-primary">Performance Score</td><td></td>' +
         '<td></td><td class="text-right tabular-nums font-bold">' + scoreText(ev.a.score) + '</td>' +
         '<td></td><td class="text-right tabular-nums font-bold">' + scoreText(ev.b.score) + '</td>' +
         '<td class="text-right">' + cmpDiffHtml(ev.gap, 'pts') + '</td></tr>'

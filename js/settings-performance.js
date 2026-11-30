@@ -140,7 +140,7 @@ function renderPerfPanel() {
         : '') +
       '<div class="grid grid-cols-1 xl:grid-cols-2 gap-space-lg items-start">' +
         '<section class="rounded-xl border border-border-light overflow-hidden">' +
-          '<div class="px-space-md py-space-sm card-head flex items-center justify-between gap-2">' +
+          '<div class="px-space-md py-space-sm bg-surface-page border-b border-border-light flex items-center justify-between gap-2">' +
             '<h3 class="text-title-md text-text-primary">Component weights</h3>' +
             '<span id="perf-w-total" class="pill pill-neutral !text-[11px]"></span>' +
           '</div>' +
@@ -151,7 +151,7 @@ function renderPerfPanel() {
           '</div>' +
         '</section>' +
         '<section class="rounded-xl border border-border-light overflow-hidden">' +
-          '<div class="px-space-md py-space-sm card-head">' +
+          '<div class="px-space-md py-space-sm bg-surface-page border-b border-border-light">' +
             '<h3 class="text-title-md text-text-primary">Grade intervals</h3>' +
           '</div>' +
           '<div class="px-space-md divide-y divide-slate-100">' + GRADES.slice(0, 4).map(gradeRow).join('') +

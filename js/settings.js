@@ -81,14 +81,14 @@ function renderAdminAccess() {
       '</div>' +
       '<div class="grid grid-cols-1 xl:grid-cols-2 gap-space-lg items-start">' +
         '<section class="rounded-xl border border-border-light overflow-hidden">' +
-          '<div class="px-space-md py-space-sm card-head flex items-center justify-between gap-space-sm">' +
+          '<div class="px-space-md py-space-sm bg-surface-page border-b border-border-light flex items-center justify-between gap-space-sm">' +
             '<h3 class="text-title-md text-text-primary">Current admins</h3>' +
             '<span class="pill pill-neutral !text-[11px]">' + (d.admins.length + 1) + ' with access</span>' +
           '</div>' +
           '<div class="divide-y divide-slate-100">' + owner + admins + '</div>' +
         '</section>' +
         '<section class="rounded-xl border border-border-light overflow-hidden">' +
-          '<div class="px-space-md py-space-sm card-head flex flex-col gap-space-sm">' +
+          '<div class="px-space-md py-space-sm bg-surface-page border-b border-border-light flex flex-col gap-space-sm">' +
             '<div class="flex items-center justify-between gap-space-sm">' +
               '<h3 class="text-title-md text-text-primary">Add admin</h3>' +
               '<span class="pill pill-neutral !text-[11px]">' + d.candidates.length + ' eligible</span>' +
@@ -364,7 +364,7 @@ function renderBandPanel() {
       '</div>' +
       '<div class="grid grid-cols-1 xl:grid-cols-2 gap-space-lg items-start">' +
         '<section class="rounded-xl border border-border-light overflow-hidden">' +
-          '<div class="px-space-md py-space-sm card-head flex items-center justify-between gap-2">' +
+          '<div class="px-space-md py-space-sm bg-surface-page border-b border-border-light flex items-center justify-between gap-2">' +
             '<h3 class="text-title-md text-text-primary">Band thresholds</h3>' +
             '<span class="pill pill-neutral !text-[11px]">KPI index, 0 to 100</span>' +
           '</div>' +
@@ -379,7 +379,7 @@ function renderBandPanel() {
           '</div>' +
         '</section>' +
         '<section class="rounded-xl border border-border-light overflow-hidden">' +
-          '<div class="px-space-md py-space-sm card-head">' +
+          '<div class="px-space-md py-space-sm bg-surface-page border-b border-border-light">' +
             '<h3 class="text-title-md text-text-primary">Band scale</h3>' +
           '</div>' +
           '<div class="px-space-md py-space-md flex flex-col gap-2">' +

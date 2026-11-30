@@ -612,7 +612,7 @@ function previewEvalUpload(rows) {
 function evalDiffHtml(p) {
   var shown = p.diffs.slice(0, 8);
   return '<div class="rounded-xl border border-border-light overflow-hidden bg-white">' +
-    '<div class="px-3 py-2 card-head flex flex-wrap items-center justify-between gap-1">' +
+    '<div class="px-3 py-2 bg-surface-page border-b border-border-light flex flex-wrap items-center justify-between gap-1">' +
       '<span class="text-label-sm font-semibold text-text-primary">Review before upload</span>' +
       '<span class="text-label-xs text-text-muted">Only these ' + p.change + (p.change === 1 ? ' scorecard changes' : ' scorecards change') + '. Every other row stays as it is.</span>' +
     '</div>' +
