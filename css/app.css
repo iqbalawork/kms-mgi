@@ -1,6 +1,6 @@
   :root {
-    --head-year: #DFE6EE;
-    --head-division: #E6ECF2;
+    --head-year: #E5EBF2;
+    --head-division: #E9EEF4;
     --head-title: #EDF1F6;
     --head-title-line: #D5DDE7;
     --head-title-text: #475569;
@@ -827,19 +827,21 @@
   .matrix-table .mx-sum.mx-down { background: #B91C1C; }
   .mk-tree .role-group + .role-group { margin-top: 0; }
   .mk-year > .role-group-head { background: var(--head-year); }
-  .mk-year > .role-group-head:hover { background: #D8E0E9; }
+  .mk-year > .role-group-head:hover { background: #DFE6EE; }
   .mk-year > .role-group-body { padding: .875rem; gap: .75rem; }
   .mk-division { border-radius: .625rem; }
   .mk-division > .role-group-head { padding: .625rem .875rem; background: var(--head-division); }
   .mk-division > .role-group-head:hover { background: var(--head-year); }
   .mk-division > .role-group-body { gap: .625rem; }
   .mk-role { border-radius: .625rem; }
-  .mk-role > .role-group-body { padding: 0; }
+  .mk-role > .role-group-body { padding: 0; overflow: hidden; border-radius: 0 0 calc(.625rem - 1px) calc(.625rem - 1px); }
   .mk-table { min-width: 1180px; }
-  #mk-tree .role-group:not(.is-collapsed) { overflow: visible; }
+  #mk-tree .role-group:not(.is-collapsed) { overflow: visible; border-color: var(--head-title-line); }
+  #mk-tree .mk-year:not(.is-collapsed) > .role-group-head { border-radius: calc(.75rem - 1px) calc(.75rem - 1px) 0 0; }
+  #mk-tree .mk-division:not(.is-collapsed) > .role-group-head, #mk-tree .mk-role:not(.is-collapsed) > .role-group-head { border-radius: calc(.625rem - 1px) calc(.625rem - 1px) 0 0; }
   @media (min-width: 1024px) {
-    #mk-tree .mk-division:not(.is-collapsed) > .role-group-head { position: sticky; top: var(--mk-top, 9.5rem); z-index: 12; border-radius: .625rem .625rem 0 0; box-shadow: 0 1px 0 #E2E8F0; }
-    #mk-tree .mk-role:not(.is-collapsed) > .role-group-head { position: sticky; top: calc(var(--mk-top, 9.5rem) + var(--mk-div-h, 3rem)); z-index: 11; border-radius: .625rem .625rem 0 0; box-shadow: 0 1px 0 #E2E8F0; }
+    #mk-tree .mk-division:not(.is-collapsed) > .role-group-head { position: sticky; top: var(--mk-top, 9.5rem); z-index: 12; }
+    #mk-tree .mk-role:not(.is-collapsed) > .role-group-head { position: sticky; top: calc(var(--mk-top, 9.5rem) + var(--mk-div-h, 3rem)); z-index: 11; }
   }
   .mk-table thead th, .mk-table tbody td { padding: .625rem .875rem; }
   .mk-table tbody tr.mk-row-inactive td { color: #94A3B8; }
