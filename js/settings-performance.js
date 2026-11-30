@@ -294,6 +294,7 @@ function renderGuidePerformance() {
       .then(function (rules) {
         S.perfRules = rules;
         renderGuidePerformance();
+        renderGlossary();
       })
       .catch(function (err) {
         host.innerHTML = '<p class="text-body-sm text-status-danger-text">' + esc(err.message) + '</p>';

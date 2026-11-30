@@ -651,7 +651,8 @@ function noTips(html) {
 function tipHtml(key) {
   var g = GLOSSARY[key];
   return '<p class="tip-pop-title">' + esc(g.title) + '</p><p>' + esc(g.body) + '</p>' +
-    (g.guide ? '<button type="button" class="tip-pop-more" onmousedown="event.preventDefault()" onclick="MGI.tipGuide(\'' + g.guide + '\')">Learn more in the Guide</button>' : '');
+    '<p class="tip-pop-label">How it is measured</p><p>' + esc(glossaryMeasure(g)) + '</p>' +
+    '<button type="button" class="tip-pop-more" onmousedown="event.preventDefault()" onclick="MGI.openGlossary(\'' + key + '\')">See in the Glossary</button>';
 }
 
 function placeTip(btn, pop) {
@@ -722,11 +723,6 @@ function blurTip(btn, ev) {
   var pop = $('tip-pop');
   if (next && pop && pop.contains && pop.contains(next)) return;
   if (S.tip && S.tip.btn === btn && S.tip.mode === 'focus') closeTip(false);
-}
-
-function tipGuide(section) {
-  closeTip(false);
-  openGuide('everyone', section);
 }
 
 function onTipKey(ev) {

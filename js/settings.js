@@ -532,7 +532,7 @@ function renderCategories() {
 
   $('cat-notice').innerHTML =
     '<div class="flex items-start gap-space-sm rounded-xl p-space-md border ' + (pending ? 'pill-warning' : 'pill-info') + '">' +
-      '<span class="material-symbols-outlined text-[22px]">' + (pending ? 'cloud_off' : 'info') + '</span>' +
+      '<span class="material-symbols-outlined text-[22px]">' + (pending ? 'warning' : 'info') + '</span>' +
       '<div class="text-body-sm leading-relaxed">' +
         (pending
           ? '<p class="font-semibold">The Categories sheet has not been created yet.</p>' +
@@ -691,7 +691,7 @@ function renderCategorySaveBar() {
   bar.classList.toggle('hidden', !show);
   bar.innerHTML = !show ? '' :
     '<div class="cat-savebar-inner">' +
-      '<span class="material-symbols-outlined text-status-warning">' + (n ? 'edit_note' : 'cloud_upload') + '</span>' +
+      '<span class="material-symbols-outlined text-status-warning">' + 'edit_note' + '</span>' +
       '<p class="text-body-sm text-text-secondary flex-1 min-w-0">' +
         '<strong class="text-text-primary">' + (n ? n + ' unsaved changes' : 'Initial list not saved yet') + '.</strong> ' +
         (n ? 'Inactive values are hidden from Master KPI forms.' : 'Save to create the Categories sheet.') +

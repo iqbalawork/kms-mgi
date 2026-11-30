@@ -555,9 +555,6 @@ function roleSection(r) {
 
   var dropzone = readOnly || changeLocked ? '' :
     '<div class="dropzone flex flex-col sm:flex-row sm:items-center gap-4 px-5 py-5 text-left" data-role-dropzone="' + key + '">' +
-      '<span class="w-10 h-10 rounded-lg bg-white border border-slate-200 shadow-xs flex items-center justify-center shrink-0">' +
-        '<span class="material-symbols-outlined text-primary-container text-[22px]">cloud_upload</span>' +
-      '</span>' +
       '<div class="min-w-0 flex-1">' +
         '<p class="text-sm font-medium text-slate-900">Drag &amp; drop a file here, or ' +
           '<span class="text-primary-container font-semibold underline underline-offset-2">click to browse</span></p>' +

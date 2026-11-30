@@ -353,12 +353,11 @@ function renderEvidence(roleKey) {
 
   statusEl.innerHTML = !saved
     ? (evidenceOptional()
-        ? '<span class="pill pill-neutral" title="Evidence is optional in FY' + esc(S.dashboard.year) + '"><span class="material-symbols-outlined text-[14px]">cloud_off</span> Optional</span>'
-        : '<span class="pill pill-neutral"><span class="material-symbols-outlined text-[14px]">cloud_off</span> No Evidence Yet</span>')
+        ? '<span class="pill pill-neutral" title="Evidence is optional in FY' + esc(S.dashboard.year) + '">Optional</span>'
+        : '<span class="pill pill-neutral">No Evidence Yet</span>')
     : saved.legacy
       ? '<span class="pill pill-neutral"><span class="material-symbols-outlined text-[14px]">inventory_2</span> Combined evidence (legacy)</span>'
-      : '<span class="pill pill-' + (saved.Status === 'Revised' ? 'warning' : 'success') + '">' +
-          '<span class="material-symbols-outlined text-[14px]">cloud_done</span> ' + esc(saved.Status) + '</span>';
+      : '<span class="pill pill-' + (saved.Status === 'Revised' ? 'warning' : 'success') + '">' + esc(saved.Status) + '</span>';
 
   if (!pending && !saved) { box.classList.add('hidden'); box.innerHTML = ''; return; }
   box.classList.remove('hidden');

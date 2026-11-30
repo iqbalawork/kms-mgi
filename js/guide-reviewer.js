@@ -11,6 +11,7 @@ function canAdminGuide() {
 function guideTabFor(tab) {
   if (tab === 'admin' && canAdminGuide()) return 'admin';
   if (tab === 'reviewer' && canReview()) return 'reviewer';
+  if (tab === 'glossary') return 'glossary';
   return 'everyone';
 }
 
@@ -21,14 +22,18 @@ function setGuideTab(tab) {
 
 function syncGuideTabs() {
   var tab = guideTabFor(S.guideTab);
-  if ($('guide-tabs')) $('guide-tabs').classList.toggle('hidden', !canReview());
   document.querySelectorAll('[data-guide-tab]').forEach(function (b) {
     var on = b.dataset.guideTab === tab;
     b.classList.toggle('is-active', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
     if (b.dataset.guideTab === 'admin') b.classList.toggle('hidden', !canAdminGuide());
+    if (b.dataset.guideTab === 'reviewer') b.classList.toggle('hidden', !canReview());
   });
   if ($('guide-everyone')) $('guide-everyone').classList.toggle('hidden', tab !== 'everyone');
+  if ($('guide-glossary')) {
+    $('guide-glossary').classList.toggle('hidden', tab !== 'glossary');
+    renderGlossary();
+  }
   if ($('guide-reviewer')) {
     $('guide-reviewer').classList.toggle('hidden', tab !== 'reviewer');
     if (tab === 'reviewer') $('guide-reviewer').innerHTML = reviewerGuideHtml();

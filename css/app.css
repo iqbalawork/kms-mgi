@@ -295,6 +295,26 @@
   body.is-phone .tip-btn { width: 1.75rem; height: 1.75rem; margin: -6px -4px; }
   .tip-pop { position: fixed; z-index: 140; padding: .75rem .875rem; border-radius: .75rem; background: #0F172A; color: #E2E8F0; font-size: 12px; font-weight: 400; line-height: 1.5; letter-spacing: normal; text-transform: none; text-align: left; white-space: normal; box-shadow: 0 12px 28px -8px rgba(15,23,42,.45); }
   .tip-pop-title { margin-bottom: .25rem; font-size: 12px; font-weight: 700; color: #fff; }
+  .tip-pop-label { margin-top: .5rem; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #94A3B8; }
+  .gl-chips { display: flex; flex-wrap: wrap; gap: .375rem; margin-bottom: .75rem; }
+  .gl-chip { display: inline-flex; align-items: center; gap: .375rem; padding: .375rem .75rem; border: 1px solid #E2E8F0; border-radius: 9999px; background: #fff; color: #475569; font-size: 13px; font-weight: 600; transition: all .15s; }
+  .gl-chip:hover { border-color: #CBD5E1; color: #0F172A; }
+  .gl-chip.is-active { border-color: #8B1E1E; background: #FDF2F2; color: #8B1E1E; }
+  .gl-chip:focus-visible, .gl-link:focus-visible { outline: 2px solid #8B1E1E; outline-offset: 2px; }
+  .gl-group + .gl-group { margin-top: 1.5rem; }
+  .gl-term { scroll-margin-top: 10rem; }
+  .gl-label { display: none; }
+  .gl-link { display: block; margin-top: .375rem; padding: 0; font-size: 12px; font-weight: 600; color: #8B1E1E; text-decoration: underline; text-underline-offset: 2px; }
+  .gl-group .rg-table td { vertical-align: top; }
+  .gl-group .rg-table tr.gl-hit td { background: #FFFBEB; }
+  .gl-empty { padding: 2rem 1rem; border: 1px dashed #CBD5E1; border-radius: .75rem; text-align: center; font-size: 14px; color: #475569; }
+  @media (max-width: 767px) {
+    .gl-group .rg-table, .gl-group .rg-table tbody { display: block; width: 100%; min-width: 0; }
+    .gl-group .rg-table colgroup, .gl-group .rg-table thead { display: none; }
+    .gl-group .rg-table tr { display: block; padding: .75rem 0; }
+    .gl-group .rg-table td { display: block; padding: .125rem 0; }
+    .gl-label { display: block; margin-top: .375rem; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #64748B; }
+  }
   .tip-pop-more { margin-top: .5rem; padding: 0; font-size: 12px; font-weight: 600; color: #FCA5A5; text-decoration: underline; text-underline-offset: 2px; }
   .tip-pop-more:focus-visible { outline: 2px solid #FCA5A5; outline-offset: 2px; border-radius: 2px; }
   .kpi-input-table tfoot td { padding: .625rem .75rem; border-top: 1px solid #E2E8F0; background: #F8FAFC; }
