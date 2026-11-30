@@ -624,7 +624,7 @@ function cmpEvalPanelHtml(A, B, ev) {
   }).join('');
 
   var total = ev.complete
-    ? '<tr class="bg-surface-page"><td class="font-bold text-text-primary">Performance Score</td><td></td>' +
+    ? '<tr class="row-total"><td class="font-bold text-text-primary">Performance Score</td><td></td>' +
         '<td></td><td class="text-right tabular-nums font-bold">' + scoreText(ev.a.score) + '</td>' +
         '<td></td><td class="text-right tabular-nums font-bold">' + scoreText(ev.b.score) + '</td>' +
         '<td class="text-right">' + cmpDiffHtml(ev.gap, 'pts') + '</td></tr>'

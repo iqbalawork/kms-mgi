@@ -858,7 +858,7 @@ function renderDashHeatmap(s) {
     '</tr>';
   }).join('');
 
-  var overall = '<tr class="bg-slate-50/60 border-t border-slate-200">' +
+  var overall = '<tr class="row-total">' +
     '<td class="!px-4 !py-3 text-[12px] font-bold text-text-primary">Overall</td>' +
     '<td class="!px-3 !py-2.5">' + rateCell(s.completion.rate) + '</td>' +
     '<td class="!px-1 !py-2.5 text-center border-l border-slate-200">' + dashCell(s.ytdAvg) + '</td>' +

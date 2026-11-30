@@ -385,7 +385,7 @@ function matrixHeadHtml(data) {
     '<th class="w-[64px] !pl-2 !pr-1 !py-2 !tracking-normal">Unit</th>' +
     '<th class="w-[60px] !px-1 !py-2 text-right !tracking-normal">Weight</th>' +
     MONTHS.map(function (m, i) {
-      return '<th class="w-[60px] !px-0.5 !py-2 text-center !whitespace-normal !tracking-normal leading-tight"' +
+      return '<th class="w-[60px] !px-0.5 !py-2 text-center !whitespace-normal !tracking-normal leading-tight' + (isTrial(i) ? ' recap-trial' : '') + '"' +
         (isTrial(i) ? ' title="Trial month, excluded from KPI Months and Avg KPI Score"' : '') + '>' + esc(m.substring(0, 3)) +
         (isTrial(i) ? '<span class="block text-[9px] font-normal normal-case text-text-muted">Trial</span>' : '') + '</th>';
     }).join('') +
@@ -421,7 +421,7 @@ function matrixLegendHtml() {
 
 function matrixCardHtml(data, role, rowsHtml, foot, title, shadow) {
   return '<div class="rounded-xl border border-border-light overflow-hidden bg-surface-card' + (shadow ? ' shadow-level-1' : '') + '">' +
-    '<div class="px-space-md py-space-sm bg-surface-page border-b border-border-light flex items-center justify-between gap-space-sm">' +
+    '<div class="px-space-md py-space-sm card-head flex items-center justify-between gap-space-sm">' +
       '<h3 class="text-title-md text-text-primary">' + esc(title) + '</h3>' +
       '<span class="text-label-xs text-text-muted">' + role.kpis.length + ' KPIs' + (role.roleInactive ? ' • inactive role, scored KPIs only' : '') + '</span>' +
     '</div>' +

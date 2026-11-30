@@ -121,7 +121,7 @@ function renderReportAccess() {
       '</div>' +
 
       '<section class="rounded-xl border border-border-light overflow-hidden">' +
-        '<div class="px-space-md py-space-sm bg-surface-page border-b border-border-light flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">' +
+        '<div class="px-space-md py-space-sm card-head flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">' +
           '<h3 class="text-title-md text-text-primary">Report viewers</h3>' +
           '<div class="relative sm:w-72">' +
             '<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[18px] pointer-events-none">search</span>' +
@@ -132,7 +132,7 @@ function renderReportAccess() {
       '</section>' +
 
       '<section class="rounded-xl border border-border-light overflow-hidden">' +
-        '<div class="px-space-md py-space-sm bg-surface-page border-b border-border-light flex items-center justify-between gap-space-sm">' +
+        '<div class="px-space-md py-space-sm card-head flex items-center justify-between gap-space-sm">' +
           '<h3 class="text-title-md text-text-primary">Grant access</h3>' +
           '<span class="pill pill-neutral !text-[11px]">' + d.candidates.length + ' eligible</span>' +
         '</div>' +
@@ -497,7 +497,7 @@ function renderFiscalPanel() {
       '</div>' +
       '<div class="grid grid-cols-1 xl:grid-cols-2 gap-space-lg items-start">' +
         '<section class="rounded-xl border border-border-light overflow-hidden">' +
-          '<div class="px-space-md py-space-sm bg-surface-page border-b border-border-light flex items-center justify-between gap-2">' +
+          '<div class="px-space-md py-space-sm card-head flex items-center justify-between gap-2">' +
             '<h3 class="text-title-md text-text-primary">FY' + c.year + ' now</h3>' +
             '<span class="pill pill-brand !text-[11px]">Active</span>' +
           '</div>' +
@@ -510,7 +510,7 @@ function renderFiscalPanel() {
           '</div>' +
         '</section>' +
         '<section class="rounded-xl border border-border-light overflow-hidden">' +
-          '<div class="px-space-md py-space-sm bg-surface-page border-b border-border-light flex items-center justify-between gap-2">' +
+          '<div class="px-space-md py-space-sm card-head flex items-center justify-between gap-2">' +
             '<h3 class="text-title-md text-text-primary">Ready for FY' + n.year + '?</h3>' +
             '<span class="pill ' + (todo ? 'pill-danger' : warn ? 'pill-warning' : 'pill-success') + ' !text-[11px]">' +
               (todo ? 'Not ready' : warn ? 'Almost ready' : 'Ready') + '</span>' +
@@ -720,7 +720,7 @@ function renderThemePanel() {
       '</div>' +
       '<div><p class="form-label">Preview</p><div id="theme-preview"></div></div>' +
       '<section class="rounded-xl border border-border-light overflow-hidden">' +
-        '<div class="px-space-md py-space-sm bg-surface-page border-b border-border-light"><h3 class="text-title-md text-text-primary">Themes by year</h3></div>' +
+        '<div class="px-space-md py-space-sm card-head"><h3 class="text-title-md text-text-primary">Themes by year</h3></div>' +
         '<div class="table-scroll">' + history + '</div>' +
       '</section>' +
     '</div>';

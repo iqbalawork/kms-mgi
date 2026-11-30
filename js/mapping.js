@@ -402,7 +402,7 @@ function bulkGroupList() {
 }
 
 function bulkStepHead(n, title, note) {
-  return '<div class="px-4 py-3 border-b border-border-light bg-surface-page flex items-center gap-2 min-w-0">' +
+  return '<div class="px-4 py-3 card-head flex items-center gap-2 min-w-0">' +
     '<span class="w-6 h-6 rounded-full bg-primary-container text-white text-[12px] font-bold flex items-center justify-center shrink-0">' + n + '</span>' +
     '<span class="text-body-md font-semibold text-text-primary shrink-0">' + esc(title) + '</span>' +
     (note ? '<span class="ml-auto text-label-xs text-text-muted truncate">' + note + '</span>' : '') +
