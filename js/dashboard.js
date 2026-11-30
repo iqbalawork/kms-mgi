@@ -814,9 +814,10 @@ function renderDashHeatmap(s) {
       esc(b.field) + '<span class="seg-count">' + b.items.length + '</span></button>';
   }).join('');
 
+  var swatch = { success: 'bg-status-success-subtle border-status-success', info: 'bg-status-info-subtle border-status-info', danger: 'bg-status-danger-subtle border-status-danger' };
   $('dash-heatmap-legend').innerHTML = ['success', 'info', 'danger'].map(function (key) {
     return '<span class="inline-flex items-center gap-1.5">' +
-      '<span class="w-3 h-3 rounded-sm bg-status-' + key + '-subtle border border-status-' + key + '"></span>' +
+      '<span class="w-3 h-3 rounded-sm border ' + swatch[key] + '"></span>' +
       bandRange(key) + '</span>';
   }).join('');
 

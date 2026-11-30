@@ -480,14 +480,14 @@ function cmpKpiPanelHtml(A, B, kpis) {
     return main + (open ? '<tr><td colspan="8" class="!p-0">' + cmpKpiDetailHtml(A, B, x, n) + '</td></tr>' : '');
   }).join('') : '<tr><td colspan="8" class="py-space-xl">' + emptyState('done', 'No KPI matches this filter.') + '</td></tr>';
 
-  return '<div class="bg-surface-card rounded-xl shadow-level-1 border border-border-light overflow-hidden xl:overflow-visible">' +
+  return '<div class="bg-surface-card rounded-xl shadow-level-1 border border-border-light overflow-hidden min-[1320px]:overflow-visible">' +
     '<div class="px-4 py-3 card-head rounded-t-xl flex flex-wrap items-center gap-space-md">' +
       '<div class="seg" role="group" aria-label="KPI filter">' + seg + '</div>' +
       '<span class="text-label-xs text-text-muted ml-auto">Sorted by the biggest gap in points a month (weight times average tier).</span>' +
     '</div>' +
-    '<div class="cmp-kpi-scroll"><table class="data-table cmp-kpi-table text-body-sm min-w-[980px]">' +
+    '<div class="cmp-kpi-scroll"><table class="data-table cmp-kpi-table text-body-sm min-w-[900px]">' +
       '<thead><tr>' +
-        '<th scope="col" class="min-w-[300px]">KPI</th><th scope="col" class="text-right">Weight</th>' +
+        '<th scope="col" class="min-w-[220px]">KPI</th><th scope="col" class="text-right">Weight</th>' +
         '<th scope="col" class="text-center">' + cmpTag('a') + ' Avg tier</th><th scope="col" class="text-center">' + cmpTag('b') + ' Avg tier' + tipBtn('avg-tier', 'average tier') + '</th>' +
         '<th scope="col" class="text-right">' + cmpTag('a') + ' Avg realization</th><th scope="col" class="text-right">' + cmpTag('b') + ' Avg realization</th>' +
         '<th scope="col" class="text-center"><span class="inline-flex items-center gap-1">On target' + tipBtn('on-target') + '</span></th>' +
