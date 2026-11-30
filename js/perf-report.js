@@ -894,7 +894,7 @@ function deepDiveTableHtml(data, k) {
   }).join('');
 
   return '<div class="rounded-lg border border-border-light bg-surface-card flex flex-col min-w-0 overflow-hidden">' +
-    '<div class="flex flex-wrap items-center justify-between gap-space-sm px-space-md py-space-sm border-b border-border-light">' +
+    '<div class="flex flex-wrap items-center justify-between gap-space-sm px-space-md py-space-sm card-head">' +
       '<h4 class="text-title-md text-text-primary">Monthly Detail</h4>' +
       '<span class="text-label-xs text-text-muted">' + (isQuarterlyKpi(k)
         ? 'Off-cycle months count as tier 1.0 once the role is submitted'

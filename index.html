@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..500,0..1,0&icon_names=account_circle,account_tree,add,admin_panel_settings,alarm,analytics,apartment,arrow_back,arrow_downward,arrow_drop_down,arrow_forward,arrow_upward,assignment_ind,assignment_late,assignment_turned_in,badge,balance,bar_chart,block,box,calculate,calendar_month,calendar_view_month,cancel,category,check,check_circle,chevron_right,clear,close,cloud_done,cloud_off,cloud_upload,compare,compare_arrows,computer,content_copy,csv,dashboard,date_range,delete,description,done,download,draft,edit,edit_calendar,edit_note,edit_square,email,emoji_events,error,event,event_available,event_busy,event_repeat,event_upcoming,expand,expand_less,expand_more,fact_check,falling,favorite,filter_alt,filter_alt_off,flag,folder_open,gavel,grade,group,group_add,groups,help,history,hourglass_bottom,hourglass_empty,hourglass_top,inbox,info,input,insights,inventory_2,join_inner,key,keyboard_capslock,label,landscape,leaderboard,library_books,lightbulb,link,lock,lock_clock,lock_open,lock_reset,login,logout,mail,mark_email_unread,menu,menu_book,menu_open,military_tech,monitor_heart,monitoring,move,notes,notification_important,notifications_active,notifications_paused,overview,password,pending,pending_actions,people,person,person_add,person_alert,person_off,person_remove,person_search,picture_as_pdf,playlist_add,query_stats,radio,radio_button_unchecked,refresh,remove,report,resize,restart_alt,rule,save,schedule,schedule_send,science,score,script,search,search_off,send,settings,south,start,step,sticky_note_2,stop,style,support,support_agent,swap_horiz,swap_vert,switch,tab,table,table_chart,table_view,target,task_alt,thumb_up,toggle_off,toggle_on,tooltip,trending_down,trending_flat,trending_up,tune,undo,unfold_more,unsubscribe,upcoming,upload_file,verified,verified_user,visibility,visibility_off,warning,watch,weight,work,workspace_premium&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="./css/app.css?v=ab2c479e">
-  <link rel="stylesheet" href="./css/tailwind.css?v=c8d22e7e">
+  <link rel="stylesheet" href="./css/app.css?v=d627936e">
+  <link rel="stylesheet" href="./css/tailwind.css?v=1ec6753c">
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
 </head>
 
@@ -361,7 +361,7 @@
             </div>
 
             <div class="bg-surface-card rounded-xl shadow-level-1 border border-border-light overflow-hidden mb-space-lg">
-              <div class="px-5 py-4 border-b border-border-light flex flex-wrap items-center justify-between gap-space-sm">
+              <div class="px-5 py-4 card-head flex flex-wrap items-center justify-between gap-space-sm">
                 <div>
                   <h2 id="dash-heatmap-title" class="text-title-lg text-text-primary">Monthly Heatmap by Division</h2>
                   <p class="text-body-sm text-text-muted">Average role index per month, colored by rating band. Submitted is the share of due monthly scorecards filled.</p>
@@ -818,7 +818,7 @@
             <div id="map-overview-stats" class="grid grid-cols-1 sm:grid-cols-3 gap-space-md mb-space-lg"></div>
 
             <div class="bg-surface-card rounded-xl shadow-level-1 border border-border-light overflow-hidden">
-              <div class="px-4 py-3 border-b border-border-light flex flex-col sm:flex-row sm:items-center gap-3">
+              <div class="px-4 py-3 card-head flex flex-col sm:flex-row sm:items-center gap-3">
                 <div id="map-tabs" class="seg"></div>
                 <select id="map-origin" class="field sm:!w-40 sm:ml-auto" aria-label="Origin" onchange="MGI.onMapOriginChange()"><option value="">All Origins</option></select>
                 <div class="relative flex-1 sm:max-w-xs">
@@ -970,7 +970,7 @@
             <div id="sum-stats" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-lg"></div>
 
             <div class="pin-card bg-surface-card rounded-xl shadow-level-1 border border-border-light mb-space-lg">
-              <div class="px-4 py-3 border-b border-border-light flex flex-wrap items-center gap-space-md">
+              <div class="px-4 py-3 card-head flex flex-wrap items-center gap-space-md">
                 <div id="sum-tabs" class="seg"></div>
                 <div id="sum-remind" class="empty:hidden"></div>
                 <div id="sum-band-legend" class="flex flex-wrap items-center gap-space-md ml-auto text-label-xs text-text-secondary"></div>
@@ -1004,7 +1004,7 @@
             <div id="ann-stats" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-lg"></div>
 
             <div class="pin-card bg-surface-card rounded-xl shadow-level-1 border border-border-light">
-              <div class="px-4 py-3 border-b border-border-light flex flex-wrap items-center gap-space-md">
+              <div class="px-4 py-3 card-head flex flex-wrap items-center gap-space-md">
                 <div class="flex items-start gap-space-sm min-w-0">
                   <span class="material-symbols-outlined text-status-info text-[20px]">info</span>
                   <p id="ann-note" class="text-body-sm text-text-secondary"></p>
@@ -1197,7 +1197,7 @@
           <div id="eval-stats" data-eval-only="scorecards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-lg"></div>
 
           <div class="pin-card bg-surface-card rounded-xl shadow-level-1 border border-border-light" data-eval-only="scorecards">
-            <div class="px-4 py-3 border-b border-border-light">
+            <div class="px-4 py-3 card-head">
               <h2 class="text-title-md text-text-primary">Scorecards</h2>
               <p id="eval-table-note" class="text-body-sm text-text-muted"></p>
             </div>
@@ -1358,20 +1358,20 @@
 <script src="./js/summary-periods.js?v=99a5a405"></script>
 <script src="./js/summary-table.js?v=20641d09"></script>
 <script src="./js/annual.js?v=1417908c"></script>
-<script src="./js/perf-report.js?v=d5eeec35"></script>
+<script src="./js/perf-report.js?v=5243bc9f"></script>
 <script src="./js/points-go.js?v=13944ad7"></script>
 <script src="./js/report-pdf.js?v=299b0594"></script>
 <script src="./js/org-report.js?v=acd3c76a"></script>
 <script src="./js/org-report-ui.js?v=78653aa1"></script>
 <script src="./js/org-report-annual.js?v=4f833acb"></script>
 <script src="./js/evaluation.js?v=a9b11757"></script>
-<script src="./js/recognition.js?v=31e498c6"></script>
+<script src="./js/recognition.js?v=d1ab0818"></script>
 <script src="./js/evaluation-edit.js?v=fe0a4949"></script>
 <script src="./js/settings-performance.js?v=f59d8e2f"></script>
 <script src="./js/settings-kpi-health.js?v=3d42f176"></script>
 <script src="./js/settings.js?v=38bd8c18"></script>
 <script src="./js/compare.js?v=2b4b0e70"></script>
-<script src="./js/compare-ui.js?v=2141cacc"></script>
+<script src="./js/compare-ui.js?v=d6adf03b"></script>
 <script src="./js/compare-context.js?v=180de81f"></script>
 <script src="./js/compare-context-ui.js?v=94733946"></script>
 <script src="./js/departments.js?v=b1d567ac"></script>

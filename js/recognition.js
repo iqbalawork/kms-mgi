@@ -55,7 +55,7 @@ function recCurrent() {
 
 function recCardHtml(title, icon, rule, body, extra) {
   return '<section class="bg-surface-card rounded-xl shadow-level-1 border border-border-light overflow-hidden min-w-0">' +
-    '<div class="px-5 py-4 border-b border-border-light flex items-start gap-3">' +
+    '<div class="px-5 py-4 card-head flex items-start gap-3">' +
       '<span class="w-9 h-9 rounded-lg bg-brand-50 text-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">' + icon + '</span></span>' +
       '<div class="min-w-0"><h2 class="text-title-lg text-text-primary">' + title + '</h2>' +
         '<p class="text-body-sm text-text-muted">' + esc(rule) + '</p></div>' +
