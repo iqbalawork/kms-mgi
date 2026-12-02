@@ -75,7 +75,7 @@ function renderAccountMenu() {
 
   var passwordAuth = u.authVia === 'password';
   var viaGoogle = passwordAuth && loginVia() === 'google';
-  var role = u.isOwner ? 'Owner' : userRoleLabel(u);
+  var role = userRoleLabel(u);
 
   $('account-menu').innerHTML =
     '<div class="p-4 border-b border-slate-100">' +
@@ -85,7 +85,8 @@ function renderAccountMenu() {
         '<div class="min-w-0">' +
           '<p class="text-body-md font-semibold text-text-primary truncate">' + esc(u.Full_Name) + '</p>' +
           '<p class="text-label-xs text-text-muted truncate">' + esc(u.Email || '-') + '</p>' +
-          '<p class="text-label-xs text-text-muted truncate">NIK ' + esc(u.NIK) + (u.Position ? ' • ' + esc(u.Position) : '') + '</p>' +
+          '<p class="text-label-xs text-text-muted truncate">NIK ' + esc(u.NIK) + '</p>' +
+          (u.Position ? '<p class="text-label-xs text-text-muted truncate" title="Position">' + esc(u.Position) + '</p>' : '') +
         '</div>' +
       '</div>' +
       '<div class="flex flex-wrap gap-1.5 mt-3">' +
@@ -98,7 +99,7 @@ function renderAccountMenu() {
       accountItem('menu_book', 'Guide', "MGI.accountAction('guide')") +
       (passwordAuth
         ? accountItem('key', 'Change password', "MGI.accountAction('password')") +
-          (viaGoogle ? '<p class="px-3 pb-1.5 text-label-xs text-text-muted">No password yet? Sign out, then use Forgot password? on the sign-in page.</p>' : '') +
+          (viaGoogle && !u.hasPassword ? '<p class="px-3 pb-1.5 text-label-xs text-text-muted">No password yet? Sign out, then use Forgot password? on the sign-in page.</p>' : '') +
           accountItem('logout', 'Sign out', "MGI.accountAction('signout')", true)
         : '<p class="px-3 py-2 text-label-xs text-text-muted flex items-center gap-1.5">' +
             '<span class="material-symbols-outlined text-[16px]">verified_user</span> Signed in with your Google account</p>') +

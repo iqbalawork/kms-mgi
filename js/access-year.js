@@ -6,6 +6,7 @@ function isReportViewer(user) {
 }
 
 function userRoleLabel(user) {
+  if (user.isOwner) return 'Owner';
   if (user.isAdmin) return 'Admin';
   return isReportViewer(user) ? 'Report Viewer' : (user.Role || 'Employee');
 }
