@@ -9,7 +9,8 @@ var SETTINGS_LOADERS = {
   health:      loadKpiHealthSettings,
   access:      loadReportAccess,
   theme:       loadYearThemes,
-  admins:      loadAdminAccess
+  admins:      loadAdminAccess,
+  google:      loadGoogleSignIn
 };
 
 function initSettings() {
@@ -19,7 +20,7 @@ function initSettings() {
 
 function loadSettingsTab(tab) {
   if (S.view !== 'settings' || S.settingsLoaded[tab] || !SETTINGS_LOADERS[tab]) return;
-  if (tab === 'admins' && !(S.user && S.user.isOwner)) return;
+  if ((tab === 'admins' || tab === 'google') && !(S.user && S.user.isOwner)) return;
   S.settingsLoaded[tab] = true;
   SETTINGS_LOADERS[tab]();
 }
@@ -196,10 +197,11 @@ function confirmAdminChange() {
 
 function setSettingsTab(tab) {
   var adminsPanel = $('settings-admins-panel');
+  var googlePanel = $('settings-google-panel');
   S.settingsTab = tab === 'categories' ? 'categories' : tab === 'bands' ? 'bands'
                 : tab === 'performance' ? 'performance' : tab === 'health' ? 'health' : tab === 'access' ? 'access' : tab === 'theme' ? 'theme'
                 : tab === 'fiscal' ? 'fiscal'
-                : tab === 'admins' && adminsPanel ? 'admins' : 'periods';
+                : tab === 'admins' && adminsPanel ? 'admins' : tab === 'google' && googlePanel ? 'google' : 'periods';
   $('settings-periods-panel').classList.toggle('hidden', S.settingsTab !== 'periods');
   $('settings-fiscal-panel').classList.toggle('hidden', S.settingsTab !== 'fiscal');
   $('settings-access-panel').classList.toggle('hidden', S.settingsTab !== 'access');
@@ -209,6 +211,7 @@ function setSettingsTab(tab) {
   $('settings-performance-panel').classList.toggle('hidden', S.settingsTab !== 'performance');
   $('settings-health-panel').classList.toggle('hidden', S.settingsTab !== 'health');
   if (adminsPanel) adminsPanel.classList.toggle('hidden', S.settingsTab !== 'admins');
+  if (googlePanel) googlePanel.classList.toggle('hidden', S.settingsTab !== 'google');
   var nav = $('settings-tabs');
   var picked = !!(nav && nav.classList && nav.classList.contains('is-open'));
   document.querySelectorAll('#settings-tabs [data-settings-tab]').forEach(function (b) {

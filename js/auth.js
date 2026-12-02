@@ -67,6 +67,7 @@ function resolveSession() {
   return api('bootstrap')
     .then(function (res) {
       var user = res && res.user;
+      learnGoogleClientId(user);
       if (user && user.authorized) writeBootCache(res);
       else clearBootCache();
       if (shown && user && user.authorized) {
@@ -99,6 +100,7 @@ function resolveSession() {
 function enterApp(user) {
   var first = !S.user;
   S.user = user;
+  learnGoogleClientId(user);
   S.bands = user.bands || null;
   document.title = PRODUCT_NAME + (user.year ? ' ' + user.year : '');
   renderBandLegends();
@@ -126,6 +128,7 @@ function showLogin(message) {
   $('login-switch').classList.toggle('hidden', !locked);
   $('login-secret').value = '';
   loginError(message || '');
+  renderGoogleLogin();
   showScreen('app-login');
   setTimeout(function () {
     var field = locked ? $('login-secret') : $('login-id');
@@ -151,6 +154,7 @@ function submitLogin() {
   api('login', id, secret)
     .then(function (res) {
       saveToken(res.token);
+      setLoginVia('');
       loginError('');
       btn.innerHTML = '<span class="spinner"></span> Opening your workspace';
       var done = function () {
@@ -261,6 +265,7 @@ function submitPassword() {
 function signOut() {
   var url = S.user && S.user.appUrl;
   saveToken('');
+  forgetGoogleSession();
   if (url) {
     window.open(url, '_top');
     return;

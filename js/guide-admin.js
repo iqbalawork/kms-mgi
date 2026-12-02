@@ -120,7 +120,7 @@ function adminGuideHtml() {
       '<div class="mt-space-md">' + rgList([
         '<strong>Employees</strong> see only their own KPIs, and their grade only after Release.',
         '<strong>Report Viewers</strong> are read only. System Settings > Report Access gives them all divisions or one division; with one division they see only that division, with a banner.',
-        '<strong>Admin Access</strong> is managed by the system owner only.',
+        '<strong>Admin Access</strong> and <strong>Google Sign-in</strong> are managed by the system owner only.',
         '<strong>On a phone,</strong> only My KPIs, Guide, and System Settings open. Other pages ask for a computer.'
       ]) + '</div>') +
 

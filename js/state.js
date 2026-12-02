@@ -78,6 +78,11 @@ var S = {
   adminAccess: null,
   adminQuery:  '',
   adminChange: null,
+  gsiClientId: '',
+  gsiLoading:  null,
+  gsiSettings: null,
+  gsiDraft:    '',
+  gsiTest:     null,
   empView:     'monthly',
   masterList:  [],
   masterMeta:  null,
@@ -292,6 +297,16 @@ var UPLOAD_KEYS = ['Year', 'Division', 'Department', 'Position', 'KPI_Name', 'Me
 
 var TOKEN_KEY = 'mgi_kpi_session';
 
+var LOGIN_VIA_KEY = 'pms_login_via';
+
+var GSI_SRC = 'https://accounts.google.com/gsi/client';
+
+var GSI_CLIENT_ID_RE = /^[0-9]{5,}-[a-z0-9]{6,}\.apps\.googleusercontent\.com$/;
+
+var GSI_DOWN = 'Google sign-in could not be loaded. Check the connection, or sign in with your NIK and password.';
+
+var GSI_BAD_ID = 'This is not a Google OAuth Client ID. It looks like 1234567890-abc123.apps.googleusercontent.com.';
+
 var BOOT_CACHE_KEY = 'mgi_kpi_boot';
 
 var BOOT_CACHE_TTL_MS = 12 * 60 * 60 * 1000;
@@ -317,7 +332,7 @@ var READ_FNS = {
   getAdminSummary: 1, getAnnualRecap: 1, getPeriodSettings: 1, getMasterCatalog: 1, getMappingOverview: 1,
   getMappingForEmployee: 1, getCategories: 1, getRatingBands: 1, getAdminAccess: 1, getPerformanceEvaluation: 1,
   getPerformanceSettings: 1, getPerformanceRules: 1, getReportAccess: 1, getYearThemes: 1, getFiscalYear: 1,
-  getKpiHealth: 1
+  getKpiHealth: 1, getGoogleSignIn: 1
 };
 
 var FORGOT_COOLDOWN_MS = 60000;
