@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..500,0..1,0&icon_names=account_circle,account_tree,add,admin_panel_settings,alarm,analytics,apartment,arrow_back,arrow_downward,arrow_drop_down,arrow_forward,arrow_upward,assignment_ind,assignment_late,assignment_turned_in,badge,balance,bar_chart,block,box,calculate,calendar_month,calendar_view_month,cancel,category,check,check_circle,chevron_right,clear,close,compare,compare_arrows,computer,content_copy,csv,dashboard,date_range,delete,description,done,download,draft,edit,edit_calendar,edit_note,edit_square,email,emoji_events,error,event,event_available,event_busy,event_repeat,event_upcoming,expand,expand_less,expand_more,fact_check,falling,favorite,filter_alt,filter_alt_off,flag,folder_open,gavel,grade,group,group_add,groups,help,history,hourglass_bottom,hourglass_empty,hourglass_top,inbox,info,input,insights,inventory_2,join_inner,key,keyboard_capslock,label,labs,landscape,leaderboard,library_books,lightbulb,link,lock,lock_clock,lock_open,lock_reset,login,logout,mail,mark_email_unread,menu,menu_book,menu_open,military_tech,monitor_heart,monitoring,move,notes,notification_important,notifications_active,notifications_paused,overview,passkey,password,pending,pending_actions,people,person,person_add,person_alert,person_off,person_remove,person_search,picture_as_pdf,playlist_add,query_stats,radio,radio_button_unchecked,refresh,remove,report,resize,restart_alt,rule,save,schedule,schedule_send,science,score,script,search,search_off,send,settings,south,start,sticky_note_2,stop,style,support,support_agent,swap_horiz,swap_vert,switch,tab,table,table_chart,table_view,target,task_alt,thumb_up,toggle_off,toggle_on,tooltip,trending_down,trending_flat,trending_up,tune,undo,unfold_more,unsubscribe,upcoming,upload_file,verified,verified_user,visibility,visibility_off,warning,watch,weight,work,workspace_premium&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="./css/app.css?v=7b61f1e0">
+  <link rel="stylesheet" href="./css/app.css?v=baa53b01">
   <link rel="stylesheet" href="./css/tailwind.css?v=5c49d308">
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
 </head>
@@ -38,7 +38,7 @@
   <p class="text-body-sm text-text-muted">Getting your workspace ready</p>
   <div class="loading-orgs">
     <span class="loading-org"><img src="./assets/mgi-mark.webp?v=5b365556" alt="" width="522" height="420">PT Macme Global Indonesia</span>
-    <span class="loading-org"><img src="./assets/tcmw-simbol.webp?v=d85fc70d" alt="" width="1024" height="1024">PT Tunas Cahaya Mandiri Widyatama</span>
+    <span class="loading-org"><img class="org-round" src="./assets/tcmw-simbol.webp?v=d85fc70d" alt="" width="1024" height="1024">PT Tunas Cahaya Mandiri Widyatama</span>
   </div>
 </div>
 
@@ -101,7 +101,7 @@
       <div class="login-used flex flex-col items-start gap-y-1.5 xl:flex-row xl:items-center xl:gap-x-5 text-white/85">
         <span class="text-[12px] font-semibold tracking-[0.06em] text-white/65 mr-1">© <span data-current-year></span></span>
         <span class="login-org-name"><img class="login-used-logo" src="./assets/mgi-mark-white.webp?v=624a76fa" alt="" width="522" height="420">PT Macme Global Indonesia</span>
-        <span class="login-org-name"><img class="login-used-logo" src="./assets/tcmw-simbol-putih.webp?v=c02a1921" alt="" width="1024" height="1024">PT Tunas Cahaya Mandiri Widyatama</span>
+        <span class="login-org-name"><img class="login-used-logo org-round" src="./assets/tcmw-simbol-putih.webp?v=c02a1921" alt="" width="1024" height="1024">PT Tunas Cahaya Mandiri Widyatama</span>
       </div>
       <p class="text-xs text-white/60">Supported by IT Department.</p>
     </div>
@@ -158,7 +158,7 @@
     <div class="login-used lg:hidden mt-space-lg flex flex-col items-center gap-0.5 text-center text-text-secondary">
       <span class="mb-1 text-[12px] font-semibold tracking-[0.06em] text-text-muted">© <span data-current-year></span></span>
       <span class="login-org-name"><img class="login-used-logo" src="./assets/mgi-mark.webp?v=5b365556" alt="" width="522" height="420">PT Macme Global Indonesia</span>
-      <span class="login-org-name"><img class="login-used-logo" src="./assets/tcmw-simbol.webp?v=d85fc70d" alt="" width="1024" height="1024">PT Tunas Cahaya Mandiri Widyatama</span>
+      <span class="login-org-name"><img class="login-used-logo org-round" src="./assets/tcmw-simbol.webp?v=d85fc70d" alt="" width="1024" height="1024">PT Tunas Cahaya Mandiri Widyatama</span>
     </div>
   </form>
   </div>
@@ -1343,7 +1343,7 @@
 
     <footer id="app-footer" class="no-print border-t border-slate-200/80">
       <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-slate-500">
-        <p class="footer-orgs"><span>© <span id="app-footer-year"></span></span> <span class="footer-org"><img src="./assets/mgi-mark.webp?v=5b365556" alt="" width="522" height="420">PT Macme Global Indonesia</span> <span class="footer-org"><img src="./assets/tcmw-simbol.webp?v=d85fc70d" alt="" width="1024" height="1024">PT Tunas Cahaya Mandiri Widyatama</span> <span>All rights reserved.</span></p>
+        <p class="footer-orgs"><span>© <span id="app-footer-year"></span></span> <span class="footer-org"><img src="./assets/mgi-mark.webp?v=5b365556" alt="" width="522" height="420">PT Macme Global Indonesia</span> <span class="footer-org"><img class="org-round" src="./assets/tcmw-simbol.webp?v=d85fc70d" alt="" width="1024" height="1024">PT Tunas Cahaya Mandiri Widyatama</span> <span>All rights reserved.</span></p>
         <p>Supported by IT Department <span class="text-slate-300">•</span> v1.4</p>
       </div>
     </footer>
@@ -1360,9 +1360,9 @@
 <script src="./js/config.js?v=b6462838"></script>
 <script src="./js/core.js?v=1acd3b19"></script>
 <script src="./js/logo.js?v=6cd91d62"></script>
-<script src="./js/state.js?v=53b4b183"></script>
+<script src="./js/state.js?v=7866094a"></script>
 <script src="./js/glossary-data.js?v=437b34dd"></script>
-<script src="./js/util.js?v=dcef2698"></script>
+<script src="./js/util.js?v=af83d9f4"></script>
 <script src="./js/auth.js?v=620a1ae7"></script>
 <script src="./js/access-year.js?v=00d84a7b"></script>
 <script src="./js/account-help.js?v=464d9d31"></script>
@@ -1383,7 +1383,7 @@
 <script src="./js/annual.js?v=1417908c"></script>
 <script src="./js/perf-report.js?v=06ab5cd3"></script>
 <script src="./js/points-go.js?v=13944ad7"></script>
-<script src="./js/report-pdf.js?v=53fe33b2"></script>
+<script src="./js/report-pdf.js?v=f04bcc1e"></script>
 <script src="./js/org-report.js?v=24031f74"></script>
 <script src="./js/org-report-ui.js?v=78653aa1"></script>
 <script src="./js/org-report-annual.js?v=4f833acb"></script>

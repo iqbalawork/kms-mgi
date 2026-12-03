@@ -606,7 +606,7 @@ function hasUnsavedWork() {
 var PRODUCT_NAME = 'Performance Management System';
 
 function originLogo(origin) {
-  return origin === 'MGI' ? MGI_LOGO_B64 : origin === 'TCMW' ? TCMW_LOGO_B64 : '';
+  return origin === 'MGI' ? ORG_MARK_URL.MGI : origin === 'TCMW' ? ORG_MARK_URL.TCMW : '';
 }
 
 function originBrand(origin) {

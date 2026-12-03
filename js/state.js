@@ -299,6 +299,8 @@ var TOKEN_KEY = 'mgi_kpi_session';
 
 var LOGIN_VIA_KEY = 'pms_login_via';
 
+var ORG_MARK_URL = { MGI: './assets/mgi-mark.webp', TCMW: './assets/tcmw-simbol.webp' };
+
 var GSI_SRC = 'https://accounts.google.com/gsi/client';
 
 var GSI_CLIENT_ID_RE = /^[0-9]{5,}-[a-z0-9]{6,}\.apps\.googleusercontent\.com$/;

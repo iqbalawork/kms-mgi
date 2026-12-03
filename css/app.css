@@ -431,13 +431,17 @@
   @media (prefers-reduced-motion: reduce) { .loading-bar span { animation: none; width: 100%; opacity: .5; } }
   .loading-orgs { position: absolute; left: 1rem; right: 1rem; bottom: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1.5rem; font-size: 12px; font-weight: 600; color: #64748B; }
   .loading-org { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; }
-  .loading-org img { width: 1.5rem; height: 1.5rem; object-fit: contain; }
+  .loading-org img { width: auto; height: 1.25rem; object-fit: contain; }
+  .loading-org img.org-round { height: 1.45rem; }
   .login-org-name { display: inline-flex; align-items: center; gap: .5rem; }
   .login-used-logo { flex-shrink: 0; width: auto; height: 1.375rem; object-fit: contain; }
+  .login-used-logo.org-round { height: 1.6rem; }
   .login-used.lg\:hidden .login-used-logo { height: 1.125rem; }
+  .login-used.lg\:hidden .login-used-logo.org-round { height: 1.3rem; }
   .footer-orgs { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
   .footer-org { display: inline-flex; align-items: center; gap: .375rem; white-space: nowrap; }
-  .footer-org img { width: 1rem; height: 1rem; object-fit: contain; }
+  .footer-org img { width: auto; height: .875rem; object-fit: contain; }
+  .footer-org img.org-round { height: 1rem; }
   .sidebar-user-wrap { position: relative; flex-shrink: 0; padding: .5rem; border-top: 1px solid #E2E8F0; }
   .sidebar-user { display: flex; align-items: center; gap: .625rem; width: 100%; padding: .5rem; border-radius: .625rem; text-align: left; transition: all .15s cubic-bezier(.4,0,.2,1); }
   .sidebar-user:hover, .sidebar-user[aria-expanded="true"] { background: #F1F5F9; }
