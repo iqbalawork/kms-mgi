@@ -15,14 +15,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..500,0..1,0&icon_names=account_circle,account_tree,add,admin_panel_settings,alarm,analytics,apartment,arrow_back,arrow_downward,arrow_drop_down,arrow_forward,arrow_upward,assignment_ind,assignment_late,assignment_turned_in,badge,balance,bar_chart,block,box,calculate,calendar_month,calendar_view_month,cancel,category,check,check_circle,chevron_right,clear,close,compare,compare_arrows,computer,content_copy,csv,dashboard,date_range,delete,description,done,download,draft,edit,edit_calendar,edit_note,edit_square,email,emoji_events,error,event,event_available,event_busy,event_repeat,event_upcoming,expand,expand_less,expand_more,fact_check,falling,favorite,filter_alt,filter_alt_off,flag,folder_open,gavel,grade,group,group_add,groups,help,history,hourglass_bottom,hourglass_empty,hourglass_top,inbox,info,input,insights,inventory_2,join_inner,key,keyboard_capslock,label,labs,landscape,leaderboard,library_books,lightbulb,link,lock,lock_clock,lock_open,lock_reset,login,logout,mail,mark_email_unread,menu,menu_book,menu_open,military_tech,monitor_heart,monitoring,move,notes,notification_important,notifications_active,notifications_paused,overview,passkey,password,pending,pending_actions,people,person,person_add,person_alert,person_off,person_remove,person_search,picture_as_pdf,playlist_add,query_stats,radio,radio_button_unchecked,refresh,remove,report,resize,restart_alt,rule,save,schedule,schedule_send,science,score,script,search,search_off,send,settings,south,start,sticky_note_2,stop,style,support,support_agent,swap_horiz,swap_vert,switch,tab,table,table_chart,table_view,target,task_alt,thumb_up,toggle_off,toggle_on,tooltip,trending_down,trending_flat,trending_up,tune,undo,unfold_more,unsubscribe,upcoming,upload_file,verified,verified_user,visibility,visibility_off,warning,watch,weight,work,workspace_premium&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="./css/app.css?v=c2500253">
-  <link rel="stylesheet" href="./css/tailwind.css?v=e5c82bc7">
+  <link rel="stylesheet" href="./css/app.css?v=8d0107de">
+  <link rel="stylesheet" href="./css/tailwind.css?v=e7577431">
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
 </head>
 
 <body class="bg-surface-page text-text-primary text-body-md">
 
 <svg class="art-sprite" aria-hidden="true" focusable="false">
+  <symbol id="pms-mark" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#8B1E1E"/><rect x="12" y="26" width="6" height="10" rx="2" fill="#fff"/><rect x="21" y="19" width="6" height="17" rx="2" fill="#fff"/><rect x="30" y="12" width="6" height="24" rx="2" fill="#fff"/></symbol>
   <symbol id="art-search" viewBox="0 0 120 96"><rect x="14" y="18" width="72" height="56" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 32h72M38 32v42M62 32v42" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/><circle cx="82" cy="58" r="15" fill="#fff" stroke-width="2.5" style="stroke:var(--art-accent)"/><path d="M93 69l12 12" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--art-accent)"/><path d="M76 58h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="art-empty" viewBox="0 0 120 96"><rect x="30" y="16" width="52" height="66" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="44" y="11" width="24" height="10" rx="3" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M42 36h28M42 47h28M42 58h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/><circle cx="84" cy="70" r="12" fill="#fff" stroke-width="2.5" style="stroke:var(--art-accent)"/><path d="M84 64v12M78 70h12" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke:var(--art-accent)"/></symbol>
   <symbol id="art-done" viewBox="0 0 120 96"><path d="M34 14h34l16 16v52a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M68 14v16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M40 42h28M40 52h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"/><circle cx="82" cy="68" r="14" fill="#fff" stroke-width="2.5" style="stroke:var(--art-accent)"/><path d="M76 68l4 4 8-8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--art-accent)"/></symbol>
@@ -33,13 +34,14 @@
 <div id="app-progress" class="app-progress" aria-hidden="true"></div>
 
 <div id="app-loading" class="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-surface-page" role="status" aria-live="polite">
-  <span class="brand-logos"><img src="./assets/logo-mgi.png?v=8f4f17b3" alt="PT Macme Global Indonesia" width="96" height="96"><img src="./assets/logo-tcmw.png?v=a154cc47" alt="PT Tunas Cahaya Mandiri Widyatama" width="96" height="96"></span>
-  <div class="text-center">
-    <p class="text-[17px] font-bold tracking-tight text-text-primary">Performance Management System</p>
-    <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-text-muted">MGI &amp; TCMW</p>
-  </div>
-  <div class="spinner spinner-dark spinner-lg mt-3"></div>
+  <svg class="pms-mark pms-mark-lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#pms-mark"></use></svg>
+  <p class="text-[17px] font-bold tracking-tight text-text-primary">Performance Management System</p>
+  <div class="loading-bar" aria-hidden="true"><span></span></div>
   <p class="text-body-sm text-text-muted">Getting your workspace ready</p>
+  <div class="loading-orgs">
+    <span class="loading-org"><img src="./assets/logo-mgi.png?v=8f4f17b3" alt="" width="96" height="96">PT Macme Global Indonesia</span>
+    <span class="loading-org"><img src="./assets/logo-tcmw.png?v=a154cc47" alt="" width="96" height="96">PT Tunas Cahaya Mandiri Widyatama</span>
+  </div>
 </div>
 
 <div id="app-denied" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-surface-page p-4">
@@ -62,7 +64,6 @@
   <aside class="hidden lg:flex relative overflow-hidden flex-col justify-between gap-12 px-12 xl:px-16 pt-8 pb-8 xl:pt-10 xl:pb-10 text-white bg-gradient-to-br from-[#8B1E1E] via-[#6B1515] to-[#3B0A0A]">
     <span class="login-pattern" aria-hidden="true"></span>
     <div class="relative flex items-center gap-3">
-      <span class="brand-logos brand-logos-light"><img src="./assets/logo-mgi.png?v=8f4f17b3" alt="PT Macme Global Indonesia" width="96" height="96"><img src="./assets/logo-tcmw.png?v=a154cc47" alt="PT Tunas Cahaya Mandiri Widyatama" width="96" height="96"></span>
       <div>
         <p class="text-lg font-bold tracking-tight">Performance Management System</p>
         <p class="text-sm text-white/80">KPI &amp; Performance Evaluation</p>
@@ -101,8 +102,8 @@
     <div class="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
       <div class="login-used flex flex-col items-start gap-y-0.5 xl:flex-row xl:items-center xl:gap-x-3 text-white/85">
         <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60 mr-1">Used by</span>
-        <span class="login-org-name">PT Macme Global Indonesia</span>
-        <span class="login-org-name">PT Tunas Cahaya Mandiri Widyatama</span>
+        <span class="login-org-name"><span class="login-used-logo"><img src="./assets/logo-mgi.png?v=8f4f17b3" alt="" width="96" height="96"></span>PT Macme Global Indonesia</span>
+        <span class="login-org-name"><span class="login-used-logo"><img src="./assets/logo-tcmw.png?v=a154cc47" alt="" width="96" height="96"></span>PT Tunas Cahaya Mandiri Widyatama</span>
       </div>
       <p class="text-xs text-white/60">Supported by IT Department.</p>
     </div>
@@ -110,7 +111,6 @@
   <div class="flex items-center justify-center p-4 sm:p-8">
   <form class="bg-surface-card rounded-2xl shadow-level-2 border border-border-light max-w-md w-full p-space-xl" onsubmit="event.preventDefault(); MGI.submitLogin();" novalidate>
     <div class="flex flex-col items-center lg:items-start text-center lg:text-left mb-space-lg">
-      <span class="brand-logos brand-logos-sm mb-2 lg:hidden"><img src="./assets/logo-mgi.png?v=8f4f17b3" alt="PT Macme Global Indonesia" width="96" height="96"><img src="./assets/logo-tcmw.png?v=a154cc47" alt="PT Tunas Cahaya Mandiri Widyatama" width="96" height="96"></span>
       <p class="lg:hidden mb-space-md text-label-sm font-semibold text-text-secondary">Performance Management System</p>
       <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Welcome back</h1>
       <p class="text-body-sm text-text-secondary mt-1">Sign in with your NIK or registered email.</p>
@@ -159,8 +159,8 @@
     </div>
     <div class="login-used lg:hidden mt-space-lg flex flex-col items-center gap-0.5 text-center text-text-secondary">
       <span class="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-text-muted">Used by</span>
-      <span class="login-org-name">PT Macme Global Indonesia</span>
-      <span class="login-org-name">PT Tunas Cahaya Mandiri Widyatama</span>
+      <span class="login-org-name"><span class="login-used-logo"><img src="./assets/logo-mgi.png?v=8f4f17b3" alt="" width="96" height="96"></span>PT Macme Global Indonesia</span>
+      <span class="login-org-name"><span class="login-used-logo"><img src="./assets/logo-tcmw.png?v=a154cc47" alt="" width="96" height="96"></span>PT Tunas Cahaya Mandiri Widyatama</span>
     </div>
   </form>
   </div>
@@ -227,18 +227,14 @@
 
   <aside id="sidebar" class="fixed left-0 top-0 h-screen w-64 bg-white border-r border-slate-200 flex flex-col z-50 lg:translate-x-0">
     <div id="sidebar-brand" class="h-16 px-4 flex items-center justify-between gap-2 shrink-0 border-b border-slate-200">
-      <div class="sidebar-text flex flex-col min-w-0 pl-1">
+      <div class="sidebar-text flex items-center gap-2.5 min-w-0 pl-1">
+        <svg class="pms-mark pms-mark-sm" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#pms-mark"></use></svg>
         <span class="text-[15px] leading-5 font-bold text-slate-900 tracking-tight truncate" title="Performance Management System">PMS Portal</span>
       </div>
       <button id="sidebar-toggle" type="button" class="btn-icon" onclick="MGI.toggleSidebar()" aria-label="Collapse sidebar" title="Collapse sidebar">
         <span class="material-symbols-outlined sidebar-toggle-open text-[22px]">menu_open</span>
         <span class="material-symbols-outlined sidebar-toggle-closed text-[22px]">menu</span>
       </button>
-    </div>
-
-    <div id="sidebar-orgs" class="sidebar-orgs" aria-label="Companies">
-      <div class="sidebar-org" title="PT Macme Global Indonesia"><img src="./assets/logo-mgi.png?v=8f4f17b3" alt="" width="96" height="96"><span class="sidebar-text">PT Macme Global Indonesia</span></div>
-      <div class="sidebar-org" title="PT Tunas Cahaya Mandiri Widyatama"><img src="./assets/logo-tcmw.png?v=a154cc47" alt="" width="96" height="96"><span class="sidebar-text">PT Tunas Cahaya Mandiri Widyatama</span></div>
     </div>
 
     <div class="flex-1 overflow-y-auto py-space-md px-space-sm">
@@ -1349,7 +1345,7 @@
 
     <footer id="app-footer" class="no-print border-t border-slate-200/80">
       <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-slate-500">
-        <p>© <span id="app-footer-year"></span> PT Macme Global Indonesia &amp; PT Tunas Cahaya Mandiri Widyatama. All rights reserved.</p>
+        <p class="footer-orgs">© <span id="app-footer-year"></span> <span class="footer-org"><img src="./assets/logo-mgi.png?v=8f4f17b3" alt="" width="96" height="96">PT Macme Global Indonesia</span> &amp; <span class="footer-org"><img src="./assets/logo-tcmw.png?v=a154cc47" alt="" width="96" height="96">PT Tunas Cahaya Mandiri Widyatama</span>. All rights reserved.</p>
         <p>Supported by IT Department <span class="text-slate-300">•</span> v1.4</p>
       </div>
     </footer>
