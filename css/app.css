@@ -416,16 +416,15 @@
   .wordmark-sub { font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
   .wordmark-hero .wordmark-top { font-size: 30px; line-height: 2.125rem; color: #fff; }
   .wordmark-hero .wordmark-sub { font-size: 17px; line-height: 1.5rem; color: rgba(255,255,255,.85); }
-  .wordmark-rule { display: block; width: 2rem; height: 2px; margin: .75rem 0 .625rem; border-radius: 9999px; background: rgba(255,255,255,.4); }
-  .wordmark-tag { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.65); }
+  .wordmark-tag { margin-top: .625rem; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.65); }
   .wordmark-loading { align-items: center; text-align: center; }
   .wordmark-loading .wordmark-top { font-size: 26px; line-height: 2rem; color: #8B1E1E; }
   .wordmark-loading .wordmark-sub { font-size: 15px; line-height: 1.375rem; color: #475569; }
-  .wordmark-form .wordmark-top { font-size: 18px; line-height: 1.375rem; color: #8B1E1E; }
-  .wordmark-form .wordmark-sub { font-size: 13px; line-height: 1.125rem; color: #475569; }
-  .sidebar-wordmark { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding-left: .25rem; }
-  .sidebar-wordmark-top { font-size: 18px; line-height: 1.375rem; font-weight: 800; letter-spacing: -.02em; color: #8B1E1E; }
-  .sidebar-wordmark-sub { font-size: 13px; line-height: 1.125rem; font-weight: 600; letter-spacing: .01em; color: #475569; white-space: nowrap; }
+  .wordmark-form .wordmark-top { font-size: 21px; line-height: 1.5rem; color: #8B1E1E; }
+  .wordmark-form .wordmark-sub { font-size: 12px; line-height: 1rem; color: #475569; }
+  .wordmark-side { justify-content: center; min-width: 0; padding-left: .25rem; }
+  .wordmark-side .wordmark-top { font-size: 21px; line-height: 1.5rem; color: #8B1E1E; }
+  .wordmark-side .wordmark-sub { font-size: 12px; line-height: 1rem; color: #475569; }
   .loading-bar { position: relative; width: 10rem; height: 4px; margin-top: .25rem; border-radius: 9999px; background: #F1E4E4; overflow: hidden; }
   .loading-bar span { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; border-radius: 9999px; background: #8B1E1E; animation: loading-slide 1.2s cubic-bezier(.4,0,.2,1) infinite; }
   @keyframes loading-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }

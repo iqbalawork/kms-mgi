@@ -1,6 +1,7 @@
 'use strict';
 
 function boot() {
+  document.querySelectorAll('[data-current-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
   restorePageSizes();
   wirePinnedHeads();
   document.addEventListener('wheel', onNumberWheel, { passive: false });
