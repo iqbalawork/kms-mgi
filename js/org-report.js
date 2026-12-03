@@ -54,6 +54,7 @@ function openReportDownload(kind) {
     released: !!(annual && src.rules && src.rules.released),
     sections: sections
   };
+  preloadPdfLibs();
   renderReportDialog();
 }
 

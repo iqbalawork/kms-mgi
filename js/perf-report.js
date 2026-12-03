@@ -8,6 +8,7 @@ function openPerformanceReport(nik, roleKey, year, surface) {
     surface: surface === 'inline' ? 'inline' : 'modal'
   };
   S.report = target;
+  preloadPdfLibs();
 
   if (S.reports[target.nik + '|' + target.year]) {
     renderPerformanceReport();

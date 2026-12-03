@@ -61,7 +61,7 @@ function renderAdminAccess() {
 
   var owner = adminPerson(d.owner,
     '<span class="pill pill-brand !text-[11px]"><span class="material-symbols-outlined text-[14px]">workspace_premium</span> Owner</span>' +
-    '<span class="pill pill-neutral !text-[11px]" title="The owner signs in with a password, on the account whose email runs the app">Password sign-in</span>');
+    '<span class="pill pill-neutral !text-[11px]" title="The owner is the employee named by IT in the OWNER_EMAIL Script Property, or else the account that runs the app">Password sign-in</span>');
 
   var admins = d.admins.length
     ? d.admins.map(function (u) {

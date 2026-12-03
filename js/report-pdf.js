@@ -270,6 +270,18 @@ function pdfBusy(text, done, total) {
   '</div>';
 }
 
+function preloadPdfLibs() {
+  loadPdfLibs().catch(function () { return null; });
+}
+
+function pdfOnlySheet(sheet) {
+  return function (el) {
+    if (el === sheet || el.contains(sheet) || sheet.contains(el)) return false;
+    var head = el.ownerDocument && el.ownerDocument.head;
+    return !(head && head.contains(el));
+  };
+}
+
 function pdfRender(libs, sheets, ctx, fileName) {
   var doc = new libs.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
   var emp = ctx.meta ? {} : ctx.data.employee || {};
@@ -294,6 +306,7 @@ function pdfRender(libs, sheets, ctx, fileName) {
         backgroundColor: '#FFFFFF',
         logging: false,
         useCORS: true,
+        ignoreElements: pdfOnlySheet(sheet),
         onclone: function (clone) {
           var st = clone.getElementById('pdf-stage');
           if (st) st.style.left = '0px';
