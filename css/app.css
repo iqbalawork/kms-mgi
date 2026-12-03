@@ -433,9 +433,8 @@
   .loading-org { display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap; }
   .loading-org img { width: 1.5rem; height: 1.5rem; object-fit: contain; }
   .login-org-name { display: inline-flex; align-items: center; gap: .5rem; }
-  .login-used-logo { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 1.75rem; height: 1.75rem; border-radius: .5rem; background: #fff; }
-  .login-used-logo img { width: 1.25rem; height: 1.25rem; object-fit: contain; }
-  .login-used.lg\:hidden .login-used-logo { width: 1.25rem; height: 1.25rem; background: transparent; }
+  .login-used-logo { flex-shrink: 0; width: auto; height: 1.375rem; object-fit: contain; }
+  .login-used.lg\:hidden .login-used-logo { height: 1.125rem; }
   .footer-orgs { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
   .footer-org { display: inline-flex; align-items: center; gap: .375rem; white-space: nowrap; }
   .footer-org img { width: 1rem; height: 1rem; object-fit: contain; }
