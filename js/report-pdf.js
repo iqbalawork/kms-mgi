@@ -55,7 +55,7 @@ function pdfLogosHtml(ctx) {
   var origins = ctx.origins || [((ctx.data && ctx.data.employee) || {}).Origin];
   return origins.map(function (o) {
     var src = originLogo(o);
-    return src ? '<img src="' + src + '" alt="' + esc(originBrand(o).name) + '" class="h-10 w-auto"' + (o === 'TCMW' ? ' style="height:46px"' : '') + '>' : '';
+    return src ? '<img src="' + src + '" alt="' + esc(originBrand(o).name) + '" class="h-10 w-auto"' + (o === 'TCMW' ? ' style="height:' + Math.round(40 * ORG_ROUND) + 'px"' : '') + '>' : '';
   }).join('');
 }
 
