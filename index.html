@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..500,0..1,0&icon_names=account_circle,account_tree,add,admin_panel_settings,alarm,analytics,apartment,arrow_back,arrow_downward,arrow_drop_down,arrow_forward,arrow_upward,assignment_ind,assignment_late,assignment_turned_in,badge,balance,bar_chart,block,box,calculate,calendar_month,calendar_view_month,cancel,category,check,check_circle,chevron_right,clear,close,compare,compare_arrows,computer,content_copy,csv,dashboard,date_range,delete,description,done,download,draft,edit,edit_calendar,edit_note,edit_square,email,emoji_events,error,event,event_available,event_busy,event_repeat,event_upcoming,expand,expand_less,expand_more,fact_check,falling,favorite,filter_alt,filter_alt_off,flag,folder_open,gavel,grade,group,group_add,groups,help,history,hourglass_bottom,hourglass_empty,hourglass_top,inbox,info,input,insights,inventory_2,join_inner,key,keyboard_capslock,label,labs,landscape,leaderboard,library_books,lightbulb,link,lock,lock_clock,lock_open,lock_reset,login,logout,mail,mark_email_unread,menu,menu_book,menu_open,military_tech,monitor_heart,monitoring,move,notes,notification_important,notifications_active,notifications_paused,overview,passkey,password,pending,pending_actions,people,person,person_add,person_alert,person_off,person_remove,person_search,picture_as_pdf,playlist_add,query_stats,radio,radio_button_unchecked,refresh,remove,report,resize,restart_alt,rule,save,schedule,schedule_send,science,score,script,search,search_off,send,settings,south,start,sticky_note_2,stop,style,support,support_agent,swap_horiz,swap_vert,switch,tab,table,table_chart,table_view,target,task_alt,thumb_up,toggle_off,toggle_on,tooltip,trending_down,trending_flat,trending_up,tune,undo,unfold_more,unsubscribe,upcoming,upload_file,verified,verified_user,visibility,visibility_off,warning,watch,weight,work,workspace_premium&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="./css/app.css?v=e4eb71b0">
-  <link rel="stylesheet" href="./css/tailwind.css?v=ff5c8328">
+  <link rel="stylesheet" href="./css/app.css?v=c2500253">
+  <link rel="stylesheet" href="./css/tailwind.css?v=e5c82bc7">
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
 </head>
 
@@ -229,7 +229,6 @@
     <div id="sidebar-brand" class="h-16 px-4 flex items-center justify-between gap-2 shrink-0 border-b border-slate-200">
       <div class="sidebar-text flex flex-col min-w-0 pl-1">
         <span class="text-[15px] leading-5 font-bold text-slate-900 tracking-tight truncate" title="Performance Management System">PMS Portal</span>
-        <span id="sidebar-subtitle" class="sidebar-org-name text-[11px] leading-4 font-medium text-slate-500"></span>
       </div>
       <button id="sidebar-toggle" type="button" class="btn-icon" onclick="MGI.toggleSidebar()" aria-label="Collapse sidebar" title="Collapse sidebar">
         <span class="material-symbols-outlined sidebar-toggle-open text-[22px]">menu_open</span>
@@ -237,10 +236,23 @@
       </button>
     </div>
 
+    <div id="sidebar-orgs" class="sidebar-orgs" aria-label="Companies">
+      <div class="sidebar-org" title="PT Macme Global Indonesia"><img src="./assets/logo-mgi.png?v=8f4f17b3" alt="" width="96" height="96"><span class="sidebar-text">PT Macme Global Indonesia</span></div>
+      <div class="sidebar-org" title="PT Tunas Cahaya Mandiri Widyatama"><img src="./assets/logo-tcmw.png?v=a154cc47" alt="" width="96" height="96"><span class="sidebar-text">PT Tunas Cahaya Mandiri Widyatama</span></div>
+    </div>
+
     <div class="flex-1 overflow-y-auto py-space-md px-space-sm">
       <nav id="sidebar-nav" class="flex flex-col gap-space-lg" aria-label="Main menu"></nav>
     </div>
 
+    <div id="account-wrap" class="sidebar-user-wrap">
+      <button id="account-trigger" type="button" class="sidebar-user" onclick="MGI.toggleAccountMenu()" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" title="Account">
+        <span id="account-trigger-avatar" class="sidebar-user-avatar">-</span>
+        <span class="sidebar-text sidebar-user-text"><span id="sidebar-user-name" class="sidebar-user-name"></span><span id="sidebar-user-meta" class="sidebar-user-meta"></span></span>
+        <span class="material-symbols-outlined sidebar-text sidebar-user-caret" aria-hidden="true">unfold_more</span>
+      </button>
+      <div id="account-menu" class="sidebar-account-menu hidden bg-white rounded-xl border border-slate-200 shadow-level-2 overflow-hidden"></div>
+    </div>
   </aside>
 
   <div id="app-body" class="lg:pl-64 min-h-screen flex flex-col">
@@ -262,13 +274,6 @@
       <div class="shrink-0 flex items-center gap-2">
         <span id="topbar-role" class="inline-flex items-center gap-1.5 bg-slate-800 text-slate-200 border border-slate-700 font-medium text-xs px-3 py-1 rounded-full whitespace-nowrap"></span>
         <span id="topbar-fy" class="inline-flex items-center gap-1.5 bg-brand-700 text-white font-bold text-xs px-3.5 py-1.5 rounded-full shadow-sm whitespace-nowrap"></span>
-        <div id="account-wrap" class="relative">
-          <button id="account-trigger" type="button" class="flex items-center gap-1 rounded-full p-0.5 sm:pr-1.5 border border-slate-200 bg-white transition-all duration-150 hover:bg-slate-50 hover:shadow-sm" onclick="MGI.toggleAccountMenu()" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" title="Account">
-            <span id="account-trigger-avatar" class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center text-[11px] font-bold">-</span>
-            <span class="material-symbols-outlined text-[18px] text-slate-500 hidden sm:inline">expand_more</span>
-          </button>
-          <div id="account-menu" class="hidden absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-2rem)] bg-white rounded-xl border border-slate-200 shadow-level-2 z-50 overflow-hidden" ></div>
-        </div>
       </div>
     </header>
 
@@ -1344,7 +1349,7 @@
 
     <footer id="app-footer" class="no-print border-t border-slate-200/80">
       <div class="max-w-[1600px] mx-auto px-4 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px] text-slate-500">
-        <p>© <span id="app-footer-year"></span> <span id="app-footer-org">MGI &amp; TCMW</span>. All rights reserved.</p>
+        <p>© <span id="app-footer-year"></span> PT Macme Global Indonesia &amp; PT Tunas Cahaya Mandiri Widyatama. All rights reserved.</p>
         <p>Supported by IT Department <span class="text-slate-300">•</span> v1.4</p>
       </div>
     </footer>
@@ -1366,7 +1371,7 @@
 <script src="./js/util.js?v=dcef2698"></script>
 <script src="./js/auth.js?v=77b60e01"></script>
 <script src="./js/access-year.js?v=00d84a7b"></script>
-<script src="./js/account-help.js?v=2a65008d"></script>
+<script src="./js/account-help.js?v=464d9d31"></script>
 <script src="./js/shell.js?v=66c3a467"></script>
 <script src="./js/dashboard.js?v=37892e57"></script>
 <script src="./js/my-kpis.js?v=26d54eb4"></script>

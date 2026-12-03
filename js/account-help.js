@@ -14,10 +14,7 @@ function applyRole(user) {
   $('topbar-title').textContent     = PRODUCT_NAME;
   $('topbar-fy').textContent        = 'FY' + user.year;
   $('topbar-fy').title              = 'Active fiscal year';
-  $('sidebar-subtitle').textContent = originBrand(user.Origin).name;
-  $('sidebar-subtitle').title       = originBrand(user.Origin).name;
   $('app-footer-year').textContent  = new Date().getFullYear();
-  $('app-footer-org').textContent   = originBrand(user.Origin).name;
   document.querySelectorAll('[data-org-logo]').forEach(function (img) { setOrgLogo(img, user.Origin); });
 
   var sysRole = userRoleLabel(user);
@@ -71,6 +68,10 @@ function renderAccountMenu() {
   var u = S.user;
   if (!u) return;
   if ($('account-trigger-avatar')) $('account-trigger-avatar').textContent = initials(u.Full_Name);
+  var meta = [userRoleLabel(u), u.Origin ? originBrand(u.Origin).short : ''].filter(Boolean).join(' • ');
+  if ($('sidebar-user-name')) $('sidebar-user-name').textContent = u.Full_Name || u.NIK || '';
+  if ($('sidebar-user-meta')) $('sidebar-user-meta').textContent = meta;
+  if ($('account-trigger')) $('account-trigger').title = (u.Full_Name || 'Account') + (meta ? ' • ' + meta : '');
   if (!$('account-menu')) return;
 
   var passwordAuth = u.authVia === 'password';
