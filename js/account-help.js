@@ -59,9 +59,8 @@ function applyRole(user) {
 }
 
 function accountItem(icon, label, action, danger) {
-  return '<button type="button" class="flex items-center gap-3 w-full text-left px-3 py-2 rounded-lg text-body-sm font-medium transition-all duration-150 ' +
-    (danger ? 'text-status-danger-text hover:bg-status-danger-subtle' : 'text-text-primary hover:bg-slate-100') + '" onclick="' + action + '">' +
-    '<span class="material-symbols-outlined text-[18px]">' + icon + '</span>' + label + '</button>';
+  return '<button type="button" class="acct-item' + (danger ? ' is-danger' : '') + '" onclick="' + action + '">' +
+    '<span class="material-symbols-outlined acct-item-icon" aria-hidden="true">' + icon + '</span>' + label + '</button>';
 }
 
 function renderAccountMenu() {
@@ -79,30 +78,29 @@ function renderAccountMenu() {
   var role = userRoleLabel(u);
 
   $('account-menu').innerHTML =
-    '<div class="p-4 border-b border-slate-100">' +
-      '<div class="flex items-center gap-3">' +
-        '<span class="w-11 h-11 rounded-full bg-primary-container text-white flex items-center justify-center text-label-sm font-bold shrink-0">' +
-          esc(initials(u.Full_Name)) + '</span>' +
+    '<div class="acct-head">' +
+      '<div class="flex items-start gap-3">' +
+        '<span class="acct-avatar">' + esc(initials(u.Full_Name)) + '</span>' +
         '<div class="min-w-0">' +
-          '<p class="text-body-md font-semibold text-text-primary truncate">' + esc(u.Full_Name) + '</p>' +
-          '<p class="text-label-xs text-text-muted truncate">' + esc(u.Email || '-') + '</p>' +
-          '<p class="text-label-xs text-text-muted truncate">NIK ' + esc(u.NIK) + '</p>' +
-          (u.Position ? '<p class="text-label-xs text-text-muted truncate" title="Position">' + esc(u.Position) + '</p>' : '') +
+          '<p class="acct-name">' + esc(u.Full_Name) + '</p>' +
+          '<p class="acct-line truncate">' + esc(u.Email || '-') + '</p>' +
+          '<p class="acct-line truncate">NIK ' + esc(u.NIK) + (u.Position ? ' • <span title="Position">' + esc(u.Position) + '</span>' : '') + '</p>' +
         '</div>' +
       '</div>' +
-      '<div class="flex flex-wrap gap-1.5 mt-3">' +
+      '<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mt-3">' +
         '<span class="pill ' + (u.isOwner ? 'pill-brand' : u.isAdmin ? 'pill-maroon' : 'pill-neutral') + ' !text-[11px]">' + esc(role) + '</span>' +
-        '<span class="pill pill-neutral !text-[11px]"><span class="material-symbols-outlined text-[14px]">' +
-          (passwordAuth && !viaGoogle ? 'password' : 'account_circle') + '</span> ' + (passwordAuth && !viaGoogle ? 'Password sign-in' : 'Google sign-in') + '</span>' +
+        '<span class="acct-via"><span class="material-symbols-outlined" aria-hidden="true">' +
+          (passwordAuth && !viaGoogle ? 'password' : 'account_circle') + '</span>' + (passwordAuth && !viaGoogle ? 'Signed in with password' : 'Signed in with Google') + '</span>' +
       '</div>' +
     '</div>' +
     '<div class="p-1.5 flex flex-col">' +
       accountItem('menu_book', 'Guide', "MGI.accountAction('guide')") +
       (passwordAuth
         ? accountItem('key', 'Change password', "MGI.accountAction('password')") +
-          (viaGoogle && !u.hasPassword ? '<p class="px-3 pb-1.5 text-label-xs text-text-muted">No password yet? Sign out, then use Forgot password? on the sign-in page.</p>' : '') +
+          (viaGoogle && !u.hasPassword ? '<p class="px-3 pb-1.5 text-label-xs text-text-secondary">No password yet? Sign out, then use Forgot password? on the sign-in page.</p>' : '') +
+          '<div class="acct-sep" role="separator"></div>' +
           accountItem('logout', 'Sign out', "MGI.accountAction('signout')", true)
-        : '<p class="px-3 py-2 text-label-xs text-text-muted flex items-center gap-1.5">' +
+        : '<p class="px-3 py-2 text-label-xs text-text-secondary flex items-center gap-1.5">' +
             '<span class="material-symbols-outlined text-[16px]">verified_user</span> Signed in with your Google account</p>') +
     '</div>';
 }
