@@ -10,7 +10,9 @@ var SETTINGS_LOADERS = {
   access:      loadReportAccess,
   theme:       loadYearThemes,
   admins:      loadAdminAccess,
-  google:      loadGoogleSignIn
+  google:      loadGoogleSignIn,
+  activity:    loadActivityLog,
+  syshealth:   loadSystemHealth
 };
 
 function initSettings() {
@@ -201,6 +203,7 @@ function setSettingsTab(tab) {
   S.settingsTab = tab === 'categories' ? 'categories' : tab === 'bands' ? 'bands'
                 : tab === 'performance' ? 'performance' : tab === 'health' ? 'health' : tab === 'access' ? 'access' : tab === 'theme' ? 'theme'
                 : tab === 'fiscal' ? 'fiscal'
+                : tab === 'activity' ? 'activity' : tab === 'syshealth' ? 'syshealth'
                 : tab === 'admins' && adminsPanel ? 'admins' : tab === 'google' && googlePanel ? 'google' : 'periods';
   $('settings-periods-panel').classList.toggle('hidden', S.settingsTab !== 'periods');
   $('settings-fiscal-panel').classList.toggle('hidden', S.settingsTab !== 'fiscal');
@@ -212,6 +215,8 @@ function setSettingsTab(tab) {
   $('settings-health-panel').classList.toggle('hidden', S.settingsTab !== 'health');
   if (adminsPanel) adminsPanel.classList.toggle('hidden', S.settingsTab !== 'admins');
   if (googlePanel) googlePanel.classList.toggle('hidden', S.settingsTab !== 'google');
+  $('settings-activity-panel').classList.toggle('hidden', S.settingsTab !== 'activity');
+  $('settings-syshealth-panel').classList.toggle('hidden', S.settingsTab !== 'syshealth');
   var nav = $('settings-tabs');
   var picked = !!(nav && nav.classList && nav.classList.contains('is-open'));
   document.querySelectorAll('#settings-tabs [data-settings-tab]').forEach(function (b) {

@@ -949,6 +949,48 @@
   .pdf-org { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #334155; white-space: nowrap; }
   .pdf-org img { height: 28px; width: auto; object-fit: contain; }
   .pdf-head-divider { flex-shrink: 0; align-self: stretch; width: 1px; min-height: 36px; background: #CBD5E1; }
+  .act-list { display: flex; flex-direction: column; border-top: 1px solid #F1F5F9; }
+  .act-item { display: flex; align-items: flex-start; gap: .75rem; padding: .625rem .25rem; border-bottom: 1px solid #F1F5F9; }
+  .act-dot { flex-shrink: 0; width: .625rem; height: .625rem; margin-top: .375rem; border-radius: 9999px; background: #1E40AF; }
+  .act-dot.is-failed { background: #DC2626; }
+  .act-dot.is-slow { background: #D97706; }
+  .act-line { font-size: 14px; color: #0F172A; overflow-wrap: anywhere; }
+  .act-who { color: #475569; }
+  .act-meta { margin-top: .125rem; font-size: 12px; color: #64748B; overflow-wrap: anywhere; }
+  .act-archives { display: inline-flex; flex-wrap: wrap; gap: .25rem .75rem; margin-left: .5rem; }
+  .act-archive { font-weight: 600; color: #8B1E1E; text-decoration: underline; text-underline-offset: 2px; }
+  .health-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1rem; }
+  @media (min-width: 640px) { .health-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1680px) { .health-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .health-card { display: flex; flex-direction: column; gap: .5rem; min-width: 0; padding: 1rem; border: 1px solid #E2E8F0; border-radius: .75rem; background: #fff; }
+  .health-card-title { display: inline-flex; align-items: center; gap: .375rem; font-size: 14px; font-weight: 700; color: #0F172A; }
+  .health-figure { font-size: 24px; line-height: 1.2; font-weight: 800; letter-spacing: -.01em; color: #0F172A; }
+  .health-figure span { font-size: 13px; font-weight: 600; color: #64748B; }
+  .health-bar { height: 6px; border-radius: 9999px; background: #F1F5F9; overflow: hidden; }
+  .health-bar span { display: block; height: 100%; border-radius: 9999px; background: #059669; }
+  .health-bar span.is-watch { background: #D97706; }
+  .health-bar span.is-critical { background: #DC2626; }
+  .health-bar span.is-unknown { background: #94A3B8; }
+  .health-notes { font-size: 12px; line-height: 1.45; color: #475569; }
+  .health-pill { flex-shrink: 0; padding: .125rem .5rem; border-radius: 9999px; font-size: 11px; font-weight: 700; border: 1px solid; }
+  .health-pill.is-safe { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+  .health-pill.is-watch { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+  .health-pill.is-critical { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+  .health-pill.is-unknown { background: #F8FAFC; color: #475569; border-color: #E2E8F0; }
+  .health-overall { display: inline-flex; align-items: center; gap: .375rem; padding: .25rem .625rem; border-radius: 9999px; font-size: 12px; font-weight: 700; }
+  .health-overall-dot { width: .5rem; height: .5rem; border-radius: 9999px; background: currentColor; }
+  .health-overall.is-safe { background: #ECFDF5; color: #047857; }
+  .health-overall.is-watch { background: #FFFBEB; color: #B45309; }
+  .health-overall.is-critical { background: #FEF2F2; color: #B91C1C; }
+  .health-strip { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: .75rem 1rem; border-radius: .75rem; background: #F8FAFC; font-size: 13px; color: #475569; }
+  .health-strip strong { color: #0F172A; }
+  .health-trigger { display: flex; align-items: flex-start; gap: .5rem; font-size: 13px; color: #0F172A; overflow-wrap: anywhere; }
+  .health-trigger code { font-size: 12px; }
+  .health-table { width: 100%; font-size: 13px; border-collapse: collapse; }
+  .health-table th { padding: .5rem .75rem; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #64748B; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; }
+  .health-table td { padding: .5rem .75rem; border-bottom: 1px solid #F1F5F9; color: #0F172A; }
+  .health-table th.text-right, .health-table td.text-right { text-align: right; }
+  @media (max-width: 639px) { .health-table .health-col-wide { display: none; } }
   .pdf-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 12px; padding-top: 8px; border-top: 1px solid #E2E8F0; font-size: 11px; color: #64748B; flex-shrink: 0; }
   .pdf-sheet .sm\:flex-row { flex-direction: row; }
   .pdf-sheet .sm\:items-start { align-items: flex-start; }
