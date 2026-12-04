@@ -38,6 +38,30 @@ function activityMatches(r) {
   return [r.action, r.name, r.NIK, r.target, r.detail, r.role].join(' ').toLowerCase().indexOf(q) > -1;
 }
 
+function activityDay(ms, now) {
+  var d = new Date(ms);
+  var t = new Date(now || Date.now());
+  var key = function (x) { return x.getFullYear() + '-' + x.getMonth() + '-' + x.getDate(); };
+  if (key(d) === key(t)) return 'Today';
+  t.setDate(t.getDate() - 1);
+  if (key(d) === key(t)) return 'Yesterday';
+  return fmtDate(d.toISOString());
+}
+
+function activityList(rows, now) {
+  var html = '';
+  var day = '';
+  rows.forEach(function (r) {
+    var label = activityDay(r.at, now);
+    if (label !== day) {
+      html += (day ? '</ul>' : '') + '<h3 class="act-day">' + esc(label) + '</h3><ul class="act-list">';
+      day = label;
+    }
+    html += activityItem(r, now);
+  });
+  return html + (day ? '</ul>' : '');
+}
+
 function activityItem(r, now) {
   var who = r.name || r.NIK || (r.group === 'System' ? 'System' : 'Unknown account');
   var bits = [r.target, r.detail, timeAgo(r.at, now)].filter(Boolean).map(esc);
@@ -69,27 +93,29 @@ function renderActivityLog() {
 
   $('activity-control').innerHTML =
     '<div class="flex flex-col gap-space-md">' +
-      '<div class="flex flex-wrap items-start justify-between gap-space-sm">' +
-        '<div class="min-w-0">' +
-          '<h2 class="text-title-lg text-text-primary">Activity Log</h2>' +
-          '<p class="text-body-sm text-text-muted max-w-2xl">Important actions of the last ' + esc(d.keepDays) + ' days: sign-ins, access changes, KPI and evaluation changes, settings, and slow or failed requests. ' +
-            'Older entries move every night to a yearly archive file.</p>' +
-        '</div>' +
-        '<button type="button" class="btn btn-secondary !py-1.5 shrink-0" onclick="MGI.refreshActivityLog()"><span class="material-symbols-outlined text-[18px]">refresh</span> Refresh</button>' +
+      '<div class="min-w-0">' +
+        '<h2 class="text-title-lg text-text-primary">Activity Log</h2>' +
+        '<p class="text-body-sm text-text-muted max-w-2xl">Important actions of the last ' + esc(d.keepDays) + ' days: sign-ins, access changes, KPI and evaluation changes, settings, and slow or failed requests. ' +
+          'Older entries move every night to a yearly archive file.</p>' +
       '</div>' +
-      '<div class="gl-chips no-print" role="group" aria-label="Activity groups">' + chip('', 'All') +
-        (d.groups || []).map(function (g) { return chip(g, g); }).join('') + '</div>' +
-      '<div class="flex flex-col sm:flex-row sm:items-center gap-space-sm">' +
-        '<div class="relative flex-1 max-w-md">' +
-          '<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[18px] pointer-events-none" aria-hidden="true">search</span>' +
-          '<input id="act-q" type="search" class="field !pl-10" placeholder="Search a name, NIK, action, or period" aria-label="Search the activity log" value="' + esc(S.actQuery || '') + '" oninput="MGI.setActivityQuery(this.value)">' +
+      '<div class="sys-sticky act-bar no-print">' +
+        '<div class="act-chips" role="group" aria-label="Activity groups">' + chip('', 'All') +
+          (d.groups || []).map(function (g) { return chip(g, g); }).join('') + '</div>' +
+        '<div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-space-sm">' +
+          '<div class="relative flex-1 max-w-md">' +
+            '<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[18px] pointer-events-none" aria-hidden="true">search</span>' +
+            '<input id="act-q" type="search" class="field !pl-10 !py-2" placeholder="Search a name, NIK, action, or period" aria-label="Search the activity log" value="' + esc(S.actQuery || '') + '" oninput="MGI.setActivityQuery(this.value)">' +
+          '</div>' +
+          '<label class="inline-flex items-center gap-2 text-body-sm text-text-secondary"><input type="checkbox"' + (S.actProblems ? ' checked' : '') + ' onchange="MGI.setActivityProblems(this.checked)"> Failed and slow only</label>' +
         '</div>' +
-        '<label class="inline-flex items-center gap-2 text-body-sm text-text-secondary"><input type="checkbox"' + (S.actProblems ? ' checked' : '') + ' onchange="MGI.setActivityProblems(this.checked)"> Failed and slow only</label>' +
+        '<div class="flex items-center justify-between gap-2">' +
+          '<p class="text-label-xs text-text-muted min-w-0" role="status">' + plural(shown.length, 'entry', 'entries') + ' shown of ' + rows.length + ' latest' +
+            (archives ? ' <span class="act-archives">' + archives + '</span>' : '') + '</p>' +
+          '<button type="button" class="btn btn-secondary !py-1 !px-2.5 shrink-0" onclick="MGI.refreshActivityLog()"><span class="material-symbols-outlined text-[18px]">refresh</span> Refresh</button>' +
+        '</div>' +
       '</div>' +
-      '<p class="text-label-xs text-text-muted" role="status">' + plural(shown.length, 'entry', 'entries') + ' shown of ' + rows.length + ' latest' +
-        (archives ? ' <span class="act-archives">' + archives + '</span>' : '') + '</p>' +
       (shown.length
-        ? '<ul class="act-list">' + shown.map(function (r) { return activityItem(r, d.now); }).join('') + '</ul>'
+        ? '<div>' + activityList(shown, d.now) + '</div>'
         : '<p class="gl-empty">No activity matches. Try another word or group.</p>') +
     '</div>';
   if (S.actFocus && $('act-q')) {

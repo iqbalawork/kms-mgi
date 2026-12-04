@@ -91,15 +91,16 @@ function renderSystemHealth() {
 
   $('health-sys-control').innerHTML =
     '<div class="flex flex-col gap-space-lg">' +
-      '<div class="flex flex-wrap items-start justify-between gap-space-sm">' +
-        '<div class="min-w-0">' +
-          '<h2 class="text-title-lg text-text-primary">System Health</h2>' +
-          '<p class="text-body-sm text-text-muted">Email, Google Sheet, Drive, backups, and scheduled jobs. Checked ' + esc(timeAgo(h.checkedAt, Date.now())) + '.</p>' +
+      '<div class="min-w-0">' +
+        '<h2 class="text-title-lg text-text-primary">System Health</h2>' +
+        '<p class="text-body-sm text-text-muted">Email, Google Sheet, Drive, backups, and scheduled jobs.</p>' +
+      '</div>' +
+      '<div class="sys-sticky health-bar-top no-print">' +
+        '<div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">' +
+          '<span class="health-overall is-' + overall.level + '" role="status"><span class="health-overall-dot"></span>' + overall.text + '</span>' +
+          '<span class="text-label-xs text-text-muted">Checked ' + esc(timeAgo(h.checkedAt, Date.now())) + '</span>' +
         '</div>' +
-        '<div class="flex items-center gap-2 shrink-0">' +
-          '<span class="health-overall is-' + overall.level + '"><span class="health-overall-dot"></span>' + overall.text + '</span>' +
-          '<button type="button" class="btn btn-secondary !py-1.5" onclick="MGI.refreshSystemHealth()"><span class="material-symbols-outlined text-[18px]">refresh</span> Refresh</button>' +
-        '</div>' +
+        '<button type="button" class="btn btn-secondary !py-1 !px-2.5 shrink-0" onclick="MGI.refreshSystemHealth()"><span class="material-symbols-outlined text-[18px]">refresh</span> Refresh</button>' +
       '</div>' +
       '<div class="health-grid">' +
         healthCard('mail', 'Email quota', h.email.level, num(h.email.remaining, 0), 'left today', healthBar(h.email.used, h.email.limit, h.email.level), emailNote) +
