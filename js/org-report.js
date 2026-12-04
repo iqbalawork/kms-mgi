@@ -27,8 +27,6 @@ var RPT_SECTIONS = {
 
 var RPT_PRIVATE = ['updatedAt', 'updatedBy'];
 
-var RPT_ROWS = { monthly: 21, annual: 16 };
-
 function openReportDownload(kind) {
   if (S.pdfBusy) return;
   var annual = kind === 'annual';
@@ -169,7 +167,6 @@ function renderReportDialog() {
               : 'The report uses the latest data at the moment you download it, with the same numbers as the Summary Report.') + '</span></p>' +
         '</div>' +
         '<div class="px-6 py-4 border-t border-border-light bg-slate-50/60 flex items-center justify-end gap-space-sm">' +
-          '<p id="rpt-pages" class="mr-auto text-label-sm text-text-muted">' + esc(rptEstimateText(d)) + '</p>' +
           '<button type="button" class="btn btn-secondary" onclick="MGI.closeReportDownload()">Cancel</button>' +
           '<button id="rpt-go" type="button" class="btn btn-primary" onclick="MGI.downloadOrgReport()">' +
             '<span class="material-symbols-outlined text-[18px]">download</span> Download PDF</button>' +
@@ -199,38 +196,10 @@ function onReportDialog() {
   Array.prototype.forEach.call(document.querySelectorAll('[data-rpt-section]'), function (box) {
     if (!box.disabled) d.sections[box.getAttribute('data-rpt-section')] = !!box.checked;
   });
-  var pages = $('rpt-pages');
-  if (pages) pages.textContent = rptEstimateText(d);
 }
 
 function annualDialog(d) {
   return d.kind === 'annual';
-}
-
-function rptEstimate(d) {
-  var on = function (key) { return !!d.sections[key]; };
-  var annual = annualDialog(d);
-  var pages = function (n) { return Math.max(1, Math.ceil(n / RPT_ROWS[d.kind])); };
-  var rows = ((annual ? S.evaluation : S.summary) || {}).rows || [];
-  rows = rows.filter(rptInScope(d));
-  var divs = distinct(rows, 'Division').length;
-  var groups = divs + distinct(rows.map(function (r) { return { k: r.Division + '|' + r.Department }; }), 'k').length + 1;
-  if (annual) {
-    var pending = rows.filter(function (r) { return !r.complete; }).length;
-    var low = rows.filter(function (r) { return r.grade === 'D' || r.grade === 'E'; }).length;
-    return 1 + (on('divisions') ? pages(groups + 8) : 0) + (on('top') ? 1 : 0) + (on('topdiv') ? pages(divs * 4) : 0) +
-      (on('watch') ? pages(low) : 0) + (on('trend') ? pages(divs + 12) : 0) + (on('missing') && pending ? pages(pending + divs) : 0) +
-      (on('results') ? pages(rows.length + divs) : 0) + (on('months') ? pages(rows.length + divs) : 0);
-  }
-  var missing = rows.filter(function (r) { return r.submitted === 0 || r.statusKey === 'partial'; }).length;
-  var attention = rows.filter(function (r) { return r.submitted > 0 && band(r.index).key === 'danger'; }).length;
-  return 1 + (on('compliance') ? pages(groups + 8) : 0) + (on('divisions') ? pages(groups + 8) : 0) + (on('trend') ? pages(divs + 12) : 0) +
-    (on('people') ? pages(attention + 16) : 0) + (on('kpis') ? 1 : 0) + (on('missing') ? pages(missing + divs) : 0) +
-    (on('appendix') ? pages(rows.length + divs) : 0);
-}
-
-function rptEstimateText(d) {
-  return 'About ' + plural(rptEstimate(d), 'page');
 }
 
 function downloadOrgReport() {

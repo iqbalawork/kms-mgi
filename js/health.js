@@ -59,6 +59,14 @@ function healthOverall(h) {
   return { level: 'safe', text: 'All systems normal' };
 }
 
+function syncHealthHead() {
+  var bar = document.querySelector('.health-bar-top');
+  var box = $('health-sys-control');
+  if (bar && box) box.style.setProperty('--sys-bar', bar.offsetHeight + 'px');
+}
+
+if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('resize', syncHealthHead);
+
 function renderSystemHealth() {
   var h = S.sysHealth;
   if (!h || !$('health-sys-control')) return;
@@ -84,10 +92,10 @@ function renderSystemHealth() {
       (!ok ? ' <strong class="text-status-danger-text">Not installed</strong>' : '') + '</span></li>';
   }).join('');
 
-  var table = '<div class="overflow-x-auto"><table class="health-table"><thead><tr><th>Sheet</th><th class="text-right health-col-wide">Rows</th><th class="text-right health-col-wide">Columns</th><th class="text-right">Cells counted</th></tr></thead><tbody>' +
+  var table = '<table class="health-table"><thead><tr><th>Sheet</th><th class="text-right health-col-wide">Rows</th><th class="text-right health-col-wide">Columns</th><th class="text-right">Cells counted</th></tr></thead><tbody>' +
     h.sheets.list.map(function (s) {
       return '<tr><td>' + esc(s.name) + '</td><td class="text-right health-col-wide">' + num(s.rows, 0) + '</td><td class="text-right health-col-wide">' + num(s.maxCols, 0) + '</td><td class="text-right">' + num(s.cells, 0) + '</td></tr>';
-    }).join('') + '</tbody></table></div>';
+    }).join('') + '</tbody></table>';
 
   $('health-sys-control').innerHTML =
     '<div class="flex flex-col gap-space-lg">' +
@@ -118,4 +126,5 @@ function renderSystemHealth() {
       '<section><h3 class="text-title-md text-text-primary mb-2">Scheduled jobs</h3><ul class="flex flex-col gap-1.5">' + triggers + '</ul></section>' +
       '<section><h3 class="text-title-md text-text-primary mb-2">Cells per sheet</h3>' + table + '</section>' +
     '</div>';
+  syncHealthHead();
 }

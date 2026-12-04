@@ -83,7 +83,7 @@ function pdfSheetHtml(ctx, body) {
     '<div class="pdf-body"><div class="pdf-fit">' + body + '</div></div>' +
     '<div class="pdf-foot">' +
       '<span class="flex-1 min-w-0">Generated on ' + esc(ctx.stamp) + (ctx.by ? ' by ' + esc(ctx.by) : '') + ' • Confidential</span>' +
-      '<span class="shrink-0 text-center">' + PRODUCT_NAME + ' • Supported by IT Department</span>' +
+      '<span class="shrink-0 text-center">' + PRODUCT_NAME + ' • Powered by IT Dept.</span>' +
       '<span data-pdf-page class="flex-1 min-w-0 text-right font-semibold text-text-secondary">Page 1 of 1</span>' +
     '</div>' +
   '</div>';

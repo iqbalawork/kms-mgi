@@ -997,6 +997,7 @@
   .health-table th { padding: .5rem .75rem; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #64748B; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; }
   .health-table td { padding: .5rem .75rem; border-bottom: 1px solid #F1F5F9; color: #0F172A; }
   .health-table th.text-right, .health-table td.text-right { text-align: right; }
+  .health-table thead th { position: sticky; top: calc(4rem + var(--sys-bar, 3.25rem)); z-index: 5; box-shadow: inset 0 -1px 0 #E2E8F0; }
   @media (max-width: 639px) { .health-table .health-col-wide { display: none; } }
   .pdf-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 12px; padding-top: 8px; border-top: 1px solid #E2E8F0; font-size: 11px; color: #64748B; flex-shrink: 0; }
   .pdf-sheet .sm\:flex-row { flex-direction: row; }
