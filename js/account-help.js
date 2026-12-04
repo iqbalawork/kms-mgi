@@ -68,7 +68,7 @@ function renderAccountMenu() {
   var u = S.user;
   if (!u) return;
   if ($('account-trigger-avatar')) $('account-trigger-avatar').textContent = initials(u.Full_Name);
-  var meta = [userRoleLabel(u), u.Origin ? originBrand(u.Origin).short : ''].filter(Boolean).join(' • ');
+  var meta = userRoleLabel(u);
   if ($('sidebar-user-name')) $('sidebar-user-name').textContent = u.Full_Name || u.NIK || '';
   if ($('sidebar-user-meta')) $('sidebar-user-meta').textContent = meta;
   if ($('account-trigger')) $('account-trigger').title = (u.Full_Name || 'Account') + (meta ? ' • ' + meta : '');

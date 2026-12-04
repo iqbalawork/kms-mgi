@@ -945,6 +945,10 @@
   .pdf-sheet + .pdf-sheet { margin-top: 24px; }
   .pdf-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 2px solid #7B1113; flex-shrink: 0; }
   .pdf-body { flex: 1 1 auto; min-height: 0; overflow: hidden; position: relative; }
+  .pdf-orgs { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+  .pdf-org { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #334155; white-space: nowrap; }
+  .pdf-org img { height: 28px; width: auto; object-fit: contain; }
+  .pdf-head-divider { flex-shrink: 0; align-self: stretch; width: 1px; min-height: 36px; background: #CBD5E1; }
   .pdf-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 12px; padding-top: 8px; border-top: 1px solid #E2E8F0; font-size: 11px; color: #64748B; flex-shrink: 0; }
   .pdf-sheet .sm\:flex-row { flex-direction: row; }
   .pdf-sheet .sm\:items-start { align-items: flex-start; }

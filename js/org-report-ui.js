@@ -8,7 +8,7 @@ function rptContext(md, opts) {
   return {
     head: {
       title: title,
-      line: esc((annual ? '' : md.monthName + ' • ') + 'FY' + md.year + (md.theme ? ' • ' + md.theme : '') + ' • ' + originBrand(opts.origin).name),
+      line: esc((annual ? '' : md.monthName + ' • ') + 'FY' + md.year + (md.theme ? ' • ' + md.theme : '')),
       right: md.scopeLabel,
       rightLine: annual
         ? (md.released ? 'Released to employees on ' + fmtDate(md.rules.releasedAt) : 'Not released to employees yet')

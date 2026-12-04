@@ -44,19 +44,22 @@ function pdfHead(ctx) {
   var emp = ctx.data.employee || {};
   return {
     title: 'Annual Performance Report',
-    line: 'FY' + esc(ctx.data.year) + (ctx.data.theme ? ' • ' + esc(ctx.data.theme) : '') + (emp.Origin ? ' • ' + esc(originBrand(emp.Origin).name) : ''),
+    line: 'FY' + esc(ctx.data.year) + (ctx.data.theme ? ' • ' + esc(ctx.data.theme) : ''),
     right: emp.Full_Name || '-',
     rightLine: 'NIK ' + (emp.NIK || '-') + ' • ' + ctx.role.roleLabel,
     badge: ''
   };
 }
 
-function pdfLogosHtml(ctx) {
-  var origins = ctx.origins || [((ctx.data && ctx.data.employee) || {}).Origin];
-  return origins.map(function (o) {
-    var src = originLogo(o);
-    return src ? '<img src="' + src + '" alt="' + esc(originBrand(o).name) + '" class="h-10 w-auto"' + (o === 'TCMW' ? ' style="height:' + Math.round(40 * ORG_ROUND) + 'px"' : '') + '>' : '';
-  }).join('');
+function pdfOrgLockupHtml(ctx) {
+  var origins = (ctx.origins || [((ctx.data && ctx.data.employee) || {}).Origin]).filter(function (o) { return !!originLogo(o); });
+  if (!origins.length) return '';
+  var full = origins.length === 1;
+  return '<div class="pdf-orgs">' + origins.map(function (o) {
+    var b = originBrand(o);
+    return '<span class="pdf-org"><img src="' + originLogo(o) + '" alt="' + esc(b.name) + '"' +
+      (o === 'TCMW' ? ' style="height:' + Math.round(28 * ORG_ROUND) + 'px"' : '') + '>' + esc(full ? b.name : b.short) + '</span>';
+  }).join('') + '</div><span class="pdf-head-divider" aria-hidden="true"></span>';
 }
 
 function pdfSheetHtml(ctx, body) {
@@ -65,8 +68,8 @@ function pdfSheetHtml(ctx, body) {
   var title = '<p class="text-[16px] font-bold text-slate-900 leading-tight">' + esc(h.title) + '</p>';
   return '<div class="pdf-sheet">' +
     '<div class="pdf-head">' +
-      '<div class="flex items-center gap-3 min-w-0">' +
-        pdfLogosHtml(ctx) +
+      '<div class="flex items-center gap-4 min-w-0">' +
+        pdfOrgLockupHtml(ctx) +
         '<div class="min-w-0">' +
           (h.badge ? '<div class="flex items-center gap-2">' + title + h.badge + '</div>' : title) +
           '<p class="text-[11px] text-text-muted">' + h.line + '</p>' +
