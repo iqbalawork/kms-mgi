@@ -124,6 +124,7 @@ function cmpPickerHtml(ready) {
       '<div class="seg" role="group" aria-label="Compare period">' + seg + '</div>' +
       custom +
       '<span class="text-label-xs text-text-muted">Trial months are left out, as in every report.</span>' +
+      cmpPdfButtonHtml(ready) +
     '</div>' +
   '</div>';
 }
@@ -251,6 +252,14 @@ function cmpBodyHtml(ready) {
             : c.tab === 'history' ? cmpHistoryPanelHtml(A, B, ctx, ctxState)
             : cmpOverviewPanelHtml(A, B, ov, mode, peers);
 
+  return cmpSummaryHtml(A, B, ov, mode, flags, narrative) +
+    cmpFlagsHtml(flags, ctxState) +
+    cmpStickyHtml(A, B, ov, tabs) +
+    panel +
+    '<p class="mt-space-lg text-label-xs text-text-muted">Use this for coaching and calibration, together with context the numbers do not show.</p>';
+}
+
+function cmpSummaryHtml(A, B, ov, mode, flags, narrative) {
   return '<div class="flex flex-wrap items-center gap-space-sm mb-space-md">' +
       (mode === 'same'
         ? '<span class="pill pill-success"><span class="material-symbols-outlined text-[14px]">join_inner</span> Same role: ' + esc(A.role.roleLabel) + '</span>'
@@ -268,11 +277,7 @@ function cmpBodyHtml(ready) {
           return '<li><span class="cmp-summary-label">' + esc(s.label) + '</span> ' + esc(s.text) + '</li>';
         }).join('') +
       '</ul>' +
-    '</div>' +
-    cmpFlagsHtml(flags, ctxState) +
-    cmpStickyHtml(A, B, ov, tabs) +
-    panel +
-    '<p class="mt-space-lg text-label-xs text-text-muted">Use this for coaching and calibration, together with context the numbers do not show.</p>';
+    '</div>';
 }
 
 function cmpSharedLabel(ov) {
@@ -313,7 +318,7 @@ function cmpTrendHtml(v) {
     (v > 0 ? '+' : '') + num(v, 2) + '<span class="text-body-sm font-semibold"> /mo</span></span>';
 }
 
-function cmpOverviewPanelHtml(A, B, ov, mode, peers) {
+function cmpOverviewPanelHtml(A, B, ov, mode, peers, part) {
   var months = ov.months;
   var monthNames = function (list) { return list.map(function (i) { return MONTHS[i].substring(0, 3); }).join(', '); };
   var cards = '<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-lg">' +
@@ -411,7 +416,12 @@ function cmpOverviewPanelHtml(A, B, ov, mode, peers) {
       '</div>' +
     '</div>';
 
-  return cards + (peers ? cmpPeerHtml(A, B, peers, mode, months) : '') + trend + quality + (mode === 'diff' ? cmpLabelMixHtml(A, B, shared) : '');
+  var head = cards + (peers ? cmpPeerHtml(A, B, peers, mode, months) : '');
+  var tail = quality + (mode === 'diff' ? cmpLabelMixHtml(A, B, shared) : '');
+  if (part === 'head') return head;
+  if (part === 'trend') return trend;
+  if (part === 'quality') return tail;
+  return head + trend + tail;
 }
 
 function cmpLabelMixHtml(A, B, months) {

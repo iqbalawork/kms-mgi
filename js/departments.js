@@ -99,11 +99,11 @@ function deptAvg(avg) {
   return '<span class="inline-flex items-center gap-1.5 whitespace-nowrap">' + bandBadge(b.key) + '<span class="text-code-num font-semibold">' + esc(num(avg, 2)) + '</span></span>';
 }
 
-function deptItems(x, t) {
+function deptItems(x, t, full) {
   var items = t.items || [];
   if (!items.length) return '';
   var key = x.key + ':' + t.key;
-  var all = S.deptMore === key;
+  var all = full || S.deptMore === key;
   var shown = all ? items : items.slice(0, DEPT_CHIP_LIMIT);
   return '<span class="dept-items">' +
     shown.map(function (k) {
@@ -111,7 +111,7 @@ function deptItems(x, t) {
         (isNum(k.low) ? '<span class="dept-chip-count">' + k.low + '%</span>' : '') +
         (k.count > 1 ? '<span class="dept-chip-count">' + k.count + ' roles</span>' : '') + '</span>';
     }).join('') +
-    (items.length > DEPT_CHIP_LIMIT
+    (items.length > DEPT_CHIP_LIMIT && !full
       ? '<button type="button" class="dept-chip-more" onclick="event.stopPropagation();MGI.toggleDeptMore(\'' + esc(key) + '\')">' +
           (all ? 'Show less' : '+' + (items.length - DEPT_CHIP_LIMIT) + ' more') + '</button>'
       : '') +
@@ -130,7 +130,7 @@ function deptAlso(x) {
   return out;
 }
 
-function deptDetailHtml(x) {
+function deptDetailHtml(x, full) {
   var rules = S.depts.rules;
   if (x.tooEarly) {
     return '<p class="dept-note">Too early to read: a department needs ' + plural(rules.MIN_MONTHS, 'counted month') + ' before it gets signals.</p>';
@@ -141,7 +141,7 @@ function deptDetailHtml(x) {
       ? '<table class="dept-signals"><thead><tr><th>Signal</th><th>What we see</th><th>Suggested direction</th></tr></thead><tbody>' +
           x.tags.map(function (t) {
             return '<tr><td>' + deptTagPill(t.key) + '</td>' +
-              '<td><span class="block">' + esc(t.summary || t.evidence) + '</span>' + deptItems(x, t) +
+              '<td><span class="block">' + esc(t.summary || t.evidence) + '</span>' + deptItems(x, t, full) +
                 (t.note ? '<span class="dept-signal-note"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">warning</span>' + esc(t.note) + '</span>' : '') + '</td>' +
               '<td class="text-text-secondary">' + esc(DEPT_TAGS[t.key].hint) + '</td></tr>';
           }).join('') +
@@ -149,7 +149,7 @@ function deptDetailHtml(x) {
       : '<p class="dept-note">No development signal. Results are spread normally across the people and KPIs of this department.</p>') +
     (also.length || hasHard
       ? '<div class="dept-also">' + (also.length ? '<span><strong>Also:</strong> ' + esc(also.join(' • ')) + '</span>' : '<span></span>') +
-          (hasHard ? '<button type="button" class="cmp-guide-link" onclick="event.stopPropagation();MGI.openDeptHealth()">' +
+          (hasHard && !full ? '<button type="button" class="cmp-guide-link" onclick="event.stopPropagation();MGI.openDeptHealth()">' +
             '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">monitor_heart</span>Open KPI Health</button>' : '') +
         '</div>'
       : '');
@@ -161,9 +161,19 @@ function deptRowHtml(x) {
       ' onclick="MGI.toggleDept(\'' + esc(x.key).replace(/'/g, '\\\'') + '\')" aria-expanded="' + (open ? 'true' : 'false') + '">' +
     '<td><span class="flex items-center gap-2"><span class="acc-chevron material-symbols-outlined" aria-hidden="true">' + (open ? 'expand_less' : 'expand_more') + '</span>' +
       '<span class="min-w-0"><span class="block text-label-md font-semibold text-text-primary">' + esc(x.Department) + '</span>' +
-      '<span class="block text-label-xs text-text-secondary">' + esc(x.Division || '-') +
-        (x.small ? ' • <span class="dept-small" title="Under ' + S.depts.rules.SMALL_TEAM + ' people. Signals about people are shown as counts.">Small team</span>' : '') + '</span></span></span></td>' +
-    '<td class="text-right text-code-num">' + esc(num(x.people, 0)) + '</td>' +
+      deptWhereHtml(x) + '</span></span></td>' +
+    deptCellsHtml(x) +
+  '</tr>' +
+  (open ? '<tr class="acc-body"><td colspan="7"><div class="dept-detail">' + deptDetailHtml(x) + '</div></td></tr>' : '');
+}
+
+function deptWhereHtml(x) {
+  return '<span class="block text-label-xs text-text-secondary">' + esc(x.Division || '-') +
+    (x.small ? ' • <span class="dept-small" title="Under ' + S.depts.rules.SMALL_TEAM + ' people. Signals about people are shown as counts.">Small team</span>' : '') + '</span>';
+}
+
+function deptCellsHtml(x) {
+  return '<td class="text-right text-code-num">' + esc(num(x.people, 0)) + '</td>' +
     '<td>' + deptAvg(x.avg) + '</td>' +
     '<td class="text-right text-code-num">' + (isNum(x.belowGood) ? esc(pct(x.belowGood)) : '-') + '</td>' +
     '<td>' + deptTrend(x.slope) + '</td>' +
@@ -172,9 +182,7 @@ function deptRowHtml(x) {
       (x.tooEarly ? '<span class="pill pill-neutral !py-0 !text-[11px]">Too early to read</span>'
         : x.tags.length ? x.tags.map(function (t) { return deptTagPill(t.key); }).join('')
         : '<span class="text-label-xs text-text-muted">No signal</span>') +
-    '</span></td>' +
-  '</tr>' +
-  (open ? '<tr class="acc-body"><td colspan="7"><div class="dept-detail">' + deptDetailHtml(x) + '</div></td></tr>' : '');
+    '</span></td>';
 }
 
 function deptCardHtml(k, count, n, total) {
@@ -210,7 +218,7 @@ function renderDepartments() {
     '<div class="rounded-xl border border-border-light bg-surface-card shadow-level-1 px-4 py-3 mb-space-md flex flex-wrap items-center justify-between gap-2">' +
       '<p class="text-body-sm text-text-secondary"><strong class="text-text-primary">Signals to discuss with the department head.</strong> They are not a verdict and not a headcount number. ' +
         'Each person counts once, in their home department' + (d.trialMonths.length ? ', and trial months are left out' : '') + '.</p>' +
-      guideLink('admin', 'ag-departments', 'How to read Departments') +
+      '<span class="flex flex-wrap items-center gap-2">' + guideLink('admin', 'ag-departments', 'How to read Departments') + deptPdfButtonHtml() + '</span>' +
     '</div>';
   $('dpt-cards').innerHTML = DEPT_TAG_ORDER.map(function (k, n) { return deptCardHtml(k, counts[k], n, DEPT_TAG_ORDER.length); }).join('');
   $('dpt-card').classList.toggle('hidden', !list.length);

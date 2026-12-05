@@ -182,6 +182,7 @@ var MGI = {
   pickDeptTag: pickDeptTag,
   toggleDept: toggleDept,
   reloadDepartments: reloadDepartments,
+  downloadDeptPdf: downloadDeptPdf,
   toggleDeptMore: toggleDeptMore,
   openDeptHealth: openDeptHealth,
   onForgotKey: onForgotKey,
@@ -302,7 +303,8 @@ var MGI = {
   compareFromReport: compareFromReport,
   showCompareFlag: showCompareFlag,
   toggleCompareFlags: toggleCompareFlags,
-  retryCompareContext: retryCompareContext
+  retryCompareContext: retryCompareContext,
+  downloadComparePdf: downloadComparePdf
 };
 
 document.addEventListener('DOMContentLoaded', MGI.boot);
