@@ -123,7 +123,29 @@ function pdfCoverHtml(ctx) {
 function pdfMatrixHtml(ctx, rows, start, last) {
   var body = rows.map(function (k, n) { return matrixRowHtml(k, start + n); }).join('');
   return matrixCardHtml(ctx.data, ctx.role, body, last, start > 0 ? 'KPI Details (continued)' : 'KPI Details', false) +
-    (last ? matrixLegendHtml() + pointsGoHtml(ctx.data, ctx.role, 'pdf') : '');
+    (last ? matrixLegendHtml() : '');
+}
+
+function pdfPointsHtml(ctx) {
+  var card = pointsGoHtml(ctx.data, ctx.role, 'pdf');
+  return card ? '<div class="mt-space-md" data-pdf-points>' + card + '</div>' : '';
+}
+
+function pdfPlacePoints(stage, ctx, sheets, after) {
+  var html = pdfPointsHtml(ctx);
+  if (!html) return;
+  var host = sheets[after];
+  var body = host ? host.querySelector('.pdf-body') : null;
+  var fit = host ? host.querySelector('.pdf-fit') : null;
+  if (body && fit) {
+    fit.insertAdjacentHTML('beforeend', html);
+    if (fit.scrollHeight <= body.clientHeight) return;
+    var added = fit.querySelector('[data-pdf-points]');
+    if (added) added.remove();
+  }
+  var sheet = pdfSheet(stage, ctx, html.replace('<div class="mt-space-md" data-pdf-points>', '<div data-pdf-points>'));
+  if (sheets[after + 1]) stage.insertBefore(sheet, sheets[after + 1]);
+  sheets.splice(after + 1, 0, sheet);
 }
 
 function pdfDeepDiveHtml(ctx, k, i) {
@@ -201,6 +223,7 @@ function pdfBuildSheets(stage, ctx, layout) {
       : part));
     start += count;
   });
+  pdfPlacePoints(stage, ctx, sheets, sheets.length - 1);
   kpis.forEach(function (k, i) { sheets.push(pdfSheet(stage, ctx, pdfDeepDiveHtml(ctx, k, i))); });
   return sheets;
 }
