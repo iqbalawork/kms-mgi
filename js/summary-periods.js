@@ -77,6 +77,11 @@ function loadPeriodSettings() {
     .catch(function (err) {
       $('period-control').innerHTML = loadErrorHtml(err.message, 'loadPeriodSettings');
     });
+  if (!S.periodAuto) {
+    api('getPeriodAutomation')
+      .then(function (auto) { S.periodAuto = auto; renderPeriodControl(); })
+      .catch(function () { S.periodAuto = null; });
+  }
 }
 
 function renderPeriodControl() {
@@ -129,12 +134,64 @@ function renderPeriodControl() {
             'Employees find it under FY' + year + ' in the My KPIs period list.</span>' +
         '</div>'
       : '') +
+    periodAutoHtml() +
     '<div class="period-grid">' + S.periods.map(periodCell).join('') + '</div>' +
     '<p class="mt-space-md text-label-xs text-text-muted flex flex-wrap items-center gap-x-2 gap-y-1">' +
       '<span class="material-symbols-outlined text-[16px]">event_repeat</span>' +
       'Starting a new fiscal year? Switch the active year first, then its months appear here.' +
       '<button type="button" class="text-primary-container font-semibold rounded-md px-1.5 py-0.5 transition-all duration-150 hover:bg-brand-50" onclick="MGI.setSettingsTab(\'fiscal\')">Open Fiscal Year</button>' +
     '</p>';
+}
+
+function ordinalDay(n) {
+  var t = n % 100;
+  return n + (t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+}
+
+function periodAutoHtml() {
+  var a = S.periodAuto;
+  if (!a) return '';
+  var busy = !!S.periodAutoBusy;
+  var next = a.on && a.next
+    ? 'Next: ' + fmtDate(a.next.runAt) + ' opens ' + periodName(a.next.period) + ' until ' + fmtDate(a.next.cutoff) + ', 23:59.'
+    : 'Off. Open and lock months by hand below.';
+  var last = a.last && a.last.period
+    ? ' Last run ' + fmtDate(a.last.at) + ': opened ' + periodName(a.last.period) + (a.last.locked && a.last.locked.length ? ', locked ' + a.last.locked.map(periodName).join(', ') : '') + '.'
+    : '';
+  var warn = a.on && a.installed === false
+    ? '<p class="period-auto-warn"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">warning</span>The scheduled job is missing. Turn this off and on again to reinstall it.</p>'
+    : '';
+  return '<section class="period-auto' + (a.on ? ' is-on' : '') + '">' +
+    '<span class="material-symbols-outlined period-auto-icon" aria-hidden="true">event_repeat</span>' +
+    '<div class="min-w-0 flex-1">' +
+      '<p class="period-auto-title">Open last month automatically</p>' +
+      '<p class="period-auto-text">On the 1st between 00:00 and 01:00 the system opens last month until the ' + ordinalDay(CUTOFF_DAY) + ' at 23:59, and locks every other month.</p>' +
+      '<p class="period-auto-next">' + esc(next + last) + '</p>' +
+      warn +
+    '</div>' +
+    '<label class="switch shrink-0" title="' + (a.on ? 'Turn off' : 'Turn on') + ' automatic periods">' +
+      '<input type="checkbox" role="switch" aria-label="Open last month automatically"' + (a.on ? ' checked' : '') + (busy ? ' disabled' : '') +
+        ' onchange="MGI.setPeriodAuto(this.checked)">' +
+      '<span class="switch-track"><span class="switch-thumb"></span></span>' +
+      '<span class="switch-label">' + (busy ? 'Saving' : a.on ? 'On' : 'Off') + '</span>' +
+    '</label>' +
+  '</section>';
+}
+
+function setPeriodAuto(on) {
+  if (S.periodAutoBusy) return;
+  S.periodAutoBusy = true;
+  renderPeriodControl();
+  api('setPeriodAutomation', !!on)
+    .then(function (auto) {
+      S.periodAuto = auto;
+      toast(on ? 'Automatic periods are on. The first run is on ' + fmtDate(auto.next ? auto.next.runAt : '') + '.' : 'Automatic periods are off.', 'success');
+    })
+    .catch(function (err) { toast(err.message, 'error'); })
+    .then(function () {
+      S.periodAutoBusy = false;
+      renderPeriodControl();
+    });
 }
 
 function regularCutoff(period) {

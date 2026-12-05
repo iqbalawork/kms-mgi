@@ -89,6 +89,8 @@ var S = {
   actProblems: false,
   actFocus:    false,
   sysHealth:   null,
+  periodAuto:  null,
+  periodAutoBusy: false,
   empView:     'monthly',
   masterList:  [],
   masterMeta:  null,

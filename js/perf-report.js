@@ -182,7 +182,7 @@ function reportHtml(data, role, surface) {
           '<p class="text-sm text-slate-500 mt-0.5">Performance evaluation report • FY' + esc(data.year) + '</p>' +
           reportThemeLine(data) +
         '</div>' +
-        '<div class="flex items-center gap-space-sm shrink-0">' +
+        '<div class="report-controls flex flex-wrap items-center gap-space-sm shrink-0">' +
           '<label for="report-year-' + (modal ? 'modal' : 'inline') + '" class="text-xs font-semibold text-slate-600">Year</label>' +
           '<select id="report-year-' + (modal ? 'modal' : 'inline') + '" class="field !w-auto !py-1.5" onchange="MGI.onReportYearChange(this.value)">' + years + '</select>' +
           pdfButton +
@@ -224,7 +224,21 @@ function reportHtml(data, role, surface) {
         '<span class="material-symbols-outlined text-[18px]">query_stats</span> Deep-Dive Analytics</button>' +
     '</div>';
 
-  var panel = S.reportTab === 'analytics' ? deepDivePanelHtml(data, role, surface) : matrixPanelHtml(data, role, modal);
+  var phoneLite = reportPhoneLite(surface);
+  if (phoneLite) {
+    viewTabs =
+      '<div class="report-phone-pdf mt-space-md">' +
+        '<span class="material-symbols-outlined text-[22px] text-primary-container shrink-0" aria-hidden="true">table_chart</span>' +
+        '<div class="min-w-0 flex-1">' +
+          '<p class="text-title-md text-text-primary">The 12-month matrix is in the PDF</p>' +
+          '<p class="text-body-sm text-text-muted mt-0.5">It needs a wide screen. The PDF has every KPI and month, the same as on a computer.</p>' +
+          '<button type="button" class="btn btn-secondary !py-1.5 mt-space-sm" onclick="MGI.downloadPerformancePdf()">' +
+            '<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span> Download PDF</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  var panel = phoneLite || S.reportTab === 'analytics' ? deepDivePanelHtml(data, role, surface) : matrixPanelHtml(data, role, modal);
 
   return header + '<div class="' + (modal ? 'p-space-lg' : '') + '">' + summary + pointsGoHtml(data, role, modal ? 'modal' : 'inline') + viewTabs +
     '<div class="mt-space-md">' + panel + '</div>' +
@@ -621,7 +635,7 @@ function deepDiveInsightsHtml(data, k) {
     flat: ['trending_flat', 'text-text-muted', 'Steady', 'border-l-slate-300']
   }[ins.trend || 'flat'];
 
-  return '<div class="grid grid-cols-2 lg:grid-cols-4 gap-space-sm">' +
+  return '<div class="dd-insights grid grid-cols-2 lg:grid-cols-4 gap-space-sm">' +
     card('border-l-emerald-400', 'emoji_events', 'text-status-success', 'Best month',
       esc(month(ins.best)) + ' <span class="font-semibold text-text-secondary">' + esc(fmtKpiValue(ins.best.r, unit)) + '</span>',
       'Tier ' + ins.best.score.toFixed(1) + ' • ' + (k.Label === 'Decrease' ? 'lowest value' : k.Label === 'Binary' ? (meetsTarget(k, ins.best.r) ? 'target matched' : 'closest to target') : 'highest value'), full(ins.best)) +
@@ -884,7 +898,7 @@ function deepDiveTableHtml(data, k) {
         '<span>' + esc(MONTHS[i].substring(0, 3)) + '</span>' + badge(i) + '</span></td>' +
       '<td class="!px-2 !py-2 text-right tabular-nums text-text-secondary truncate">' + (target === null || offTarget ? dash : fitNum(target)) + '</td>' +
       '<td class="!px-2 !py-2 text-right tabular-nums font-semibold text-text-primary truncate">' + (hasReal ? fitNum(c.realization) : blank) + '</td>' +
-      '<td class="!px-2 !py-2 text-right tabular-nums">' + gapCell + '</td>' +
+      '<td class="dd-gap !px-2 !py-2 text-right tabular-nums">' + gapCell + '</td>' +
       '<td class="!px-2 !py-2 text-center">' + (auto
         ? '<span class="inline-flex items-center rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-slate-500 whitespace-nowrap" title="' + esc(autoTip) + '">Auto ' +
           Number(c.score).toFixed(1) + '</span>'
@@ -901,13 +915,13 @@ function deepDiveTableHtml(data, k) {
         ? 'Off-cycle months count as tier 1.0 once the role is submitted'
         : 'January is a trial month and stays out of scoring') + '</span>' +
     '</div>' +
-    '<div class="flex-1">' +
-      '<table class="data-table w-full table-fixed text-[11px]">' +
+    '<div class="dd-wrap flex-1">' +
+      '<table class="data-table dd-table w-full table-fixed text-[11px]">' +
         '<thead><tr>' +
           '<th class="w-[124px] !px-2 !py-2">Month</th>' +
           '<th class="!px-2 !py-2 text-right !tracking-normal">Target</th>' +
           '<th class="!px-2 !py-2 text-right !tracking-normal">Realization</th>' +
-          '<th class="!px-2 !py-2 text-right !tracking-normal">Gap to Target</th>' +
+          '<th class="dd-gap !px-2 !py-2 text-right !tracking-normal">Gap to Target</th>' +
           '<th class="w-[64px] !px-2 !py-2 text-center !tracking-normal"><span class="inline-flex items-center gap-0.5">Tier' + tipBtn('tier', 'the tier score') + '</span></th>' +
           '<th class="!px-2 !py-2 text-right !tracking-normal"><span class="inline-flex items-center justify-end gap-0.5">Points' + tipBtn('index-score', 'points') + '</span></th>' +
         '</tr></thead>' +
@@ -994,10 +1008,14 @@ function destroyDeepDiveCharts(prefix) {
   });
 }
 
+function reportPhoneLite(surface) {
+  return surface === 'inline' && !!S.phone;
+}
+
 function renderDeepDiveCharts(data, role) {
   var prefix = deepDivePrefix(S.report ? S.report.surface : 'modal');
   destroyDeepDiveCharts(prefix);
-  if (!role || !role.kpis || S.reportTab !== 'analytics') return;
+  if (!role || !role.kpis || (S.reportTab !== 'analytics' && !reportPhoneLite(S.report ? S.report.surface : 'modal'))) return;
   role.kpis.forEach(function (k, i) {
     if (!deepDiveIsOpen(role, k, i)) return;
     dashChart(prefix + '-' + i, deepDiveChartConfig(data, k));

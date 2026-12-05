@@ -590,9 +590,10 @@ function roleSection(r) {
         '<label class="flex items-start gap-space-sm cursor-pointer">' +
           '<input type="checkbox" class="mt-0.5 w-4 h-4 rounded border-border-medium text-primary-container focus:ring-primary-container" data-role-declare="' + key + '"' +
             ' onchange="MGI.onDeclareChange(\'' + key + '\')">' +
-          '<span class="text-body-sm text-text-secondary leading-relaxed">I declare that the realization data and supporting documents for the <strong>' +
+          '<span class="declare-text text-body-sm text-text-secondary leading-relaxed">I declare that the realization data and supporting documents for the <strong>' +
             esc(r.label) + '</strong> role are valid, match the field operational records, and can be accounted for to the Management of ' + esc(S.user && S.user.Origin ? originBrand(S.user.Origin).name : 'the company') + '.</span>' +
         '</label>' +
+        '<button type="button" class="declare-more" aria-expanded="false" onclick="MGI.toggleDeclareText(this)">Read the full statement</button>' +
         '<p class="text-body-sm text-text-muted flex items-center gap-1.5 pl-6" data-role-hint="' + key + '"></p>' +
       '</div>' +
       '<div class="flex flex-col-reverse sm:flex-row sm:items-center gap-space-sm shrink-0 w-full lg:w-auto">' +
@@ -636,7 +637,7 @@ function renderEmpHistory() {
           '<span>KPIs from previous roles that Admin / HR deactivated and that have no data for this period.</span>' +
         '</div>' +
         '<div class="table-scroll">' +
-          '<table class="data-table min-w-[860px]">' +
+          '<table class="data-table emp-history-table min-w-[860px]">' +
             '<thead><tr>' +
               '<th class="min-w-[260px]">KPI Code &amp; Name</th>' +
               '<th>Role</th>' +
@@ -663,12 +664,12 @@ function renderEmpHistory() {
                     '</div>' +
                     (h.Metrics ? '<span class="text-body-sm text-text-muted mt-1">' + esc(h.Metrics) + '</span>' : '') +
                   '</div></td>' +
-                  '<td><span class="whitespace-nowrap text-label-sm text-text-secondary">' + esc(h.RoleLabel) + '</span></td>' +
-                  '<td class="text-center text-code-num">' + pct(h.WeightPercent) + '</td>' +
-                  '<td class="text-center text-code-num">' + esc(targetLabel(h)) + '</td>' +
-                  '<td class="text-center text-label-xs">' + esc(h.Unit || '-') + '</td>' +
-                  '<td class="text-center">' + durationPill(h.Duration) + '</td>' +
-                  '<td class="text-right text-label-sm text-text-secondary whitespace-nowrap">' + esc(last) + '</td>' +
+                  '<td data-label="Role"><span class="whitespace-nowrap text-label-sm text-text-secondary">' + esc(h.RoleLabel) + '</span></td>' +
+                  '<td class="text-center text-code-num" data-label="Weight">' + pct(h.WeightPercent) + '</td>' +
+                  '<td class="text-center text-code-num" data-label="Target">' + esc(targetLabel(h)) + '</td>' +
+                  '<td class="text-center text-label-xs" data-label="Unit">' + esc(h.Unit || '-') + '</td>' +
+                  '<td class="text-center" data-label="Duration">' + durationPill(h.Duration) + '</td>' +
+                  '<td class="text-right text-label-sm text-text-secondary whitespace-nowrap" data-label="Last submitted">' + esc(last) + '</td>' +
                 '</tr>';
               }).join('') +
             '</tbody>' +
@@ -768,6 +769,14 @@ function goToRoleSubmit() {
   if (!btn) return;
   if (btn.scrollIntoView) btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
   if (btn.focus) setTimeout(function () { btn.focus({ preventScroll: true }); }, 400);
+}
+
+function toggleDeclareText(btn) {
+  var label = btn && btn.previousElementSibling;
+  if (!label) return;
+  var open = label.classList.toggle('is-open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  btn.textContent = open ? 'Show less' : 'Read the full statement';
 }
 
 function toggleEmpHistory() {

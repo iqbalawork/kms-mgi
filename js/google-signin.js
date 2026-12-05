@@ -84,6 +84,7 @@ function onGoogleCredential(response) {
     .then(function (res) {
       saveToken(res.token);
       setLoginVia('google');
+      showScreen('app-loading');
       var done = function () { setGoogleBusy(false); };
       return resolveSession().then(done, done);
     })

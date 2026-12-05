@@ -158,6 +158,7 @@ function submitLogin() {
       setLoginVia('');
       loginError('');
       btn.innerHTML = '<span class="spinner"></span> Opening your workspace';
+      showScreen('app-loading');
       var done = function () {
         restore();
         $('login-secret').value = '';

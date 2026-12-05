@@ -405,6 +405,7 @@ function syncPhoneMode() {
   if (changed && S.view === 'settings' && S.settingsTab === 'fiscal' && S.fiscal) renderFiscalPanel();
   if (changed && S.user && S.view && !PHONE_VIEWS[S.view]) go(S.view);
   else renderPhoneBar();
+  if (changed && S.view === 'my-kpis' && S.empView === 'annual' && S.report && S.report.surface === 'inline') renderPerformanceReport();
 }
 
 function watchPhoneMode() {

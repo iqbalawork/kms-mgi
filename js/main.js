@@ -31,6 +31,7 @@ var MGI = {
   goToRoleSubmit: goToRoleSubmit,
   goMyKpis: goMyKpis,
   toggleEmpHistory: toggleEmpHistory,
+  toggleDeclareText: toggleDeclareText,
 
   onEmployeeSelect: onEmployeeSelect,
   switchEmployee: switchEmployee,
@@ -153,6 +154,7 @@ var MGI = {
   setActivityQuery: setActivityQuery,
   setActivityProblems: setActivityProblems,
   loadSystemHealth: loadSystemHealth,
+  setPeriodAuto: setPeriodAuto,
   refreshSystemHealth: refreshSystemHealth,
   onGsiDraft: onGsiDraft,
   copyGsiOrigin: copyGsiOrigin,

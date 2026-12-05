@@ -780,7 +780,7 @@ function rptAnnualModel(ev, recap, opts) {
     discipline: rec.discipline,
     watch: scored.filter(function (r) { return r.grade === 'D' || r.grade === 'E'; })
       .sort(function (a, b) { return a.score - b.score || String(a.Full_Name).localeCompare(String(b.Full_Name)); }),
-    missing: rptSorted(rows.filter(function (r) { return !r.complete && !r.roleInactive; })),
+    missing: rptSorted(rows.filter(function (r) { return !r.complete && !r.roleInactive && r.userActive !== false; })),
     trend: rptTrend(rows, upto, trial),
     heat: rptHeat(rows, distinct(rows, 'Division').length > 1 ? 'Division' : 'Department', upto, trial),
     heatField: distinct(rows, 'Division').length > 1 ? 'Division' : 'Department'
